@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumus IF Bertingkat untuk Menghitung Lembur di Excel — Ruang Admin</title>
+  <meta name="description" content="Panduan praktis memakai rumus IF bertingkat di Excel untuk menghitung jam lembur harian, memisahkan jam normal vs lembur, dan validasi jam kerja.">
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Rumus IF Bertingkat untuk Menghitung Lembur di Excel</h1>
+      <p>Menghitung jam lembur secara manual dari rekap absensi harian sangat rawan salah, terutama saat ada karyawan yang pulang lebih awal, istirahat tidak terhitung, atau lembur bertingkat. Dengan rumus <strong>IF bertingkat</strong> di Excel, Anda bisa memisahkan jam kerja normal dan jam lembur secara otomatis.</p>
+
+      <h2>1. Logika Dasar Perhitungan Jam Lembur</h2>
+      <p>Misalnya, dalam satu hari kerja normal berlaku batas <strong>8 jam</strong> (sudah dikurangi jam istirahat). Aturan sederhananya:</p>
+      <ul>
+        <li>Jika total jam kerja &le; 8 jam: tidak ada lembur (<strong>0 jam</strong>).</li>
+        <li>Jika total jam kerja &gt; 8 jam dan &le; 10 jam: kelebihan masuk ke <strong>Lembur Tingkat 1</strong> (maksimal 2 jam).</li>
+        <li>Jika total jam kerja &gt; 10 jam: 2 jam pertama masuk <strong>Lembur Tingkat 1</strong>, sisanya masuk <strong>Lembur Tingkat 2</strong>.</li>
+      </ul>
+
+      <h2>2. Contoh Struktur Tabel</h2>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Kolom</th>
+            <th>Header</th>
+            <th>Contoh Nilai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>Nama Karyawan</td><td>Budi</td></tr>
+          <tr><td>B</td><td>Total Jam Kerja (Net)</td><td>11,5</td></tr>
+          <tr><td>C</td><td>Jam Normal</td><td><em>Rumus</em></td></tr>
+          <tr><td>D</td><td>Lembur 1 (Maks 2 Jam)</td><td><em>Rumus</em></td></tr>
+          <tr><td>E</td><td>Lembur 2 (&gt;10 Jam)</td><td><em>Rumus</em></td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. Rumus IF Bertingkat di Excel</h2>
+      <p><em>Catatan: rumus di bawah memakai pemisah titik koma (<code>;</code>) untuk Excel lokal Indonesia. Jika Excel Anda berbahasa Inggris/US, ganti <code>;</code> dengan koma (<code>,</code>).</em></p>
+
+      <h3>A. Jam Kerja Normal (Kolom C)</h3>
+      <pre><code>=IF(B2="";"";IF(B2&gt;=8;8;B2))</code></pre>
+
+      <h3>B. Lembur Tingkat 1 — Maksimal 2 Jam (Kolom D)</h3>
+      <pre><code>=IF(B2="";"";IF(B2&lt;=8;0;IF(B2&lt;=10;B2-8;2)))</code></pre>
+
+      <h3>C. Lembur Tingkat 2 — Kelebihan di Atas 10 Jam (Kolom E)</h3>
+      <pre><code>=IF(B2="";"";IF(B2&lt;=10;0;B2-10))</code></pre>
+
+      <h2>4. Validasi Input Agar Tidak Salah Hitung</h2>
+      <p>Agar rekap tidak menghasilkan angka negatif atau error saat ada sel kosong/teks:</p>
+      <ul>
+        <li>Tambahkan pengecekan angka negatif dengan <strong>IF(B2&lt;0;"Cek Input";...)</strong>.</li>
+        <li>Gunakan <strong>Data Validation</strong> (tab <em>Data &rarr; Data Validation &rarr; Decimal</em>) dengan rentang <code>0</code> sampai <code>24</code> untuk kolom Total Jam Kerja.</li>
+      </ul>
+
+      <h2>5. Kesalahan Umum yang Sering Terjadi</h2>
+      <ul>
+        <li><strong>Lupa mengurangi jam istirahat:</strong> Pastikan kolom <code>B2</code> sudah berisi jam kerja bersih.</li>
+        <li><strong>Salah urutan kondisi IF:</strong> Selalu urutkan kondisi dari batas paling kecil ke besar (atau sebaliknya) agar cabang logika tidak saling menimpa.</li>
+        <li><strong>Beda pemisah argumen:</strong> Muncul error formula biasanya karena beda <code>;</code> vs <code>,</code> sesuai pengaturan regional komputer.</li>
+      </ul>
+
+      <h2>FAQ Singkat</h2>
+      <h3>Apakah rumus ini berlaku untuk lembur shift malam?</h3>
+      <p>Bisa, selama total jam kerja bersih (<code>B2</code>) sudah dihitung benar menggunakan selisih waktu pulang dan masuk yang memperhitungkan pergantian hari.</p>
+      <h3>Bagaimana jika batas jam kerja perusahaan saya 7 jam (6 hari kerja)?</h3>
+      <p>Cukup ganti angka <code>8</code> menjadi <code>7</code>, dan angka <code>10</code> menjadi <code>9</code> pada ketiga rumus di atas.</p>
+    </article>
+  </main>
+</body>
+</html>
