@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Rekonsiliasi Data Stok Gudang dengan XLOOKUP &amp; SUMIFS — RuangAdmin</title>
+  <meta name="description" content="Panduan praktis mencocokkan saldo fisik gudang dan mutasi pembukuan di Excel menggunakan SUMIFS serta XLOOKUP agar selisih cepat terdeteksi." />
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand">Ruang<span>Admin</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../#pilar">Pilar</a>
+        <a href="../../#terbaru">Artikel Terbaru</a>
+        <a href="../../pages/kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <article class="container" style="max-width: 780px;">
+      <span class="badge">Excel</span>
+      <h1 style="font-size: clamp(1.6rem, 3.5vw, 2.25rem); line-height: 1.25; margin: 0.5rem 0 0.75rem;">
+        Cara Rekonsiliasi Data Stok Gudang dengan XLOOKUP &amp; SUMIFS
+      </h1>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.75rem;">
+        Diperbarui: Desember 2026 &bull; Kategori: Excel &amp; Spreadsheet
+      </p>
+
+      <p style="margin-bottom: 1rem;">
+        Selisih antara catatan kartu stok dan hasil stok opname sering baru ketahuan saat tutup buku bulanan. Dengan memisahkan data mentah mutasi lalu menggabungkannya memakai <strong>SUMIFS</strong> dan <strong>XLOOKUP</strong>, proses rekonsiliasi bisa diulang setiap minggu tanpa menyalin angka secara manual.
+      </p>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">1. Siapkan Struktur Sheet yang Bersih</h2>
+      <p style="margin-bottom: 0.75rem;">
+        Gunakan minimal tiga sheet agar rumus tidak saling menimpa:
+      </p>
+      <ul style="margin: 0 0 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <li><strong>Master_Barang:</strong> kolom <code>Kode_Item</code> (A), <code>Nama_Barang</code> (B), <code>Satuan</code> (C), dan <code>Saldo_Awal</code> (D).</li>
+        <li><strong>Mutasi:</strong> kolom <code>Tanggal</code> (A), <code>Kode_Item</code> (B), <code>Jenis</code> (C: <code>MASUK</code>/<code>KELUAR</code>), dan <code>Qty</code> (D).</li>
+        <li><strong>Rekonsiliasi:</strong> daftar item unik beserta kolom <code>Stok_Fisik</code> (E).</li>
+      </ul>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">2. Hitung Total Masuk, Keluar, dan Saldo Buku</h2>
+      <p style="margin-bottom: 0.75rem;">
+        Pada sheet <strong>Rekonsiliasi</strong> (asumsikan <code>Kode_Item</code> berada di sel <code>A2</code>):
+      </p>
+      <pre style="background: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1rem;"><code>Total Masuk  : =SUMIFS(Mutasi!$D$2:$D$500, Mutasi!$B$2:$B$500, A2, Mutasi!$C$2:$C$500, "MASUK")
+Total Keluar : =SUMIFS(Mutasi!$D$2:$D$500, Mutasi!$B$2:$B$500, A2, Mutasi!$C$2:$C$500, "KELUAR")
+Saldo Awal   : =XLOOKUP(A2, Master_Barang!$A$2:$A$200, Master_Barang!$D$2:$D$200, 0)</code></pre>
+      <p style="margin-bottom: 1rem;">
+        Rumus <strong>Saldo Buku</strong> di kolom berikutnya cukup <code>=Saldo_Awal + Total_Masuk - Total_Keluar</code>. Jika ada kode barang yang belum terdaftar di master, argumen <code>0</code> pada <code>XLOOKUP</code> mencegah error <code>#N/A</code> berantai.
+      </p>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">3. Hitung Selisih &amp; Tandai Prioritas Audit</h2>
+      <pre style="background: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1rem;"><code>=IF(E2="", "BELUM OPNAME", IF(E2-F2=0, "COCOK", "SELISIH: " &amp; TEXT(E2-F2, "#,##0.##")))</code></pre>
+
+      <div style="background: #eff6ff; border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: 6px; margin: 1.5rem 0;">
+        <strong>Catatan Audit:</strong> Bersihkan spasi tersembunyi dengan <code>TRIM</code> dan samakan kapitalisasi kode barang sebelum menarik <code>XLOOKUP</code>. Untuk item yang berselisih, telusuri dulu transaksi ganda atau salah pilih satuan.
+      </div>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">4. Ringkasan</h2>
+      <p style="margin-bottom: 2rem;">
+        Kombinasi <code>SUMIFS</code> dan <code>XLOOKUP</code> membuat rekonsiliasi stok lebih cepat diaudit karena sumber mutasi tetap utuh dan selisih langsung terklasifikasi.
+      </p>
+
+      <p><a href="../../" class="card-link">← Kembali ke Beranda RuangAdmin</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 RuangAdmin (ruangadmin.my.id). Seluruh hak cipta dilindungi.</p>
+      <div class="footer-links">
+        <a href="../../pages/tentang.html">Tentang</a>
+        <a href="../../pages/kontak.html">Kontak</a>
+        <a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a>
+        <a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
