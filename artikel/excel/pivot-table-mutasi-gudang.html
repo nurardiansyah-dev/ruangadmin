@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Membuat PivotTable Mutasi Gudang yang Siap Audit — RuangAdmin</title>
+  <meta name="description" content="Langkah praktis menyusun PivotTable mutasi stok gudang (masuk, keluar, dan saldo bersih) yang rapi dan mudah ditelusuri saat audit." />
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand">Ruang<span>Admin</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../#pilar">Pilar</a>
+        <a href="../../#terbaru">Artikel Terbaru</a>
+        <a href="../../pages/kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <article class="container" style="max-width: 780px;">
+      <span class="badge">Excel</span>
+      <h1 style="font-size: clamp(1.6rem, 3.5vw, 2.25rem); line-height: 1.25; margin: 0.5rem 0 0.75rem;">
+        Cara Membuat PivotTable Mutasi Gudang yang Siap Audit
+      </h1>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.75rem;">
+        Diperbarui: Desember 2026 &bull; Kategori: Excel &amp; Spreadsheet
+      </p>
+
+      <p style="margin-bottom: 1rem;">
+        Rekap mutasi gudang (BBM, pupuk, kimia, atau suku cadang) sering lambat diaudit bila disusun manual per item. <strong>PivotTable</strong> membantu merangkum transaksi masuk dan keluar secara konsisten tanpa mengubah data mentah.
+      </p>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">1. Siapkan Tabel Sumber (Flat Table)</h2>
+      <p style="margin-bottom: 0.75rem;">
+        Pastikan data transaksi berbentuk tabel datar dengan header jelas di satu baris:
+      </p>
+      <ul style="margin: 0 0 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <li><code>Tanggal</code> (format tanggal asli Excel, bukan teks)</li>
+        <li><code>No_Dokumen</code> (nomor BPB/SIV, surat jalan, atau BAPP)</li>
+        <li><code>Kode_Item</code> &amp; <code>Nama_Barang</code></li>
+        <li><code>Qty_Masuk</code> &amp; <code>Qty_Keluar</code> (atau <code>Qty_Mutasi</code> bertanda +/-)</li>
+      </ul>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">2. Susun Area PivotTable</h2>
+      <ol style="margin: 0 0 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <li>Blok tabel sumber, lalu pilih <strong>Insert &gt; PivotTable</strong> (letakkan di <em>sheet</em> baru).</li>
+        <li>Masukkan <code>Kode_Item</code> dan <code>Nama_Barang</code> ke <strong>Rows</strong>.</li>
+        <li>Masukkan <code>Tanggal</code> (dikelompokkan per bulan) ke <strong>Filters</strong> atau <strong>Columns</strong>.</li>
+        <li>Masukkan <code>Qty_Masuk</code> dan <code>Qty_Keluar</code> ke <strong>Values</strong> (gunakan <strong>Sum</strong>).</li>
+      </ol>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">3. Hitung Saldo Mutasi &amp; Cek Selisih</h2>
+      <p style="margin-bottom: 0.75rem;">
+        Untuk memunculkan saldo bersih di luar PivotTable tanpa merusak <em>refresh</em>, gunakan referensi sel atau kolom bantu di tabel sumber:
+      </p>
+      <pre style="background: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1rem;"><code>=Saldo_Awal + Qty_Masuk - Qty_Keluar</code></pre>
+      <p style="margin-bottom: 1rem;">
+        Saat auditor menanyakan angka tertentu, klik dua kali nilai di PivotTable (<em>drill-down</em>) untuk langsung melihat daftar transaksi pembentuknya.
+      </p>
+
+      <div style="background: #eff6ff; border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: 6px; margin: 1.5rem 0;">
+        <strong>Catatan Audit:</strong> Selalu klik <strong>Refresh All</strong> setelah menambah baris mutasi, lalu pastikan tanggal di <em>sheet</em> input sudah masuk ke rentang sumber PivotTable sebelum mencetak laporan.
+      </div>
+
+      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">4. Ringkasan</h2>
+      <p style="margin-bottom: 2rem;">
+        Struktur tabel datar plus PivotTable yang ter-<em>refresh</em> membuat mutasi gudang mudah ditelusuri hingga ke nomor dokumen asalnya.
+      </p>
+
+      <p><a href="../../" class="card-link">← Kembali ke Beranda RuangAdmin</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 RuangAdmin (ruangadmin.my.id). Seluruh hak cipta dilindungi.</p>
+      <div class="footer-links">
+        <a href="../../pages/tentang.html">Tentang</a>
+        <a href="../../pages/kontak.html">Kontak</a>
+        <a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a>
+        <a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
