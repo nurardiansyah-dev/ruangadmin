@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standar Sistem Penomoran Surat Resmi, Kode Divisi &amp; Format Register — ruangadmin.my.id</title>
+    <meta name="description" content="Cara membuat sistem penomoran surat resmi yang rapi untuk kantor dan proyek: struktur kode, contoh kode divisi, format register Excel, penanganan nomor dobel, dan FAQ.">
+    <link rel="canonical" href="https://ruangadmin.my.id/artikel/administrasi/sistem-penomoran-surat-resmi.html">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ra: {
+                            navy: '#0F172A',
+                            deep: '#1E3A8A',
+                            royal: '#2563EB',
+                            royalhover: '#1D4ED8',
+                            sky: '#38BDF8',
+                            soft: '#EFF6FF',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../../index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold text-ra-navy tracking-tight leading-none">ruang<span class="text-ra-royal">admin</span></span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-ra-royal transition-colors">Administrasi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="../../index.html#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="../../pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">Tentang</a>
+                    <a href="../../index.html#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all">Semua Panduan</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN ARTIKEL -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6">
+            <a href="../../index.html" class="hover:text-ra-royal">Beranda</a>
+            <span>/</span>
+            <a href="../../index.html#artikel" class="hover:text-ra-royal">Administrasi &amp; Operasional</a>
+            <span>/</span>
+            <span class="text-ra-navy truncate">Sistem Penomoran Surat Resmi</span>
+        </nav>
+
+        <!-- Header Artikel -->
+        <header class="mb-10 pb-8 border-b border-slate-200">
+            <span class="inline-flex items-center rounded-full bg-ra-soft px-3.5 py-1 text-xs font-bold text-ra-deep mb-4">
+                Administrasi &amp; Operasional
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ra-navy tracking-tight leading-tight mb-4">
+                Standar Sistem Penomoran Surat Resmi, Kode Divisi, dan Register Surat Keluar-Masuk
+            </h1>
+            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 font-medium">
+                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-royal"></i> 20 Desember 2026</span>
+                <span><i class="fa-regular fa-clock mr-1.5 text-ra-royal"></i> Estimasi baca 6 menit</span>
+            </div>
+        </header>
+
+        <!-- Isi Artikel -->
+        <article class="font-body text-slate-700 leading-relaxed space-y-8 text-base sm:text-[17px]">
+            <div class="space-y-4">
+                <p>Nomor surat sering dianggap urusan sepele sampai suatu hari muncul masalah: dua surat penawaran keluar dengan nomor yang sama, berkas kontrak lama tidak ketemu saat dicari auditor, atau bagian keuangan menolak memproses tagihan karena nomor rujukan di berita acara tidak cocok.</p>
+                <p>Kalau kantor Anda masih memberi nomor secara manual di buku tulis atau menebak-nebak urutan terakhir lewat chat WhatsApp, artikel ini merangkum sistem penomoran surat resmi yang praktis, mudah dikontrol dari satu spreadsheet, dan aman saat diperiksa.</p>
+            </div>
+
+            <section>
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy mb-4">Kenapa Penomoran Surat Harus Konsisten?</h2>
+                <p class="mb-4">Dalam operasional kantor sehari-hari, nomor surat yang rapi membantu tiga hal utama:</p>
+                <ul class="list-disc pl-6 space-y-2.5">
+                    <li><strong>Melacak kronologi tanpa debat.</strong> Saat ada selisih jadwal pengiriman, peringatan kerja, atau revisi kontrak, urutan nomor dan tanggal keluar menjadi bukti paling jelas kapan dokumen diterbitkan.</li>
+                    <li><strong>Memudahkan arsip digital.</strong> Dengan kode jenis dan divisi di dalam nomor surat, staf baru pun bisa langsung menebak isi berkas hanya dari nama file PDF-nya.</li>
+                    <li><strong>Mempercepat verifikasi lintas bagian.</strong> Bagian keuangan bisa mencocokkan nomor PO, surat jalan, dan berita acara tanpa harus menelepon pembuat surat satu per satu.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy mb-4">Struktur Kode Surat Resmi yang Paling Praktis</h2>
+                <p class="mb-4">Format yang paling umum dan mudah dipahami di perusahaan Indonesia terdiri dari lima bagian:</p>
+                <div class="rounded-xl bg-ra-soft border border-blue-200 px-5 py-4 mb-4 font-mono text-sm sm:text-base text-ra-navy font-semibold overflow-x-auto">
+                    [Nomor Urut]/[Kode Jenis Surat]/[Kode Divisi]/[Bulan Romawi]/[Tahun]
+                </div>
+                <p class="mb-4">Contoh: <strong>0148/EXT-PKS/OPS-LOG/XI/2026</strong></p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>0148:</strong> Nomor urut surat keluar, dimulai kembali dari 0001 setiap awal tahun. Gunakan 4 digit agar rapi saat diurutkan di komputer.</li>
+                    <li><strong>EXT-PKS:</strong> Jenis dokumen—di sini EXT berarti keluar ke pihak eksternal dan PKS berarti Perjanjian Kerja Sama.</li>
+                    <li><strong>OPS-LOG:</strong> Divisi atau bagian pembuat surat (Operasional – Logistik).</li>
+                    <li><strong>XI:</strong> Bulan penerbitan dalam angka Romawi (November).</li>
+                    <li><strong>2026:</strong> Tahun penerbitan.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy mb-4">Contoh Daftar Kode Jenis Surat dan Divisi</h2>
+                <p class="mb-4">Tidak perlu membuat puluhan kode yang bikin bingung. Mulai dari kode yang benar-benar sering dipakai di kantor Anda, lalu catat di halaman pertama buku register:</p>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-ra-navy text-white font-sans">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Kelompok</th>
+                                <th class="px-4 py-3 font-bold">Kode</th>
+                                <th class="px-4 py-3 font-bold">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Jenis Surat</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">INT-MEM</td>
+                                <td class="px-4 py-3">Memo internal antarbagian</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Jenis Surat</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">EXT-UND</td>
+                                <td class="px-4 py-3">Surat undangan atau pemberitahuan ke pihak luar</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Jenis Surat</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">EXT-PKS</td>
+                                <td class="px-4 py-3">Perjanjian Kerja Sama / Kontrak</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Jenis Surat</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">SK-DIR</td>
+                                <td class="px-4 py-3">Surat Keputusan pimpinan/direksi</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Jenis Surat</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">SP-HRD</td>
+                                <td class="px-4 py-3">Surat peringatan atau surat keterangan karyawan</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Jenis Surat</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">BA-ST</td>
+                                <td class="px-4 py-3">Berita Acara Serah Terima barang atau pekerjaan</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Divisi</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">DIR-UT</td>
+                                <td class="px-4 py-3">Pimpinan / Direktorat Utama</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Divisi</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">FIN-ACC</td>
+                                <td class="px-4 py-3">Keuangan dan Akuntansi</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Divisi</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">HR-GA</td>
+                                <td class="px-4 py-3">SDM, Personalia, dan Umum</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Divisi</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">OPS-LOG</td>
+                                <td class="px-4 py-3">Operasional dan Logistik / Gudang</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Divisi</td>
+                                <td class="px-4 py-3 font-mono text-ra-deep">MKT-SLS</td>
+                                <td class="px-4 py-3">Pemasaran dan Penjualan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy mb-4">Format Register Surat Keluar (Excel atau Google Sheets)</h2>
+                <p class="mb-4">Supaya nomor tidak bentrok, pusatkan pencatatan di <strong>satu file</strong> yang bisa diakses admin (sebaiknya Google Sheets atau file bersama di server kantor). Berikut kolom minimal yang perlu ada:</p>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-ra-navy text-white font-sans">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">No. Urut</th>
+                                <th class="px-4 py-3 font-bold">Nomor Surat Lengkap</th>
+                                <th class="px-4 py-3 font-bold">Tanggal</th>
+                                <th class="px-4 py-3 font-bold">Tujuan</th>
+                                <th class="px-4 py-3 font-bold">Perihal Ringkas</th>
+                                <th class="px-4 py-3 font-bold">Divisi</th>
+                                <th class="px-4 py-3 font-bold">PIC</th>
+                                <th class="px-4 py-3 font-bold">Link File PDF</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="px-4 py-3 font-mono">0147</td>
+                                <td class="px-4 py-3 font-mono text-xs">0147/EXT-UND/HR-GA/XI/2026</td>
+                                <td class="px-4 py-3 whitespace-nowrap">02 Nov 2026</td>
+                                <td class="px-4 py-3">PT Graha Sentosa</td>
+                                <td class="px-4 py-3">Undangan negosiasi sewa ruang kerja</td>
+                                <td class="px-4 py-3">HR-GA</td>
+                                <td class="px-4 py-3">Budi S.</td>
+                                <td class="px-4 py-3 font-mono text-xs">Drive/0147-HRGA.pdf</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="px-4 py-3 font-mono">0148</td>
+                                <td class="px-4 py-3 font-mono text-xs">0148/EXT-PKS/OPS-LOG/XI/2026</td>
+                                <td class="px-4 py-3 whitespace-nowrap">04 Nov 2026</td>
+                                <td class="px-4 py-3">CV Logika Armada</td>
+                                <td class="px-4 py-3">Kontrak jasa ekspedisi</td>
+                                <td class="px-4 py-3">OPS-LOG</td>
+                                <td class="px-4 py-3">Siti A.</td>
+                                <td class="px-4 py-3 font-mono text-xs">Drive/0148-OPS.pdf</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-mono">0149</td>
+                                <td class="px-4 py-3 font-mono text-xs">0149/INT-MEM/FIN-ACC/XI/2026</td>
+                                <td class="px-4 py-3 whitespace-nowrap">05 Nov 2026</td>
+                                <td class="px-4 py-3">Seluruh divisi</td>
+                                <td class="px-4 py-3">Batas pengajuan kas kecil akhir bulan</td>
+                                <td class="px-4 py-3">FIN-ACC</td>
+                                <td class="px-4 py-3">Dian R.</td>
+                                <td class="px-4 py-3 font-mono text-xs">Drive/0149-FIN.pdf</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy mb-4">Jebakan Nyata di Lapangan (dan Cara Mengatasinya)</h2>
+                <ul class="list-disc pl-6 space-y-2.5">
+                    <li><strong>Dua orang meminta nomor di waktu bersamaan (nomor ganda):</strong> Jika surat telanjur terkirim ke pihak luar dengan nomor sama, jangan hapus salah satunya. Di register, tambahkan huruf pembeda di belakang nomor urut (0148A/... dan 0148B/...). Kalau surat menyangkut nilai kontrak atau pajak, kirimkan surat ralat singkat ke penerima terkait.</li>
+                    <li><strong>Surat batal dikirim padahal nomor sudah terpakai (nomor lompat):</strong> Jangan menghapus baris tersebut atau menggeser nomor di bawahnya. Biarkan barisnya tetap ada, beri warna latar abu-abu, lalu isi kolom perihal dengan keterangan jelas: <em>"DIBATALKAN – batal diterbitkan oleh pemohon"</em>. Ini justru menyelamatkan Anda saat auditor bertanya kenapa nomornya loncat.</li>
+                    <li><strong>Divisi lapangan meminta "pesan nomor duluan":</strong> Batasi maksimal 1×24 jam. Kalau lewat sehari file draf atau PDF finalnya belum disetor, tandai nomor tersebut sebagai batal atau minta pemohon mengambil nomor baru saat surat benar-benar siap ditandatangani.</li>
+                </ul>
+            </section>
+
+            <section class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <div>
+                    <h3 class="font-sans text-lg font-bold text-ra-navy mb-1">Apakah nomor urut surat sebaiknya dipisah per jenis atau digabung?</h3>
+                    <p class="text-slate-600">Untuk kantor kecil hingga menengah, menggabung seluruh nomor urut dalam satu deret per tahun jauh lebih mudah dikontrol dan minim salah. Pemisahan per jenis (misalnya SK punya urutan sendiri) cocok jika volume suratnya sudah ratusan per bulan.</p>
+                </div>
+                <div>
+                    <h3 class="font-sans text-lg font-bold text-ra-navy mb-1">Kapan nomor urut di-reset kembali ke 0001?</h3>
+                    <p class="text-slate-600">Umumnya setiap tanggal 1 Januari (awal tahun buku baru), supaya angkanya tidak terlalu panjang dan mudah dicocokkan dengan folder arsip tahunan.</p>
+                </div>
+                <div>
+                    <h3 class="font-sans text-lg font-bold text-ra-navy mb-1">Bolehkah staf membuat nomor surat tanpa lewat admin?</h3>
+                    <p class="text-slate-600">Sebaiknya dihindari. Cukup satu pintu (admin/sekretaris) yang memegang hak edit kolom nomor di register agar tidak muncul nomor dobel.</p>
+                </div>
+            </section>
+
+            <section class="pt-4">
+                <h2 class="font-sans text-2xl font-extrabold text-ra-navy mb-3">Penutup</h2>
+                <p class="mb-6">Sistem penomoran surat tidak perlu rumit. Asalkan kodenya ringkas, seluruh pengajuan lewat satu register, dan nomor yang batal tetap dicatat dengan jujur, urusan arsip dan pemeriksaan dokumen akan jauh lebih ringan.</p>
+
+                <!-- CTA INTERNAL LINK -->
+                <div class="rounded-2xl bg-gradient-to-br from-ra-navy to-ra-deep p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-ra-sky mb-1">Panduan Lanjutan</p>
+                        <h3 class="font-sans text-xl font-bold mb-1">Terapkan Nomor pada Serah Terima Pekerjaan</h3>
+                        <p class="text-sm text-blue-100">Gunakan standar penomoran ini saat menyusun berita acara pemeriksaan dan serah terima barang atau jasa mitra.</p>
+                    </div>
+                    <a href="berita-acara-serah-terima-bapp.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-ra-deep hover:bg-blue-50 font-sans font-bold text-sm transition-colors shrink-0">
+                        Panduan BAST/BAPP <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-ra-navy text-slate-300 pt-14 pb-10 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="../../pages/tentang.html" class="hover:text-white transition-colors">Tentang Kami</a>
+                    <a href="../../pages/kontak.html" class="hover:text-white transition-colors">Kontak</a>
+                    <a href="../../pages/kebijakan-privasi.html" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <a href="../../pages/ketentuan-layanan.html" class="hover:text-white transition-colors">Ketentuan Layanan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
