@@ -333,22 +333,23 @@
             </div>
 
             <div id="daftar-artikel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <!-- Kartu artikel akan diisi otomatis dari data/artikel.json -->
-</div>
+                <!-- Kartu artikel akan diisi otomatis dari data/artikel.json -->
+            </div>
 
-                <!-- Kartu Ajakan Kontribusi / Kontak -->
-                <div class="bg-gradient-to-br from-ra-navy to-ra-deep rounded-2xl p-6 text-white flex flex-col justify-between shadow-lg">
-                    <div>
-                        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-lightbulb text-ra-sky text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2.5">Butuh Topik Panduan Lainnya?</h3>
-                        <p class="font-body text-sm text-blue-100 leading-relaxed mb-6">Sampaikan kendala Excel, akuntansi, atau administrasi yang sering Anda temui di pekerjaan sehari-hari.</p>
+            <!-- Kartu Ajakan Kontribusi / Kontak -->
+            <div class="mt-8 bg-gradient-to-br from-ra-navy to-ra-deep rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-lightbulb text-ra-sky text-xl"></i>
                     </div>
-                    <a href="pages/kontak.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-ra-deep hover:bg-blue-50 font-bold text-sm transition-colors">
-                        Hubungi Redaksi <i class="fa-solid fa-paper-plane text-xs"></i>
-                    </a>
+                    <div>
+                        <h3 class="text-lg font-bold mb-1">Butuh Topik Panduan Lainnya?</h3>
+                        <p class="font-body text-sm text-blue-100 leading-relaxed">Sampaikan kendala Excel, akuntansi, atau administrasi yang sering Anda temui di pekerjaan sehari-hari.</p>
+                    </div>
                 </div>
+                <a href="pages/kontak.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-ra-deep hover:bg-blue-50 font-bold text-sm transition-colors shrink-0">
+                    Hubungi Redaksi <i class="fa-solid fa-paper-plane text-xs"></i>
+                </a>
             </div>
         </div>
     </section>
@@ -629,36 +630,53 @@
             updateDashboard('bulanan');
             switchPillarTab('excel');
         };
+    </script>
+
     <script>
-    fetch('data/artikel.json')
-        .then(res => res.json())
-        .then(items => {
-            const wadah = document.getElementById('daftar-artikel');
-            if (!wadah) return;
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text ?? '';
+            return div.innerHTML;
+        }
 
-            items.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+        fetch('data/artikel.json')
+            .then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(items => {
+                const wadah = document.getElementById('daftar-artikel');
+                if (!wadah) return;
 
-            wadah.innerHTML = items.map(item => `
-                <a href="${item.url}" class="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-ra-royal hover:shadow-md transition-all">
-                    <span class="inline-flex items-center rounded-full bg-ra-soft px-3 py-1 text-xs font-semibold text-ra-deep mb-3">
-                        ${item.kategori}
-                    </span>
-                    <h3 class="text-lg font-bold text-ra-navy group-hover:text-ra-royal transition-colors mb-2">
-                        ${item.judul}
-                    </h3>
-                    <p class="font-body text-sm text-slate-600 leading-relaxed mb-4">
-                        ${item.ringkasan}
-                    </p>
-                    <span class="text-xs font-semibold text-ra-royal">Baca panduan &rarr;</span>
-                </a>
-            `).join('');
-        })
-        .catch(() => {
-            const wadah = document.getElementById('daftar-artikel');
-            if (wadah) {
-                wadah.innerHTML = '<p class="text-sm text-slate-500">Daftar artikel sedang dimuat.</p>';
-            }
-        });
-</script>
+                if (!Array.isArray(items) || items.length === 0) {
+                    wadah.innerHTML = '<p class="text-sm text-slate-500">Belum ada artikel yang dipublikasikan.</p>';
+                    return;
+                }
+
+                items.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+                wadah.innerHTML = items.map(item => `
+                    <a href="${escapeHtml(item.url)}" class="card-hover group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-ra-royal transition-all">
+                        <span class="inline-flex items-center rounded-full bg-ra-soft px-3 py-1 text-xs font-semibold text-ra-deep mb-3">
+                            ${escapeHtml(item.kategori)}
+                        </span>
+                        <h3 class="text-lg font-bold text-ra-navy group-hover:text-ra-royal transition-colors mb-2">
+                            ${escapeHtml(item.judul)}
+                        </h3>
+                        <p class="font-body text-sm text-slate-600 leading-relaxed mb-4">
+                            ${escapeHtml(item.ringkasan)}
+                        </p>
+                        <span class="text-xs font-semibold text-ra-royal">Baca panduan &rarr;</span>
+                    </a>
+                `).join('');
+            })
+            .catch(err => {
+                console.error('Gagal memuat artikel:', err);
+                const wadah = document.getElementById('daftar-artikel');
+                if (wadah) {
+                    wadah.innerHTML = '<p class="text-sm text-red-600">Gagal memuat daftar artikel (' + escapeHtml(err.message) + ').</p>';
+                }
+            });
+    </script>
 </body>
 </html>
