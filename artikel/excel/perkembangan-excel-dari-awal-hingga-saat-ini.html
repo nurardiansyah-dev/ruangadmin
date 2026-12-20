@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah &amp; Perkembangan Microsoft Excel: Dari VisiCalc hingga Era AI &amp; Power Query — ruangadmin.my.id</title>
+    <meta name="description" content="Pelajari perjalanan lengkap perkembangan spreadsheet dan Microsoft Excel dari VisiCalc (1979), Lotus 1-2-3, era Windows, Dynamic Arrays, Power Query, hingga otomatisasi modern beserta dampaknya pada pekerjaan administrasi dan akuntansi.">
+    <link rel="canonical" href="https://ruangadmin.my.id/artikel/excel/perkembangan-excel-dari-awal-hingga-saat-ini.html">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ra: {
+                            navy: '#0F172A',
+                            deep: '#1E3A8A',
+                            royal: '#2563EB',
+                            royalhover: '#1D4ED8',
+                            sky: '#38BDF8',
+                            soft: '#EFF6FF',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Anti-CLS untuk slot iklan AdSense */
+        .ad-slot {
+            min-height: 90px;
+        }
+        @media (min-width: 768px) {
+            .ad-slot-leaderboard {
+                min-height: 110px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- 1. NAVBAR STICKY -->
+    <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../../index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold text-ra-navy tracking-tight leading-none">ruang<span class="text-ra-royal">admin</span></span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="../../index.html#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="../../pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">Tentang</a>
+                    <a href="../../index.html#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">Mulai Belajar</a>
+                </div>
+
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel &amp; Spreadsheet</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi &amp; BAPP</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
+            <a href="../../index.html#artikel" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+                <a href="../../pages/tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
+                <a href="../../index.html#artikel" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HEADER ARTIKEL -->
+    <section class="hero-pattern text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-xs sm:text-sm text-blue-200 mb-4 flex flex-wrap items-center gap-2">
+                <a href="../../index.html" class="hover:text-white transition-colors">Beranda</a>
+                <span>/</span>
+                <a href="../../index.html#pilar" class="hover:text-white transition-colors">Excel &amp; Spreadsheet</a>
+                <span>/</span>
+                <span class="text-white font-semibold">Sejarah &amp; Perkembangan Excel</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-ra-sky mb-4">
+                <i class="fa-solid fa-table"></i> Excel &amp; Spreadsheet
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+                Sejarah dan Perkembangan Microsoft Excel dari Awal Muncul hingga Saat Ini: Evolusi Kertas Kerja Menjadi Ekosistem Analisis Data
+            </h1>
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
+                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-sky"></i>Diperbarui: 20 Desember 2026</span>
+                <span><i class="fa-solid fa-folder-open mr-1.5 text-ra-sky"></i>Kategori: Excel &amp; Spreadsheet</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLOT IKLAN ADSENSE 1 (ANTI-CLS) -->
+    <div class="bg-ra-soft/60 border-b border-blue-100 py-4">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+                <p class="text-xs text-slate-400">Ruang Iklan Atas Artikel (Anti-CLS)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. KONTEN ARTIKEL -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+
+            <!-- Pembukaan / Hook -->
+            <section class="space-y-4">
+                <p class="font-body text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Bayangkan seorang staf pembukuan atau admin gudang pada tahun 1970-an yang harus menyusun laporan keuangan bulanan di atas kertas <em>ledger</em> raksasa. Setiap kali ada satu angka koreksi di baris paling atas, ia harus menghapus total di bagian bawah, menjumlahkan ulang puluhan kolom dengan kalkulator, lalu menulis ulang hasilnya tanpa boleh salah ketik. Pekerjaan yang kini selesai dalam hitungan detik dulunya memakan waktu berhari-hari dan sangat rentan <em>human error</em>.
+                </p>
+                <p class="font-body text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Transformasi cara kerja tersebut lahir dari penemuan <em>spreadsheet</em> elektronik yang kemudian disempurnakan oleh Microsoft Excel. Memahami <strong>sejarah dan perkembangan Excel</strong> bukan sekadar nostalgia teknologi—dari evolusi ini, kita bisa mengerti mengapa beberapa fitur modern seperti <em>Power Query</em> dan <em>Dynamic Arrays</em> diciptakan untuk menggantikan kebiasaan lama yang lambat, seperti <em>merge cells</em> berlebihan, <em>copy-paste</em> nilai statis, dan rumus bersarang yang sulit diaudit.
+                </p>
+            </section>
+
+            <!-- Era 1 -->
+            <section class="space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">Pra-Excel: Lahirnya Konsep Lembar Kerja Elektronik (1979–1984)</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Sebelum nama Microsoft Excel mendominasi perkantoran, ada dua tonggak penting yang meletakkan fondasi baris, kolom, dan rumus otomatis.
+                </p>
+                <div class="space-y-4 pl-1">
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">VisiCalc (1979) — "Aplikasi Pembunuh" Pertama</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Dirancang oleh Dan Bricklin dan Bob Frankston untuk komputer Apple II, VisiCalc (<em>Visible Calculator</em>) adalah <em>spreadsheet</em> elektronik pertama yang populer. Inovasi terbesarnya sederhana namun revolusioner: ketika satu sel input diubah, seluruh sel yang terhubung lewat rumus langsung menghitung ulang secara otomatis. Fitur inilah yang membuat manajer keuangan dan akuntan berbondong-bondong membeli komputer pribadi untuk pertama kalinya.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Lotus 1-2-3 (1983) — Dominasi Awal di PC Bisnis</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Saat IBM PC mulai masuk ke kantor-kantor besar, Lotus 1-2-3 mengambil alih pasar dengan menggabungkan tiga fungsi dalam satu layar: kalkulasi <em>spreadsheet</em> (1), pembuatan grafik (2), dan pengolahan basis data sederhana (3). Lotus 1-2-3 juga memperkenalkan <em>macro</em> awal dan sistem penamaan rentang sel yang kelak menjadi standar kerja di dunia akuntansi dan operasional.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Era 2 -->
+            <section class="space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">Kelahiran Microsoft Excel dan Pergeseran ke Antarmuka Grafis (1985–1995)</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Microsoft sempat merilis aplikasi <em>spreadsheet</em> bernama <strong>Multiplan</strong> (1982) untuk bersaing dengan Lotus, tetapi kurang berhasil di lingkungan MS-DOS. Titik baliknya terjadi saat Microsoft memilih bertaruh pada antarmuka grafis (<em>GUI</em>).
+                </p>
+                <div class="space-y-4 pl-1">
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Excel 1.0 untuk Macintosh (1985)</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Versi pertama Microsoft Excel justru tidak dirilis untuk Windows, melainkan untuk Apple Macintosh. Berkat layar grafis dan dukungan <em>mouse</em>, pengguna tidak lagi harus menghafal perintah teks panjang untuk memformat tabel atau menggambar grafik.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Masuk ke Ekosistem Windows dan Excel 95</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Pada 1987, Excel 2.0 hadir untuk Windows. Puncaknya terjadi pada era <strong>Excel 5.0 (1993)</strong> dan <strong>Excel 95</strong>, ketika Microsoft memperkenalkan <strong>VBA (Visual Basic for Applications)</strong> dan struktur <em>workbook</em> multi-<em>sheet</em> seperti yang kita kenal hari ini. Kombinasi Excel dengan paket Microsoft Office membuatnya dengan cepat menggusur dominasi Lotus 1-2-3 di hampir seluruh departemen keuangan dan administrasi dunia.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Era 3 -->
+            <section class="space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">Era Ekspansi Analisis &amp; Skala Data (2007–2013)</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Memasuki akhir 2000-an, volume transaksi bisnis melonjak jauh melampaui batas lama lembar kerja.
+                </p>
+                <div class="space-y-4 pl-1">
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Perubahan Format File .xlsx dan Kapasitas Jutaan Baris (Excel 2007)</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Sebelumnya, Excel (<code>.xls</code>) hanya menampung sekitar 65.536 baris dan 256 kolom. Pada Excel 2007, antarmuka menu klasik diganti dengan <strong>Ribbon</strong>, dan format file beralih ke XML terbuka (<code>.xlsx</code>) dengan kapasitas melonjak hingga <strong>1.048.576 baris dan 16.384 kolom</strong>. Ini memungkinkan penyimpanan log transaksi gudang, absensi, dan jurnal harian dalam skala jauh lebih besar.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Lahirnya Mesin BI Modern: Power Query &amp; Power Pivot</h3>
+                        <p class="font-body text-slate-700 leading-relaxed mb-2">
+                            Di rentang Excel 2010–2013 (kemudian menjadi fitur bawaan di Excel 2016 ke atas), Microsoft memperkenalkan dua senjata utama yang mengubah peran Excel dari sekadar kalkulator menjadi alat <em>Business Intelligence</em>:
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-700 font-body">
+                            <li><strong>Power Query (<em>Get &amp; Transform</em>):</strong> mengotomatiskan proses mengambil, membersihkan, dan menggabungkan puluhan file CSV/Excel mentah dari satu folder tanpa merusak data asli.</li>
+                            <li><strong>Power Pivot &amp; DAX:</strong> memungkinkan relasi antartabel layaknya basis data (<em>data model</em>) sehingga analisis jutaan baris tidak lagi membuat file Excel <em>hang</em> akibat terlalu banyak rumus <code>VLOOKUP</code> berat.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabel Evolusi -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">Perbandingan Ringkas Evolusi Era Excel</h2>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="min-w-[600px] w-full text-sm text-left border-collapse">
+                        <thead class="bg-ra-soft text-ra-deep font-bold border-b border-blue-100">
+                            <tr>
+                                <th class="px-4 py-3">Era / Periode</th>
+                                <th class="px-4 py-3">Tonggak Utama</th>
+                                <th class="px-4 py-3">Lompatan Kemampuan</th>
+                                <th class="px-4 py-3">Dampak di Meja Kerja</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700 font-body">
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">1979–1984</td>
+                                <td class="px-4 py-3">VisiCalc &amp; Lotus 1-2-3</td>
+                                <td class="px-4 py-3">Sel saling terhubung &amp; makro dasar</td>
+                                <td class="px-4 py-3">Menghapus hitung ulang manual di kertas <em>ledger</em>.</td>
+                            </tr>
+                            <tr class="bg-slate-50/50">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">1985–1995</td>
+                                <td class="px-4 py-3">Excel Mac, Windows &amp; VBA</td>
+                                <td class="px-4 py-3">Antarmuka grafis, multi-<em>sheet</em>, otomasi VBA</td>
+                                <td class="px-4 py-3">Standarisasi laporan kantor &amp; formulir terstruktur.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">2007–2015</td>
+                                <td class="px-4 py-3">Format <code>.xlsx</code>, Power Query &amp; Pivot</td>
+                                <td class="px-4 py-3">Kapasitas 1 juta+ baris &amp; ETL otomatis</td>
+                                <td class="px-4 py-3">Mengurangi pekerjaan <em>copy-paste</em> rekonsiliasi bulanan.</td>
+                            </tr>
+                            <tr class="bg-slate-50/50">
+                                <td class="px-4 py-3 font-semibold text-ra-navy">2019–Sekarang</td>
+                                <td class="px-4 py-3">Dynamic Arrays, <code>XLOOKUP</code>, Cloud &amp; AI</td>
+                                <td class="px-4 py-3">Rumus <em>spill</em> otomatis, Python/Lambda, kolaborasi <em>real-time</em></td>
+                                <td class="px-4 py-3">Mengganti rumus bertingkat rumit dengan logika ringkas &amp; audit cepat.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Era 4 -->
+            <section class="space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">Excel Modern: Dynamic Arrays, Fungsi Cerdas, dan Kolaborasi Cloud (2019–Saat Ini)</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Dalam beberapa tahun terakhir, cara menulis rumus di Excel mengalami perombakan terbesar sejak era 1990-an.
+                </p>
+
+                <div class="space-y-5 pl-1">
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-bold text-ra-deep">Dynamic Arrays dan Berakhirnya Dominasi VLOOKUP</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Pada versi Microsoft 365 dan Excel 2021+, Microsoft merilis mesin <em>Dynamic Arrays</em>—satu rumus di satu sel kini bisa menumpahkan (<em>spill</em>) hasil ke banyak baris/kolom secara otomatis. Fungsi seperti <strong><code>XLOOKUP</code></strong>, <strong><code>FILTER</code></strong>, <strong><code>UNIQUE</code></strong>, dan <strong><code>SORT</code></strong> menyederhanakan pekerjaan yang sebelumnya membutuhkan <code>INDEX/MATCH</code> panjang atau <em>PivotTable</em> tambahan.
+                        </p>
+                        <div class="space-y-2 pt-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Contoh Pencocokan Data Stok dengan XLOOKUP</span>
+                                <button type="button" data-copy-target="formula-1" class="copy-btn text-xs font-bold text-ra-royal bg-ra-soft hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5">
+                                    <i class="fa-regular fa-copy"></i><span>Salin Rumus</span>
+                                </button>
+                            </div>
+                            <div class="rounded-2xl bg-ra-navy text-blue-50 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+                                <pre id="formula-1" class="font-mono text-sm leading-relaxed whitespace-pre"><code>=XLOOKUP(A2; Sistem!$A$2:$A$1000; Sistem!$C$2:$C$1000; "Kode Tidak Ditemukan"; 0)</code></pre>
+                            </div>
+                            <p class="text-xs text-slate-500 italic">
+                                Catatan: Ganti titik koma (<code>;</code>) dengan koma (<code>,</code>) jika pengaturan regional Excel Anda menggunakan format US/Inggris.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Integrasi Python, Lambda, dan Bantuan AI</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Di rilis Microsoft 365 modern, pengguna tingkat lanjut bahkan dapat mendefinisikan fungsi kustom sendiri tanpa VBA menggunakan <strong><code>LAMBDA</code></strong>, serta memanfaatkan kemampuan komputasi statistik dan bantuan analisis cerdas berbasis teks alami untuk merangkum pola data lebih cepat.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Kolaborasi Real-Time vs Tantangan Disiplin Struktur</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Melalui integrasi OneDrive dan Excel for the Web, tim administrasi dan manajer kini dapat meninjau satu dokumen yang sama tanpa saling menimpa file seperti <code>"Laporan_Final_v3_Revisi.xlsx"</code>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pelajaran Praktis -->
+            <section class="space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">Pelajaran Praktis: Mengapa Memahami Sejarah Ini Penting bagi Admin &amp; Akuntan?</h2>
+                <div class="space-y-4 pl-1">
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Jangan Gunakan Alat 2026 dengan Kebiasaan 1995</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Banyak file kerja di lapangan masih lambat dan rawan selisih bukan karena Excel kurang canggih, melainkan karena struktur datanya masih memakai pola lama: judul tabel di-<em>merge</em> berlapis, input mentah dicampur dengan tampilan cetak, dan angka diformat sebagai teks.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-ra-deep mb-1">Kapan Cukup Rumus, Kapan Harus Naik Kelas?</h3>
+                        <p class="font-body text-slate-700 leading-relaxed">
+                            Untuk rekap harian di bawah beberapa ribu baris, kombinasi Excel Table (<code>Ctrl + T</code>), <code>SUMIFS</code>, dan <code>XLOOKUP</code> sudah sangat memadai dan mudah diaudit. Namun begitu Anda harus menggabungkan belasan file bulanan berulang kali, beralih ke <strong>Power Query</strong> akan menghemat waktu sekaligus menekan risiko salah tempel.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Penutup dan Kesimpulan -->
+            <section class="space-y-3">
+                <div class="bg-ra-soft border-l-4 border-ra-royal px-5 py-4 rounded-r-xl text-slate-700 font-body text-sm sm:text-base leading-relaxed">
+                    <strong class="text-ra-deep block mb-1">Penutup dan Kesimpulan</strong>
+                    Perjalanan panjang dari VisiCalc (1979) hingga Microsoft Excel modern membuktikan bahwa <em>spreadsheet</em> bertahan bukan karena tampilannya, melainkan karena fleksibilitasnya menerjemahkan logika bisnis sehari-hari ke dalam angka yang bisa diaudit. Meski kini telah diperkuat dengan jutaan baris, <em>Power Query</em>, <em>Dynamic Arrays</em>, dan kolaborasi <em>cloud</em>, prinsip utamanya tetap tidak berubah: alat secanggih apa pun hanya akan menghasilkan laporan yang akurat jika fondasi struktur tabel dan disiplin input data dijaga sejak baris pertama.
+                </div>
+            </section>
+
+            <!-- Call to Action (CTA) -->
+            <section class="pt-6 border-t border-slate-100 space-y-4">
+                <p class="font-body text-slate-700 text-sm sm:text-base leading-relaxed">
+                    Ingin langsung mempraktikkan fitur Excel modern pada pekerjaan harian Anda? Mulai dari panduan
+                    <a href="rekonsiliasi-stok-xlookup.html" class="font-semibold text-ra-royal hover:underline">Rekonsiliasi Stok Gudang dengan XLOOKUP &amp; SUMIFS</a>
+                    atau rapikan arsip dokumen kerja Anda di
+                    <a href="../administrasi/struktur-arsip-digital.html" class="font-semibold text-ra-royal hover:underline">Struktur Arsip Digital untuk Audit</a>.
+                    Punya topik Excel lain yang ingin dibedah? Kirimkan usulan Anda lewat halaman
+                    <a href="../../pages/kontak.html" class="font-semibold text-ra-royal hover:underline">Kontak ruangadmin.my.id</a>.
+                </p>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+                    <a href="../../index.html#artikel" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-ra-navy font-bold text-sm hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke Daftar Artikel
+                    </a>
+                    <a href="rekonsiliasi-stok-xlookup.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold text-sm transition-colors">
+                        Artikel Excel Berikutnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </section>
+        </article>
+
+        <!-- SLOT IKLAN ADSENSE 2 (ANTI-CLS) -->
+        <div class="mt-8 ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+            <p class="text-xs text-slate-400">Ruang Iklan Bawah Artikel (Anti-CLS)</p>
+        </div>
+    </main>
+
+    <!-- 4. FOOTER LENGKAP -->
+    <footer class="bg-ra-navy text-slate-300 pt-16 pb-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <div class="lg:col-span-2">
+                    <a href="../../index.html" class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-ra-royal flex items-center justify-center">
+                            <span class="text-white font-extrabold text-lg leading-none">ra</span>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white tracking-tight">ruang<span class="text-ra-sky">admin</span>.my.id</span>
+                    </a>
+                    <p class="font-body text-sm text-slate-400 leading-relaxed max-w-md mb-6">
+                        Portal edukasi dan referensi praktis seputar Excel, akuntansi operasional, administrasi perkantoran, dan manajemen arsip digital untuk mendukung produktivitas kerja di Indonesia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Panduan</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="rekonsiliasi-stok-xlookup.html" class="hover:text-white transition-colors">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="pivot-table-mutasi-gudang.html" class="hover:text-white transition-colors">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../akuntansi/cek-selisih-neraca-saldo.html" class="hover:text-white transition-colors">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../administrasi/struktur-arsip-digital.html" class="hover:text-white transition-colors">Struktur Arsip Digital</a></li>
+                        <li><a href="../administrasi/berita-acara-serah-terima-bapp.html" class="hover:text-white transition-colors">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Informasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="../../pages/tentang.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="../../pages/kontak.html" class="hover:text-white transition-colors">Kontak</a></li>
+                        <li><a href="../../pages/kebijakan-privasi.html" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="../../pages/ketentuan-layanan.html" class="hover:text-white transition-colors">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="../../pages/kebijakan-privasi.html" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
+                    <a href="../../pages/ketentuan-layanan.html" class="hover:text-slate-300 transition-colors">Ketentuan Layanan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. SKRIP UMUM -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const targetId = btn.getAttribute('data-copy-target');
+                const el = document.getElementById(targetId);
+                if (!el) return;
+                const text = el.innerText.trim();
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (_) {
+                    const range = document.createRange();
+                    range.selectNodeContents(el);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                    document.execCommand('copy');
+                    sel.removeAllRanges();
+                }
+                const label = btn.querySelector('span');
+                const prev = label.textContent;
+                label.textContent = 'Tersalin';
+                setTimeout(() => { label.textContent = prev; }, 1600);
+            });
+        });
+    </script>
+</body>
+</html>
