@@ -1,17 +1,61 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ketentuan Layanan — RuangAdmin</title>
-  <link rel="stylesheet" href="../assets/css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi — ruangadmin.my.id</title>
+    <meta name="description" content="Kebijakan privasi ruangadmin.my.id terkait data kunjungan, cookie, dan layanan iklan pihak ketiga.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ra: {
+                            navy: '#0F172A',
+                            deep: '#1E3A8A',
+                            royal: '#2563EB',
+                            royalhover: '#1D4ED8',
+                            sky: '#38BDF8',
+                            soft: '#EFF6FF',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .ad-slot {
+            min-height: 90px;
+        }
+        @media (min-width: 768px) {
+            .ad-slot-leaderboard {
+                min-height: 110px;
+            }
+        }
+    </style>
 </head>
-<body>
-  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- 1. NAVBAR STICKY -->
+    <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Logo ruangadmin -->
-                <a href="../index.html"class="flex items-center gap-2.5 group">
+                <a href="../index.html" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
                         <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
                     </div>
@@ -21,26 +65,19 @@
                     </div>
                 </a>
 
-                <!-- Menu Navigasi Desktop -->
                 <nav class="hidden lg:flex items-center gap-7">
-                    <a href="#pilar" onclick="switchPillarTab('excel')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
-                    <a href="#pilar" onclick="switchPillarTab('akuntansi')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
-                    <a href="#pilar" onclick="switchPillarTab('administrasi')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
-                    <a href="#pilar" onclick="switchPillarTab('arsip')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
-                    <a href="#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                    <a href="../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
+                    <a href="../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
+                    <a href="../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="../index.html#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
                 </nav>
 
-                <!-- Tombol Aksi Desktop -->
                 <div class="hidden lg:flex items-center gap-3">
-                    <a href="pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">
-                        Tentang
-                    </a>
-                    <a href="#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">
-                        Mulai Belajar
-                    </a>
+                    <a href="tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">Tentang</a>
+                    <a href="../index.html#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">Mulai Belajar</a>
                 </div>
 
-                <!-- Tombol Hamburger Mobile -->
                 <div class="lg:hidden flex items-center">
                     <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
                         <i class="fa-solid fa-bars text-xl"></i>
@@ -49,48 +86,131 @@
             </div>
         </div>
 
-        <!-- Menu Navigasi Mobile -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-            <a href="#pilar" onclick="switchPillarTab('excel'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel & Spreadsheet</a>
-            <a href="#pilar" onclick="switchPillarTab('akuntansi'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
-            <a href="#pilar" onclick="switchPillarTab('administrasi'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi & BAPP</a>
-            <a href="#pilar" onclick="switchPillarTab('arsip'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
-            <a href="#artikel" onclick="closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
+            <a href="../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel & Spreadsheet</a>
+            <a href="../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
+            <a href="../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi & BAPP</a>
+            <a href="../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
+            <a href="../index.html#artikel" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
             <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
                 <a href="tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
-                <a href="../index.html#artikel" onclick="closeMobileMenu();" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
+                <a href="../index.html#artikel" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
             </div>
         </div>
     </header>
 
-  <main class="section">
-    <div class="container" style="max-width: 760px;">
-      <h1 style="margin-bottom: 1rem;">Ketentuan Layanan</h1>
-      <p style="margin-bottom: 1rem;"><em>Terakhir diperbarui: Desember 2026</em></p>
-      <p style="margin-bottom: 1rem;">
-        Seluruh konten yang diterbitkan di <strong>ruangadmin.my.id</strong> disajikan semata-mata untuk tujuan informasi dan edukasi umum di bidang administrasi, spreadsheet, akuntansi operasional, dan manajemen.
-      </p>
-      <h2 style="margin: 1.5rem 0 0.5rem;">1. Akurasi &amp; Penggunaan Informasi</h2>
-      <p style="margin-bottom: 1rem;">
-        Kami berupaya menjaga keakuratan setiap panduan dan contoh rumus. Namun, keputusan operasional, perpajakan, atau pembukuan di perusahaan Anda tetap menjadi tanggung jawab pengguna dan disarankan untuk disesuaikan dengan kebijakan internal maupun standar yang berlaku.
-      </p>
-      <h2 style="margin: 1.5rem 0 0.5rem;">2. Hak Cipta</h2>
-      <p style="margin-bottom: 1rem;">
-        Artikel dan tata letak asli di situs ini tidak boleh disalin secara penuh untuk diterbitkan ulang tanpa izin tertulis dari pengelola RuangAdmin.
-      </p>
-    </div>
-  </main>
+    <!-- HEADER HALAMAN -->
+    <section class="hero-pattern text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-xs sm:text-sm text-blue-200 mb-4 flex items-center gap-2">
+                <a href="../index.html" class="hover:text-white transition-colors">Beranda</a>
+                <span>/</span>
+                <span class="text-white font-semibold">Kebijakan Privasi</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Kebijakan Privasi</h1>
+            <p class="font-body text-slate-300 text-base sm:text-lg max-w-2xl">
+                Transparansi pengelolaan informasi dasar, cookie, dan layanan pihak ketiga di ruangadmin.my.id.
+            </p>
+        </div>
+    </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 RuangAdmin (ruangadmin.my.id).</p>
-      <div class="footer-links">
-        <a href="tentang.html">Tentang</a>
-        <a href="kontak.html">Kontak</a>
-        <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
-        <a href="ketentuan-layanan.html">Ketentuan Layanan</a>
-      </div>
-    </div>
-  </footer>
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
+            <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-royal"></i>Terakhir diperbarui: 20 Desember 2026</span>
+                <span class="bg-ra-soft text-ra-deep font-semibold px-3 py-1 rounded-full">Dokumen Legal</span>
+            </div>
+
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-ra-navy">1. Informasi yang Dikumpulkan</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    <strong>ruangadmin.my.id</strong> dapat dibaca tanpa pendaftaran akun. Informasi yang muncul hanya sebatas data teknis standar saat peramban mengakses halaman (seperti jenis perangkat atau halaman yang dikunjungi) serta informasi yang Anda kirimkan secara sukarela melalui <a href="kontak.html" class="text-ra-royal font-semibold hover:underline">halaman kontak</a>.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-ra-navy">2. Cookie & Iklan Pihak Ketiga</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Situs ini dapat menampilkan iklan melalui jaringan pihak ketiga seperti Google AdSense yang menggunakan cookie untuk menyajikan iklan relevan berdasarkan kunjungan ke situs ini maupun situs lain. Anda dapat mengatur atau menonaktifkan preferensi cookie melalui pengaturan peramban Anda.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-ra-navy">3. Keamanan & Tautan Eksternal</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Artikel mungkin memuat tautan menuju dokumentasi atau alat eksternal. Kami tidak mengendalikan kebijakan privasi situs pihak ketiga tersebut.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-ra-navy">4. Pertanyaan Privasi</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi <a href="kontak.html" class="text-ra-royal font-semibold hover:underline">redaksi ruangadmin.my.id</a>.
+                </p>
+            </section>
+        </article>
+
+        <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+            <p class="text-xs text-slate-400">Ruang Iklan Responsif (Anti-CLS)</p>
+        </div>
+    </main>
+
+    <!-- 7. FOOTER LENGKAP -->
+    <footer class="bg-ra-navy text-slate-300 pt-16 pb-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <div class="lg:col-span-2">
+                    <a href="../index.html" class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-ra-royal flex items-center justify-center">
+                            <span class="text-white font-extrabold text-lg leading-none">ra</span>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white tracking-tight">ruang<span class="text-ra-sky">admin</span>.my.id</span>
+                    </a>
+                    <p class="font-body text-sm text-slate-400 leading-relaxed max-w-md mb-6">
+                        Portal edukasi dan referensi praktis seputar Excel, akuntansi operasional, administrasi perkantoran, dan manajemen arsip digital untuk mendukung produktivitas kerja di Indonesia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Panduan</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="../artikel/excel/rekonsiliasi-stok-xlookup.html" class="hover:text-white transition-colors">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="../artikel/excel/pivot-table-mutasi-gudang.html" class="hover:text-white transition-colors">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../artikel/akuntansi/cek-selisih-neraca-saldo.html" class="hover:text-white transition-colors">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../artikel/administrasi/struktur-arsip-digital.html" class="hover:text-white transition-colors">Struktur Arsip Digital</a></li>
+                        <li><a href="../artikel/administrasi/berita-acara-serah-terima-bapp.html" class="hover:text-white transition-colors">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Informasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="tentang.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="kontak.html" class="hover:text-white transition-colors">Kontak</a></li>
+                        <li><a href="kebijakan-privasi.html" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="ketentuan-layanan.html" class="hover:text-white transition-colors">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="kebijakan-privasi.html" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
+                    <a href="ketentuan-layanan.html" class="hover:text-slate-300 transition-colors">Ketentuan Layanan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+    </script>
 </body>
 </html>
