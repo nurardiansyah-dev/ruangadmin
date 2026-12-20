@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ketentuan Layanan — ruangadmin.my.id</title>
-    <meta name="description" content="Ketentuan penggunaan konten, rumus Excel, contoh format administrasi, dan batasan tanggung jawab di ruangadmin.my.id.">
+    <title>Kontak — ruangadmin.my.id</title>
+    <meta name="description" content="Hubungi redaksi ruangadmin.my.id untuk pertanyaan, koreksi panduan Excel dan akuntansi, atau saran topik administrasi.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,51 +105,85 @@
             <div class="text-xs sm:text-sm text-blue-200 mb-4 flex items-center gap-2">
                 <a href="../index.html" class="hover:text-white transition-colors">Beranda</a>
                 <span>/</span>
-                <span class="text-white font-semibold">Ketentuan Layanan</span>
+                <span class="text-white font-semibold">Kontak</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Ketentuan Layanan</h1>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Hubungi ruangadmin.my.id</h1>
             <p class="font-body text-slate-300 text-base sm:text-lg max-w-2xl">
-                Aturan penggunaan panduan, rumus, dan referensi administrasi yang diterbitkan di ruangadmin.my.id.
+                Kirim masukan topik Excel, koreksi perhitungan akuntansi, atau pertanyaan seputar dokumen administrasi.
             </p>
         </div>
     </section>
 
     <!-- KONTEN UTAMA -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
-        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
-            <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
-                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-royal"></i>Terakhir diperbarui: 20 Desember 2026</span>
-                <span class="bg-ra-soft text-ra-deep font-semibold px-3 py-1 rounded-full">Dokumen Legal</span>
-            </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <article class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <h2 class="text-xl font-bold text-ra-navy mb-2">Kirim Pesan</h2>
+                <p class="text-sm text-slate-600 mb-6">Formulir ini menyiapkan draf pesan ke email redaksi (tanpa mengirim data sensitif atau rahasia perusahaan).</p>
 
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-ra-navy">1. Sifat Informasi & Edukasi</h2>
-                <p class="font-body text-slate-700 leading-relaxed">
-                    Seluruh artikel, contoh rumus spreadsheet, dan kerangka dokumen di <strong>ruangadmin.my.id</strong> bersifat edukatif dan referensi kerja. Penyesuaian terhadap kebijakan internal perusahaan, kontrak kerja, atau peraturan perpajakan/akuntansi yang berlaku tetap menjadi tanggung jawab pengguna.
-                </p>
-            </section>
+                <form id="contact-form" class="space-y-4">
+                    <div>
+                        <label for="nama" class="block text-sm font-semibold text-ra-navy mb-1.5">Nama</label>
+                        <input id="nama" name="nama" type="text" required placeholder="Nama Anda" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-ra-royal focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-ra-navy mb-1.5">Email Balasan</label>
+                        <input id="email" name="email" type="email" required placeholder="nama@contoh.com" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-ra-royal focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="topik" class="block text-sm font-semibold text-ra-navy mb-1.5">Topik</label>
+                        <select id="topik" name="topik" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:border-ra-royal focus:outline-none">
+                            <option value="Saran Artikel Excel">Saran Artikel Excel</option>
+                            <option value="Akuntansi & Neraca Saldo">Akuntansi & Neraca Saldo</option>
+                            <option value="Administrasi & BAPP">Administrasi & BAPP</option>
+                            <option value="Koreksi Tautan / Konten">Koreksi Tautan / Konten</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="pesan" class="block text-sm font-semibold text-ra-navy mb-1.5">Pesan</label>
+                        <textarea id="pesan" name="pesan" rows="4" required placeholder="Tuliskan pertanyaan atau masukan Anda..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-ra-royal focus:outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all inline-flex items-center justify-center gap-2">
+                        <span>Buka di Aplikasi Email</span>
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+            </article>
 
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-ra-navy">2. Verifikasi Sebelum Eksekusi</h2>
-                <p class="font-body text-slate-700 leading-relaxed">
-                    Sebelum menerapkan formula atau struktur dokumen pada data produksi maupun laporan keuangan resmi, lakukan pengujian pada sampel data dan verifikasi lintas pihak terkait.
-                </p>
-            </section>
+            <aside class="lg:col-span-5 space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                    <h2 class="text-lg font-bold text-ra-navy">Informasi Redaksi</h2>
+                    <div class="text-sm text-slate-600 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-globe text-ra-royal mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-ra-navy">Situs</p>
+                                <p>https://ruangadmin.my.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope text-ra-royal mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-ra-navy">Email</p>
+                                <p>redaksi@ruangadmin.my.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-regular fa-clock text-ra-royal mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-ra-navy">Waktu Tinjauan</p>
+                                <p>Hari kerja (respons bertahap sesuai antrean).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-ra-navy">3. Hak Cipta & Penggunaan Wajar</h2>
-                <p class="font-body text-slate-700 leading-relaxed">
-                    Anda diperbolehkan mengutip bagian singkat panduan untuk pembelajaran internal dengan mencantumkan sumber <strong>ruangadmin.my.id</strong>, namun tidak diperkenankan menyalin mentah seluruh situs untuk dipublikasikan ulang sebagai karya sendiri.
-                </p>
-            </section>
-
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-ra-navy">4. Perubahan Ketentuan</h2>
-                <p class="font-body text-slate-700 leading-relaxed">
-                    Ketentuan ini dapat diperbarui sewaktu-waktu seiring pengembangan situs. Untuk masukan atau laporan kekeliruan, buka <a href="kontak.html" class="text-ra-royal font-semibold hover:underline">halaman kontak</a>.
-                </p>
-            </section>
-        </article>
+                <div class="bg-ra-soft/80 border border-blue-100 rounded-2xl p-6 text-sm text-slate-700 space-y-2">
+                    <p class="font-bold text-ra-navy">Catatan Keamanan Data</p>
+                    <p>Mohon tidak mengirimkan slip gaji, nomor rekening pribadi, faktur rahasia, atau dokumen internal perusahaan melalui pesan.</p>
+                </div>
+            </aside>
+        </div>
 
         <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
             <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
@@ -210,6 +244,19 @@
         const mobileMenu = document.getElementById('mobile-menu');
         if (mobileMenuBtn && mobileMenu) {
             mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nama = document.getElementById('nama').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const topik = document.getElementById('topik').value;
+                const pesan = document.getElementById('pesan').value.trim();
+                const subject = encodeURIComponent(`[ruangadmin.my.id] ${topik} — ${nama}`);
+                const body = encodeURIComponent(`Nama: ${nama}\nEmail: ${email}\nTopik: ${topik}\n\n${pesan}`);
+                window.location.href = `mailto:redaksi@ruangadmin.my.id?subject=${subject}&body=${body}`;
+            });
         }
     </script>
 </body>
