@@ -1,85 +1,331 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cara Rekonsiliasi Data Stok Gudang dengan XLOOKUP &amp; SUMIFS — RuangAdmin</title>
-  <meta name="description" content="Panduan praktis mencocokkan saldo fisik gudang dan mutasi pembukuan di Excel menggunakan SUMIFS serta XLOOKUP agar selisih cepat terdeteksi." />
-  <link rel="stylesheet" href="../../assets/css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara Rekonsiliasi Data Stok Gudang dengan XLOOKUP &amp; SUMIFS — ruangadmin.my.id</title>
+    <meta name="description" content="Panduan praktis mencocokkan saldo fisik gudang dan mutasi pembukuan di Excel menggunakan SUMIFS serta XLOOKUP agar selisih cepat terdeteksi.">
+    <link rel="canonical" href="https://ruangadmin.my.id/artikel/excel/rekonsiliasi-stok-xlookup.html">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ra: {
+                            navy: '#0F172A',
+                            deep: '#1E3A8A',
+                            royal: '#2563EB',
+                            royalhover: '#1D4ED8',
+                            sky: '#38BDF8',
+                            soft: '#EFF6FF',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Anti-CLS untuk slot iklan AdSense */
+        .ad-slot {
+            min-height: 90px;
+        }
+        @media (min-width: 768px) {
+            .ad-slot-leaderboard {
+                min-height: 110px;
+            }
+        }
+    </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="../../" class="brand">Ruang<span>Admin</span></a>
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="../../#pilar">Pilar</a>
-        <a href="../../#terbaru">Artikel Terbaru</a>
-        <a href="../../pages/kontak.html">Kontak</a>
-      </nav>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- 1. NAVBAR STICKY (Path ../../ untuk artikel/excel/*.html) -->
+    <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../../index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold text-ra-navy tracking-tight leading-none">ruang<span class="text-ra-royal">admin</span></span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-ra-royal transition-colors">Excel</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="../../index.html#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="../../pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">Tentang</a>
+                    <a href="../../index.html#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">Mulai Belajar</a>
+                </div>
+
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel &amp; Spreadsheet</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi &amp; BAPP</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
+            <a href="../../index.html#artikel" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+                <a href="../../pages/tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
+                <a href="../../index.html#artikel" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HEADER ARTIKEL -->
+    <section class="hero-pattern text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-xs sm:text-sm text-blue-200 mb-4 flex flex-wrap items-center gap-2">
+                <a href="../../index.html" class="hover:text-white transition-colors">Beranda</a>
+                <span>/</span>
+                <a href="../../index.html#pilar" class="hover:text-white transition-colors">Excel</a>
+                <span>/</span>
+                <span class="text-white font-semibold">Rekonsiliasi Stok XLOOKUP &amp; SUMIFS</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-ra-sky mb-4">
+                <i class="fa-solid fa-table"></i> Excel &amp; Spreadsheet
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+                Cara Rekonsiliasi Data Stok Gudang dengan XLOOKUP &amp; SUMIFS
+            </h1>
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
+                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-sky"></i>Diperbarui: Desember 2026</span>
+                <span><i class="fa-solid fa-folder-open mr-1.5 text-ra-sky"></i>Kategori: Excel &amp; Spreadsheet</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLOT IKLAN ADSENSE 1 (ANTI-CLS) -->
+    <div class="bg-ra-soft/60 border-b border-blue-100 py-4">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+                <p class="text-xs text-slate-400">Ruang Iklan Atas Artikel (Anti-CLS)</p>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <main class="section">
-    <article class="container" style="max-width: 780px;">
-      <span class="badge">Excel</span>
-      <h1 style="font-size: clamp(1.6rem, 3.5vw, 2.25rem); line-height: 1.25; margin: 0.5rem 0 0.75rem;">
-        Cara Rekonsiliasi Data Stok Gudang dengan XLOOKUP &amp; SUMIFS
-      </h1>
-      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.75rem;">
-        Diperbarui: Desember 2026 &bull; Kategori: Excel &amp; Spreadsheet
-      </p>
+    <!-- KONTEN ARTIKEL -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+            <section class="space-y-4">
+                <p class="font-body text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Selisih antara catatan kartu stok dan hasil stok opname sering baru ketahuan saat tutup buku bulanan. Dengan memisahkan data mentah mutasi lalu menggabungkannya memakai <strong>SUMIFS</strong> dan <strong>XLOOKUP</strong>, proses rekonsiliasi bisa diulang setiap minggu tanpa menyalin angka secara manual.
+                </p>
+            </section>
 
-      <p style="margin-bottom: 1rem;">
-        Selisih antara catatan kartu stok dan hasil stok opname sering baru ketahuan saat tutup buku bulanan. Dengan memisahkan data mentah mutasi lalu menggabungkannya memakai <strong>SUMIFS</strong> dan <strong>XLOOKUP</strong>, proses rekonsiliasi bisa diulang setiap minggu tanpa menyalin angka secara manual.
-      </p>
+            <!-- 1. Struktur Sheet -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">1. Siapkan Struktur Sheet yang Bersih</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Gunakan minimal tiga sheet agar rumus tidak saling menimpa:
+                </p>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="min-w-[560px] w-full text-sm text-left border-collapse">
+                        <thead class="bg-ra-soft text-ra-deep font-bold border-b border-blue-100">
+                            <tr>
+                                <th class="px-4 py-3">Nama Sheet</th>
+                                <th class="px-4 py-3">Struktur Kolom Utama</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700 font-body">
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Master_Barang</td>
+                                <td class="px-4 py-3"><code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Kode_Item</code> (A), <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Nama_Barang</code> (B), <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Satuan</code> (C), dan <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Saldo_Awal</code> (D).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Mutasi</td>
+                                <td class="px-4 py-3"><code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Tanggal</code> (A), <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Kode_Item</code> (B), <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Jenis</code> (C: <code class="font-mono text-xs">MASUK</code>/<code class="font-mono text-xs">KELUAR</code>), dan <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Qty</code> (D).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold text-ra-navy">Rekonsiliasi</td>
+                                <td class="px-4 py-3">Daftar item unik beserta kolom <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Stok_Fisik</code> (E).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">1. Siapkan Struktur Sheet yang Bersih</h2>
-      <p style="margin-bottom: 0.75rem;">
-        Gunakan minimal tiga sheet agar rumus tidak saling menimpa:
-      </p>
-      <ul style="margin: 0 0 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
-        <li><strong>Master_Barang:</strong> kolom <code>Kode_Item</code> (A), <code>Nama_Barang</code> (B), <code>Satuan</code> (C), dan <code>Saldo_Awal</code> (D).</li>
-        <li><strong>Mutasi:</strong> kolom <code>Tanggal</code> (A), <code>Kode_Item</code> (B), <code>Jenis</code> (C: <code>MASUK</code>/<code>KELUAR</code>), dan <code>Qty</code> (D).</li>
-        <li><strong>Rekonsiliasi:</strong> daftar item unik beserta kolom <code>Stok_Fisik</code> (E).</li>
-      </ul>
-
-      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">2. Hitung Total Masuk, Keluar, dan Saldo Buku</h2>
-      <p style="margin-bottom: 0.75rem;">
-        Pada sheet <strong>Rekonsiliasi</strong> (asumsikan <code>Kode_Item</code> berada di sel <code>A2</code>):
-      </p>
-      <pre style="background: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1rem;"><code>Total Masuk  : =SUMIFS(Mutasi!$D$2:$D$500, Mutasi!$B$2:$B$500, A2, Mutasi!$C$2:$C$500, "MASUK")
+            <!-- 2. Total Masuk, Keluar, Saldo Buku -->
+            <section class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">2. Hitung Total Masuk, Keluar, dan Saldo Buku</h2>
+                    <button type="button" data-copy-target="formula-mutasi" class="copy-btn text-xs font-bold text-ra-royal bg-ra-soft hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Rumus</span>
+                    </button>
+                </div>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Pada sheet <strong>Rekonsiliasi</strong> (asumsikan <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">Kode_Item</code> berada di sel <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">A2</code>):
+                </p>
+                <div class="rounded-2xl bg-ra-navy text-blue-50 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+                    <pre id="formula-mutasi" class="font-mono text-sm leading-relaxed whitespace-pre"><code>Total Masuk  : =SUMIFS(Mutasi!$D$2:$D$500, Mutasi!$B$2:$B$500, A2, Mutasi!$C$2:$C$500, "MASUK")
 Total Keluar : =SUMIFS(Mutasi!$D$2:$D$500, Mutasi!$B$2:$B$500, A2, Mutasi!$C$2:$C$500, "KELUAR")
 Saldo Awal   : =XLOOKUP(A2, Master_Barang!$A$2:$A$200, Master_Barang!$D$2:$D$200, 0)</code></pre>
-      <p style="margin-bottom: 1rem;">
-        Rumus <strong>Saldo Buku</strong> di kolom berikutnya cukup <code>=Saldo_Awal + Total_Masuk - Total_Keluar</code>. Jika ada kode barang yang belum terdaftar di master, argumen <code>0</code> pada <code>XLOOKUP</code> mencegah error <code>#N/A</code> berantai.
-      </p>
+                </div>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Rumus <strong>Saldo Buku</strong> di kolom berikutnya cukup <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">=Saldo_Awal + Total_Masuk - Total_Keluar</code>. Jika ada kode barang yang belum terdaftar di master, argumen <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">0</code> pada <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">XLOOKUP</code> mencegah error <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">#N/A</code> berantai.
+                </p>
+            </section>
 
-      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">3. Hitung Selisih &amp; Tandai Prioritas Audit</h2>
-      <pre style="background: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1rem;"><code>=IF(E2="", "BELUM OPNAME", IF(E2-F2=0, "COCOK", "SELISIH: " &amp; TEXT(E2-F2, "#,##0.##")))</code></pre>
+            <!-- 3. Hitung Selisih & Audit -->
+            <section class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">3. Hitung Selisih &amp; Tandai Prioritas Audit</h2>
+                    <button type="button" data-copy-target="formula-selisih" class="copy-btn text-xs font-bold text-ra-royal bg-ra-soft hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Rumus</span>
+                    </button>
+                </div>
+                <div class="rounded-2xl bg-slate-900 text-sky-200 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+                    <pre id="formula-selisih" class="font-mono text-sm leading-relaxed whitespace-pre"><code>=IF(E2="", "BELUM OPNAME", IF(E2-F2=0, "COCOK", "SELISIH: " &amp; TEXT(E2-F2, "#,##0.##")))</code></pre>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Catatan: sesuaikan pemisah argumen koma (<code class="font-mono">,</code>) atau titik koma (<code class="font-mono">;</code>) dengan pengaturan regional Excel Anda.
+                </p>
+            </section>
 
-      <div style="background: #eff6ff; border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: 6px; margin: 1.5rem 0;">
-        <strong>Catatan Audit:</strong> Bersihkan spasi tersembunyi dengan <code>TRIM</code> dan samakan kapitalisasi kode barang sebelum menarik <code>XLOOKUP</code>. Untuk item yang berselisih, telusuri dulu transaksi ganda atau salah pilih satuan.
-      </div>
+            <!-- Catatan Audit -->
+            <div class="bg-ra-soft border-l-4 border-ra-royal px-5 py-4 rounded-r-xl text-slate-700 font-body text-sm sm:text-base leading-relaxed">
+                <strong class="text-ra-deep">Catatan Audit:</strong> Bersihkan spasi tersembunyi dengan <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-blue-100">TRIM</code> dan samakan kapitalisasi kode barang sebelum menarik <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-blue-100">XLOOKUP</code>. Untuk item yang berselisih, telusuri dulu transaksi ganda atau salah pilih satuan.
+            </div>
 
-      <h2 style="font-size: 1.3rem; margin: 1.75rem 0 0.75rem;">4. Ringkasan</h2>
-      <p style="margin-bottom: 2rem;">
-        Kombinasi <code>SUMIFS</code> dan <code>XLOOKUP</code> membuat rekonsiliasi stok lebih cepat diaudit karena sumber mutasi tetap utuh dan selisih langsung terklasifikasi.
-      </p>
+            <!-- 4. Ringkasan -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">4. Ringkasan</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Kombinasi <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">SUMIFS</code> dan <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">XLOOKUP</code> membuat rekonsiliasi stok lebih cepat diaudit karena sumber mutasi tetap utuh dan selisih langsung terklasifikasi.
+                </p>
+            </section>
 
-      <p><a href="../../" class="card-link">← Kembali ke Beranda RuangAdmin</a></p>
-    </article>
-  </main>
+            <!-- Navigasi Bawah Artikel -->
+            <section class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <a href="../../index.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-ra-navy font-bold text-sm hover:bg-slate-50 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke Beranda RuangAdmin
+                </a>
+                <a href="pivot-table-mutasi-gudang.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold text-sm transition-colors">
+                    Lanjut: Pivot Table Mutasi Gudang <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </section>
+        </article>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 RuangAdmin (ruangadmin.my.id). Seluruh hak cipta dilindungi.</p>
-      <div class="footer-links">
-        <a href="../../pages/tentang.html">Tentang</a>
-        <a href="../../pages/kontak.html">Kontak</a>
-        <a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a>
-        <a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a>
-      </div>
-    </div>
-  </footer>
+        <!-- SLOT IKLAN ADSENSE 2 (ANTI-CLS) -->
+        <div class="mt-8 ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+            <p class="text-xs text-slate-400">Ruang Iklan Bawah Artikel (Anti-CLS)</p>
+        </div>
+    </main>
+
+    <!-- 7. FOOTER LENGKAP (Path ../../) -->
+    <footer class="bg-ra-navy text-slate-300 pt-16 pb-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <div class="lg:col-span-2">
+                    <a href="../../index.html" class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-ra-royal flex items-center justify-center">
+                            <span class="text-white font-extrabold text-lg leading-none">ra</span>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white tracking-tight">ruang<span class="text-ra-sky">admin</span>.my.id</span>
+                    </a>
+                    <p class="font-body text-sm text-slate-400 leading-relaxed max-w-md mb-6">
+                        Portal edukasi dan referensi praktis seputar Excel, akuntansi operasional, administrasi perkantoran, dan manajemen arsip digital untuk mendukung produktivitas kerja di Indonesia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Panduan</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="rekonsiliasi-stok-xlookup.html" class="hover:text-white transition-colors">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="pivot-table-mutasi-gudang.html" class="hover:text-white transition-colors">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../akuntansi/cek-selisih-neraca-saldo.html" class="hover:text-white transition-colors">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../administrasi/struktur-arsip-digital.html" class="hover:text-white transition-colors">Struktur Arsip Digital</a></li>
+                        <li><a href="../administrasi/berita-acara-serah-terima-bapp.html" class="hover:text-white transition-colors">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Informasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="../../pages/tentang.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="../../pages/kontak.html" class="hover:text-white transition-colors">Kontak</a></li>
+                        <li><a href="../../pages/kebijakan-privasi.html" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="../../pages/ketentuan-layanan.html" class="hover:text-white transition-colors">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="../../pages/kebijakan-privasi.html" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
+                    <a href="../../pages/ketentuan-layanan.html" class="hover:text-slate-300 transition-colors">Ketentuan Layanan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const targetId = btn.getAttribute('data-copy-target');
+                const el = document.getElementById(targetId);
+                if (!el) return;
+                const text = el.innerText.trim();
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (_) {
+                    const range = document.createRange();
+                    range.selectNodeContents(el);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                    document.execCommand('copy');
+                    sel.removeAllRanges();
+                }
+                const label = btn.querySelector('span');
+                const prev = label.textContent;
+                label.textContent = 'Tersalin';
+                setTimeout(() => { label.textContent = prev; }, 1600);
+            });
+        });
+    </script>
 </body>
 </html>
