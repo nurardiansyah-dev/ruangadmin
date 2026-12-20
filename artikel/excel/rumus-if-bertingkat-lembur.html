@@ -1,75 +1,386 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rumus IF Bertingkat untuk Menghitung Lembur di Excel — Ruang Admin</title>
-  <meta name="description" content="Panduan praktis memakai rumus IF bertingkat di Excel untuk menghitung jam lembur harian, memisahkan jam normal vs lembur, dan validasi jam kerja.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumus IF Bertingkat untuk Menghitung Lembur di Excel — ruangadmin.my.id</title>
+    <meta name="description" content="Panduan praktis memakai rumus IF bertingkat di Excel untuk menghitung jam lembur harian, memisahkan jam normal vs lembur, dan validasi jam kerja.">
+    <link rel="canonical" href="https://ruangadmin.my.id/artikel/excel/rumus-if-bertingkat-lembur.html">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ra: {
+                            navy: '#0F172A',
+                            deep: '#1E3A8A',
+                            royal: '#2563EB',
+                            royalhover: '#1D4ED8',
+                            sky: '#38BDF8',
+                            soft: '#EFF6FF',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Anti-CLS untuk slot iklan AdSense */
+        .ad-slot {
+            min-height: 90px;
+        }
+        @media (min-width: 768px) {
+            .ad-slot-leaderboard {
+                min-height: 110px;
+            }
+        }
+    </style>
 </head>
-<body>
-  <main>
-    <article>
-      <h1>Rumus IF Bertingkat untuk Menghitung Lembur di Excel</h1>
-      <p>Menghitung jam lembur secara manual dari rekap absensi harian sangat rawan salah, terutama saat ada karyawan yang pulang lebih awal, istirahat tidak terhitung, atau lembur bertingkat. Dengan rumus <strong>IF bertingkat</strong> di Excel, Anda bisa memisahkan jam kerja normal dan jam lembur secara otomatis.</p>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden flex flex-col min-h-screen">
 
-      <h2>1. Logika Dasar Perhitungan Jam Lembur</h2>
-      <p>Misalnya, dalam satu hari kerja normal berlaku batas <strong>8 jam</strong> (sudah dikurangi jam istirahat). Aturan sederhananya:</p>
-      <ul>
-        <li>Jika total jam kerja &le; 8 jam: tidak ada lembur (<strong>0 jam</strong>).</li>
-        <li>Jika total jam kerja &gt; 8 jam dan &le; 10 jam: kelebihan masuk ke <strong>Lembur Tingkat 1</strong> (maksimal 2 jam).</li>
-        <li>Jika total jam kerja &gt; 10 jam: 2 jam pertama masuk <strong>Lembur Tingkat 1</strong>, sisanya masuk <strong>Lembur Tingkat 2</strong>.</li>
-      </ul>
+    <!-- 1. NAVBAR STICKY (Path ../../ untuk artikel/excel/*.html) -->
+    <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../../index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold text-ra-navy tracking-tight leading-none">ruang<span class="text-ra-royal">admin</span></span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
+                    </div>
+                </a>
 
-      <h2>2. Contoh Struktur Tabel</h2>
-      <table border="1" cellpadding="6" cellspacing="0">
-        <thead>
-          <tr>
-            <th>Kolom</th>
-            <th>Header</th>
-            <th>Contoh Nilai</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>A</td><td>Nama Karyawan</td><td>Budi</td></tr>
-          <tr><td>B</td><td>Total Jam Kerja (Net)</td><td>11,5</td></tr>
-          <tr><td>C</td><td>Jam Normal</td><td><em>Rumus</em></td></tr>
-          <tr><td>D</td><td>Lembur 1 (Maks 2 Jam)</td><td><em>Rumus</em></td></tr>
-          <tr><td>E</td><td>Lembur 2 (&gt;10 Jam)</td><td><em>Rumus</em></td></tr>
-        </tbody>
-      </table>
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-ra-royal transition-colors">Excel</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
+                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="../../index.html#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                </nav>
 
-      <h2>3. Rumus IF Bertingkat di Excel</h2>
-      <p><em>Catatan: rumus di bawah memakai pemisah titik koma (<code>;</code>) untuk Excel lokal Indonesia. Jika Excel Anda berbahasa Inggris/US, ganti <code>;</code> dengan koma (<code>,</code>).</em></p>
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="../../pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">Tentang</a>
+                    <a href="../../index.html#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">Mulai Belajar</a>
+                </div>
 
-      <h3>A. Jam Kerja Normal (Kolom C)</h3>
-      <pre><code>=IF(B2="";"";IF(B2&gt;=8;8;B2))</code></pre>
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
 
-      <h3>B. Lembur Tingkat 1 — Maksimal 2 Jam (Kolom D)</h3>
-      <pre><code>=IF(B2="";"";IF(B2&lt;=8;0;IF(B2&lt;=10;B2-8;2)))</code></pre>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel &amp; Spreadsheet</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi &amp; BAPP</a>
+            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
+            <a href="../../index.html#artikel" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+                <a href="../../pages/tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
+                <a href="../../index.html#artikel" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
+            </div>
+        </div>
+    </header>
 
-      <h3>C. Lembur Tingkat 2 — Kelebihan di Atas 10 Jam (Kolom E)</h3>
-      <pre><code>=IF(B2="";"";IF(B2&lt;=10;0;B2-10))</code></pre>
+    <!-- HEADER ARTIKEL -->
+    <section class="hero-pattern text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-xs sm:text-sm text-blue-200 mb-4 flex flex-wrap items-center gap-2">
+                <a href="../../index.html" class="hover:text-white transition-colors">Beranda</a>
+                <span>/</span>
+                <a href="../../index.html#pilar" class="hover:text-white transition-colors">Excel</a>
+                <span>/</span>
+                <span class="text-white font-semibold">Rumus IF Bertingkat Lembur</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-ra-sky mb-4">
+                <i class="fa-solid fa-table"></i> Excel &amp; Spreadsheet
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+                Rumus IF Bertingkat untuk Menghitung Lembur di Excel
+            </h1>
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
+                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-sky"></i>20 Desember 2026</span>
+                <span><i class="fa-solid fa-clock mr-1.5 text-ra-sky"></i>Panduan Formula &amp; Audit</span>
+            </div>
+        </div>
+    </section>
 
-      <h2>4. Validasi Input Agar Tidak Salah Hitung</h2>
-      <p>Agar rekap tidak menghasilkan angka negatif atau error saat ada sel kosong/teks:</p>
-      <ul>
-        <li>Tambahkan pengecekan angka negatif dengan <strong>IF(B2&lt;0;"Cek Input";...)</strong>.</li>
-        <li>Gunakan <strong>Data Validation</strong> (tab <em>Data &rarr; Data Validation &rarr; Decimal</em>) dengan rentang <code>0</code> sampai <code>24</code> untuk kolom Total Jam Kerja.</li>
-      </ul>
+    <!-- SLOT IKLAN ADSENSE 1 (ANTI-CLS) -->
+    <div class="bg-ra-soft/60 border-b border-blue-100 py-4">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+                <p class="text-xs text-slate-400">Ruang Iklan Atas Artikel (Anti-CLS)</p>
+            </div>
+        </div>
+    </div>
 
-      <h2>5. Kesalahan Umum yang Sering Terjadi</h2>
-      <ul>
-        <li><strong>Lupa mengurangi jam istirahat:</strong> Pastikan kolom <code>B2</code> sudah berisi jam kerja bersih.</li>
-        <li><strong>Salah urutan kondisi IF:</strong> Selalu urutkan kondisi dari batas paling kecil ke besar (atau sebaliknya) agar cabang logika tidak saling menimpa.</li>
-        <li><strong>Beda pemisah argumen:</strong> Muncul error formula biasanya karena beda <code>;</code> vs <code>,</code> sesuai pengaturan regional komputer.</li>
-      </ul>
+    <!-- KONTEN ARTIKEL -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+            <section class="space-y-3">
+                <p class="font-body text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Menghitung jam lembur secara manual dari rekap absensi harian sangat rawan salah, terutama saat ada karyawan yang pulang lebih awal, istirahat tidak terhitung, atau lembur bertingkat. Dengan rumus <strong>IF bertingkat</strong> di Excel, Anda bisa memisahkan jam kerja normal dan jam lembur secara otomatis.
+                </p>
+            </section>
 
-      <h2>FAQ Singkat</h2>
-      <h3>Apakah rumus ini berlaku untuk lembur shift malam?</h3>
-      <p>Bisa, selama total jam kerja bersih (<code>B2</code>) sudah dihitung benar menggunakan selisih waktu pulang dan masuk yang memperhitungkan pergantian hari.</p>
-      <h3>Bagaimana jika batas jam kerja perusahaan saya 7 jam (6 hari kerja)?</h3>
-      <p>Cukup ganti angka <code>8</code> menjadi <code>7</code>, dan angka <code>10</code> menjadi <code>9</code> pada ketiga rumus di atas.</p>
-    </article>
-  </main>
+            <!-- 1. Logika Dasar -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">1. Logika Dasar Perhitungan Jam Lembur</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Misalnya, dalam satu hari kerja normal berlaku batas <strong>8 jam</strong> (sudah dikurangi jam istirahat). Aturan sederhananya:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 text-slate-700 font-body">
+                    <li>Jika total jam kerja &le; 8 jam: tidak ada lembur (<strong>0 jam</strong>).</li>
+                    <li>Jika total jam kerja &gt; 8 jam dan &le; 10 jam: kelebihan masuk ke <strong>Lembur Tingkat 1</strong> (maksimal 2 jam).</li>
+                    <li>Jika total jam kerja &gt; 10 jam: 2 jam pertama masuk <strong>Lembur Tingkat 1</strong>, sisanya masuk <strong>Lembur Tingkat 2</strong>.</li>
+                </ul>
+            </section>
+
+            <!-- 2. Struktur Tabel -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">2. Contoh Struktur Tabel</h2>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="min-w-[520px] w-full text-sm text-left border-collapse">
+                        <thead class="bg-ra-soft text-ra-deep font-bold border-b border-blue-100">
+                            <tr>
+                                <th class="px-4 py-3">Kolom</th>
+                                <th class="px-4 py-3">Header</th>
+                                <th class="px-4 py-3">Contoh Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700 font-body">
+                            <tr>
+                                <td class="px-4 py-3 font-mono font-semibold text-ra-navy">A</td>
+                                <td class="px-4 py-3">Nama Karyawan</td>
+                                <td class="px-4 py-3">Budi</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-mono font-semibold text-ra-navy">B</td>
+                                <td class="px-4 py-3">Total Jam Kerja (Net)</td>
+                                <td class="px-4 py-3">11,5</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-mono font-semibold text-ra-navy">C</td>
+                                <td class="px-4 py-3">Jam Normal</td>
+                                <td class="px-4 py-3 italic text-slate-500">Rumus</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-mono font-semibold text-ra-navy">D</td>
+                                <td class="px-4 py-3">Lembur 1 (Maks 2 Jam)</td>
+                                <td class="px-4 py-3 italic text-slate-500">Rumus</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-mono font-semibold text-ra-navy">E</td>
+                                <td class="px-4 py-3">Lembur 2 (&gt;10 Jam)</td>
+                                <td class="px-4 py-3 italic text-slate-500">Rumus</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. Rumus IF Bertingkat -->
+            <section class="space-y-5">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">3. Rumus IF Bertingkat di Excel</h2>
+                <div class="bg-ra-soft border-l-4 border-ra-royal px-4 py-3 rounded-r-xl text-sm text-slate-700">
+                    <strong class="text-ra-deep">Catatan:</strong> Rumus di bawah memakai pemisah titik koma (<code class="font-mono">;</code>) untuk Excel lokal Indonesia. Jika Excel Anda berbahasa Inggris/US, ganti <code class="font-mono">;</code> dengan koma (<code class="font-mono">,</code>).
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-bold text-ra-navy">A. Jam Kerja Normal (Kolom C)</h3>
+                        <button type="button" data-copy-target="formula-normal" class="copy-btn text-xs font-bold text-ra-royal bg-ra-soft hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i><span>Salin Rumus</span>
+                        </button>
+                    </div>
+                    <div class="rounded-2xl bg-ra-navy text-blue-50 border border-slate-800 p-4 overflow-x-auto">
+                        <code id="formula-normal" class="font-mono text-sm whitespace-nowrap block">=IF(B2="";"";IF(B2&gt;=8;8;B2))</code>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-bold text-ra-navy">B. Lembur Tingkat 1 — Maksimal 2 Jam (Kolom D)</h3>
+                        <button type="button" data-copy-target="formula-lembur1" class="copy-btn text-xs font-bold text-ra-royal bg-ra-soft hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i><span>Salin Rumus</span>
+                        </button>
+                    </div>
+                    <div class="rounded-2xl bg-ra-navy text-blue-50 border border-slate-800 p-4 overflow-x-auto">
+                        <code id="formula-lembur1" class="font-mono text-sm whitespace-nowrap block">=IF(B2="";"";IF(B2&lt;=8;0;IF(B2&lt;=10;B2-8;2)))</code>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-bold text-ra-navy">C. Lembur Tingkat 2 — Kelebihan di Atas 10 Jam (Kolom E)</h3>
+                        <button type="button" data-copy-target="formula-lembur2" class="copy-btn text-xs font-bold text-ra-royal bg-ra-soft hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i><span>Salin Rumus</span>
+                        </button>
+                    </div>
+                    <div class="rounded-2xl bg-ra-navy text-blue-50 border border-slate-800 p-4 overflow-x-auto">
+                        <code id="formula-lembur2" class="font-mono text-sm whitespace-nowrap block">=IF(B2="";"";IF(B2&lt;=10;0;B2-10))</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Validasi Input -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">4. Validasi Input Agar Tidak Salah Hitung</h2>
+                <p class="font-body text-slate-700 leading-relaxed">
+                    Agar rekap tidak menghasilkan angka negatif atau error saat ada sel kosong/teks:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 text-slate-700 font-body">
+                    <li>Tambahkan pengecekan angka negatif dengan <strong>IF(B2&lt;0;"Cek Input";...)</strong>.</li>
+                    <li>Gunakan <strong>Data Validation</strong> (tab <em>Data &rarr; Data Validation &rarr; Decimal</em>) dengan rentang <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">0</code> sampai <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">24</code> untuk kolom Total Jam Kerja.</li>
+                </ul>
+            </section>
+
+            <!-- 5. Kesalahan Umum -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">5. Kesalahan Umum yang Sering Terjadi</h2>
+                <ul class="list-disc pl-5 space-y-2 text-slate-700 font-body">
+                    <li><strong>Lupa mengurangi jam istirahat:</strong> Pastikan kolom <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">B2</code> sudah berisi jam kerja bersih.</li>
+                    <li><strong>Salah urutan kondisi IF:</strong> Selalu urutkan kondisi dari batas paling kecil ke besar (atau sebaliknya) agar cabang logika tidak saling menimpa.</li>
+                    <li><strong>Beda pemisah argumen:</strong> Muncul error formula biasanya karena beda <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">;</code> vs <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">,</code> sesuai pengaturan regional komputer.</li>
+                </ul>
+            </section>
+
+            <!-- FAQ -->
+            <section class="space-y-4 pt-2 border-t border-slate-100">
+                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">FAQ Singkat</h2>
+                <div class="space-y-2">
+                    <h3 class="text-base font-bold text-ra-deep">Apakah rumus ini berlaku untuk lembur shift malam?</h3>
+                    <p class="font-body text-slate-700 leading-relaxed">
+                        Bisa, selama total jam kerja bersih (<code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">B2</code>) sudah dihitung benar menggunakan selisih waktu pulang dan masuk yang memperhitungkan pergantian hari.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-base font-bold text-ra-deep">Bagaimana jika batas jam kerja perusahaan saya 7 jam (6 hari kerja)?</h3>
+                    <p class="font-body text-slate-700 leading-relaxed">
+                        Cukup ganti angka <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">8</code> menjadi <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">7</code>, dan angka <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">10</code> menjadi <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">9</code> pada ketiga rumus di atas.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Navigasi Bawah Artikel -->
+            <section class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <a href="pivot-table-mutasi-gudang.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-ra-navy font-bold text-sm hover:bg-slate-50 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xs"></i> Pivot Table Mutasi Gudang
+                </a>
+                <a href="../../index.html#artikel" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold text-sm transition-colors">
+                    Kembali ke Daftar Artikel <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </section>
+        </article>
+
+        <!-- SLOT IKLAN ADSENSE 2 (ANTI-CLS) -->
+        <div class="mt-8 ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
+            <p class="text-xs text-slate-400">Ruang Iklan Bawah Artikel (Anti-CLS)</p>
+        </div>
+    </main>
+
+    <!-- 7. FOOTER LENGKAP (Path ../../) -->
+    <footer class="bg-ra-navy text-slate-300 pt-16 pb-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <div class="lg:col-span-2">
+                    <a href="../../index.html" class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-ra-royal flex items-center justify-center">
+                            <span class="text-white font-extrabold text-lg leading-none">ra</span>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white tracking-tight">ruang<span class="text-ra-sky">admin</span>.my.id</span>
+                    </a>
+                    <p class="font-body text-sm text-slate-400 leading-relaxed max-w-md mb-6">
+                        Portal edukasi dan referensi praktis seputar Excel, akuntansi operasional, administrasi perkantoran, dan manajemen arsip digital untuk mendukung produktivitas kerja di Indonesia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Panduan</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="rekonsiliasi-stok-xlookup.html" class="hover:text-white transition-colors">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="pivot-table-mutasi-gudang.html" class="hover:text-white transition-colors">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../akuntansi/cek-selisih-neraca-saldo.html" class="hover:text-white transition-colors">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../administrasi/struktur-arsip-digital.html" class="hover:text-white transition-colors">Struktur Arsip Digital</a></li>
+                        <li><a href="../administrasi/berita-acara-serah-terima-bapp.html" class="hover:text-white transition-colors">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Informasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="../../pages/tentang.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="../../pages/kontak.html" class="hover:text-white transition-colors">Kontak</a></li>
+                        <li><a href="../../pages/kebijakan-privasi.html" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="../../pages/ketentuan-layanan.html" class="hover:text-white transition-colors">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="../../pages/kebijakan-privasi.html" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
+                    <a href="../../pages/ketentuan-layanan.html" class="hover:text-slate-300 transition-colors">Ketentuan Layanan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const targetId = btn.getAttribute('data-copy-target');
+                const el = document.getElementById(targetId);
+                if (!el) return;
+                const text = el.innerText.trim();
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (_) {
+                    const range = document.createRange();
+                    range.selectNodeContents(el);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                    document.execCommand('copy');
+                    sel.removeAllRanges();
+                }
+                const label = btn.querySelector('span');
+                const prev = label.textContent;
+                label.textContent = 'Tersalin';
+                setTimeout(() => { label.textContent = prev; }, 1600);
+            });
+        });
+    </script>
 </body>
 </html>
