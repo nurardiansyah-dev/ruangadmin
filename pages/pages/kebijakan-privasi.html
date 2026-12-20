@@ -7,17 +7,61 @@
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="../" class="brand">Ruang<span>Admin</span></a>
-      <nav class="nav-links">
-        <a href="../#pilar">Pilar</a>
-        <a href="../#terbaru">Artikel Terbaru</a>
-        <a href="kontak.html">Kontak</a>
-      </nav>
-    </div>
-  </header>
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo ruangadmin -->
+                <a href="../index.html"class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold text-ra-navy tracking-tight leading-none">ruang<span class="text-ra-royal">admin</span></span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
+                    </div>
+                </a>
 
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#pilar" onclick="switchPillarTab('excel')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
+                    <a href="#pilar" onclick="switchPillarTab('akuntansi')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="#pilar" onclick="switchPillarTab('administrasi')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
+                    <a href="#pilar" onclick="switchPillarTab('arsip')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                </nav>
+
+                <!-- Tombol Aksi Desktop -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">
+                        Tentang
+                    </a>
+                    <a href="#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">
+                        Mulai Belajar
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger Mobile -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="#pilar" onclick="switchPillarTab('excel'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel & Spreadsheet</a>
+            <a href="#pilar" onclick="switchPillarTab('akuntansi'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
+            <a href="#pilar" onclick="switchPillarTab('administrasi'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi & BAPP</a>
+            <a href="#pilar" onclick="switchPillarTab('arsip'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
+            <a href="#artikel" onclick="closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+                <a href="tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
+                <a href="../index.html#artikel" onclick="closeMobileMenu();" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
+            </div>
+        </div>
+    </header>
   <main class="section">
     <div class="container" style="max-width: 760px;">
       <h1 style="margin-bottom: 1rem;">Kebijakan Privasi</h1>
