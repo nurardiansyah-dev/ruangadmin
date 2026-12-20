@@ -5,40 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tentang — ruangadmin.my.id</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="bg-[#EFF6FF]/40 text-slate-800 antialiased flex flex-col min-h-screen">
 
-  <header class="bg-[#0F172A] text-white">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../index.html" class="font-bold text-lg">ruangadmin</a>
-      <nav class="flex gap-4 text-sm text-slate-300">
-        <a href="../index.html" class="hover:text-white">Beranda</a>
-        <a href="tentang.html" class="text-white font-semibold">Tentang</a>
-        <a href="kontak.html" class="hover:text-white">Kontak</a>
+  <header class="bg-[#0F172A] text-white sticky top-0 z-50 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight">
+        <span class="bg-[#2563EB] text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shadow-sm">RA</span>
+        <span>ruang<span class="text-blue-400">admin</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="../index.html" class="hover:text-white transition">Beranda</a>
+        <a href="../artikel/excel/rekonsiliasi-stok-xlookup.html" class="hover:text-white transition">Excel</a>
+        <a href="../artikel/akuntansi/cek-selisih-neraca-saldo.html" class="hover:text-white transition">Akuntansi</a>
+        <a href="../artikel/administrasi/struktur-arsip-digital.html" class="hover:text-white transition">Administrasi</a>
+        <a href="tentang.html" class="text-blue-400 font-semibold">Tentang</a>
       </nav>
+      <a href="../index.html" class="text-xs sm:text-sm font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 rounded-lg transition">
+        Ke Beranda
+      </a>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10">
-    <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
-      <h1 class="text-2xl font-bold text-[#0F172A] mb-4">Tentang ruangadmin.my.id</h1>
-      <p class="text-slate-700 leading-relaxed mb-4">
-        ruangadmin.my.id adalah catatan dan panduan praktis seputar Excel, akuntansi, dan administrasi perkantoran.
+  <section class="bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB] text-white py-12 border-b border-blue-900/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <p class="text-xs uppercase tracking-widest text-blue-200 font-semibold mb-2">Profil Situs</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Tentang ruangadmin.my.id</h1>
+      <p class="text-blue-100 mt-2 max-w-2xl text-sm sm:text-base">
+        Catatan kerja, rumus Excel, akuntansi operasional, dan tata kelola arsip perkantoran.
       </p>
-      <p class="text-slate-700 leading-relaxed">
-        (Nanti Anda bisa mengganti dua paragraf ini dengan teks tentang Anda yang lama.)
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-6 sm:p-10 space-y-5 leading-relaxed">
+      <h2 class="text-xl font-bold text-[#0F172A]">Fokus Konten</h2>
+      <p class="text-slate-700">
+        ruangadmin.my.id disusun untuk membantu pekerjaan administrasi sehari-hari—mulai dari rekonsiliasi data di spreadsheet, pengecekan selisih pencatatan, hingga dokumentasi berita acara dan arsip digital.
+      </p>
+      <p class="text-slate-700">
+        Ganti teks ini dengan paragraf profil lama Anda, lalu pertahankan header dan footer di atas agar konsisten dengan beranda.
       </p>
     </div>
   </main>
 
-  <footer class="bg-[#0F172A] text-slate-400 text-sm mt-12">
-    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-wrap gap-4 justify-between">
-      <span>© ruangadmin.my.id</span>
-      <div class="flex gap-4">
-        <a href="tentang.html" class="hover:text-white">Tentang</a>
-        <a href="kontak.html" class="hover:text-white">Kontak</a>
-        <a href="kebijakan-privasi.html" class="hover:text-white">Privasi</a>
-        <a href="ketentuan-layanan.html" class="hover:text-white">Ketentuan</a>
+  <footer class="bg-[#0F172A] text-slate-400 border-t border-slate-800 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; 2026 <strong class="text-white">ruangadmin.my.id</strong>. Seluruh hak cipta dilindungi.</p>
+      <div class="flex flex-wrap justify-center gap-5">
+        <a href="tentang.html" class="text-white font-medium">Tentang</a>
+        <a href="kontak.html" class="hover:text-white transition">Kontak</a>
+        <a href="kebijakan-privasi.html" class="hover:text-white transition">Kebijakan Privasi</a>
+        <a href="ketentuan-layanan.html" class="hover:text-white transition">Ketentuan Layanan</a>
       </div>
     </div>
   </footer>
