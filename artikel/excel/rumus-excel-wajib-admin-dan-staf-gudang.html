@@ -1,400 +1,176 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>10 Rumus Excel Wajib untuk Admin dan Staf Gudang (+ Contoh) | ruangadmin.my.id</title>
-  <meta name="description" content="Daftar 10 rumus Excel paling penting untuk pekerjaan admin kantor, kasir, dan staf gudang lengkap dengan fungsi serta contoh penulisan siap pakai.">
-  <meta name="keywords" content="rumus excel untuk admin dan staf gudang, rumus excel kerja harian, contoh SUMIFS XLOOKUP IFERROR, rumus excel pemula kantor">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://ruangadmin.my.id/artikel/excel/rumus-excel-wajib-admin-dan-staf-gudang.html">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="id_ID">
-  <meta property="og:site_name" content="ruangadmin.my.id">
-  <meta property="og:title" content="10 Rumus Excel Wajib untuk Admin dan Staf Gudang (+ Contoh)">
-  <meta property="og:description" content="Daftar 10 rumus Excel paling penting untuk pekerjaan admin kantor, kasir, dan staf gudang lengkap dengan fungsi serta contoh penulisan siap pakai.">
-  <meta property="og:url" content="https://ruangadmin.my.id/artikel/excel/rumus-excel-wajib-admin-dan-staf-gudang.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="10 Rumus Excel Wajib untuk Admin dan Staf Gudang (+ Contoh)">
-  <meta name="twitter:description" content="Daftar 10 rumus Excel paling penting untuk pekerjaan admin kantor, kasir, dan staf gudang lengkap dengan fungsi serta contoh penulisan siap pakai.">
-  <style>
-:root {
-  --bg: #ffffff;
-  --surface: #f8fafc;
-  --surface-alt: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --muted: #475569;
-  --subtle: #64748b;
-  --primary: #1d4ed8;
-  --primary-dark: #1e40af;
-  --primary-soft: #eff6ff;
-  --accent: #0f766e;
-  --radius: 12px;
-  --max-w: 1120px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  line-height: 1.72;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
-
-/* Navbar */
-.site-header {
-  position: sticky; top: 0; z-index: 40;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 68px; gap: 16px;
-}
-.brand {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-weight: 800; color: var(--text); text-decoration: none; font-size: 1.05rem;
-}
-.brand:hover { text-decoration: none; }
-.brand-badge {
-  width: 34px; height: 34px; border-radius: 9px;
-  background: linear-gradient(135deg, #1d4ed8, #0f172a);
-  color: #fff; display: grid; place-items: center;
-  font-size: 0.85rem; font-weight: 800; letter-spacing: -0.02em;
-}
-.brand-tld { font-size: 0.68rem; color: var(--primary); font-weight: 700; margin-left: 2px; vertical-align: super; }
-.nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.94rem; }
-.nav-links a { color: var(--muted); font-weight: 500; }
-.nav-links a:hover { color: var(--primary); text-decoration: none; }
-.btn-cta {
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--primary); color: #fff !important;
-  padding: 9px 16px; border-radius: 9px; font-weight: 600; font-size: 0.9rem;
-  transition: background .15s ease;
-}
-.btn-cta:hover { background: var(--primary-dark); text-decoration: none !important; }
-
-/* Article Header */
-.article-hero {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--border);
-  padding: 36px 0 32px;
-}
-.breadcrumb {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  font-size: 0.85rem; color: var(--subtle); margin-bottom: 18px;
-}
-.breadcrumb a { color: var(--muted); }
-.category-pill {
-  display: inline-block; background: var(--primary-soft); color: var(--primary);
-  font-weight: 700; font-size: 0.78rem; padding: 4px 12px;
-  border-radius: 999px; letter-spacing: 0.02em; text-transform: uppercase;
-  margin-bottom: 14px;
-}
-.article-hero h1 {
-  margin: 0 0 14px; font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  line-height: 1.2; letter-spacing: -0.02em; max-width: 820px;
-}
-.article-lead {
-  margin: 0 0 18px; color: var(--muted); font-size: 1.08rem; max-width: 780px;
-}
-.meta-row {
-  display: flex; flex-wrap: wrap; gap: 18px;
-  font-size: 0.88rem; color: var(--subtle);
-}
-
-/* Main Content Layout */
-.article-shell {
-  display: grid; grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 40px; padding: 40px 0 64px; align-items: start;
-}
-.article-body { min-width: 0; }
-.article-body h2 {
-  font-size: 1.45rem; line-height: 1.3; margin: 34px 0 12px;
-  padding-top: 8px; letter-spacing: -0.01em;
-}
-.article-body h3 { font-size: 1.15rem; margin: 24px 0 8px; }
-.article-body p { margin: 0 0 16px; color: #1e293b; }
-.article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 22px; }
-.article-body li { margin-bottom: 8px; color: #1e293b; }
-.article-body code {
-  background: var(--surface-alt); color: #0f172a;
-  padding: 2px 6px; border-radius: 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88em;
-}
-.code-block {
-  background: #0f172a; color: #e2e8f0; border-radius: var(--radius);
-  padding: 16px 18px; overflow-x: auto; margin: 16px 0 20px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88rem; line-height: 1.6;
-}
-.callout {
-  background: var(--primary-soft); border-left: 4px solid var(--primary);
-  padding: 16px 18px; border-radius: 0 var(--radius) var(--radius) 0;
-  margin: 20px 0; color: #1e293b;
-}
-.callout strong { color: var(--primary-dark); }
-.example-box {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 18px 20px; margin: 18px 0 22px;
-}
-.table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--border); border-radius: var(--radius); }
-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.93rem; }
-th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { background: var(--surface); font-weight: 700; color: var(--text); }
-tr:last-child td { border-bottom: none; }
-
-/* FAQ */
-.faq-list { display: grid; gap: 12px; margin-top: 14px; }
-.faq-item {
-  border: 1px solid var(--border); border-radius: var(--radius);
-  background: var(--surface); padding: 14px 18px;
-}
-.faq-item summary {
-  cursor: pointer; font-weight: 700; color: var(--text); list-style: none;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item p { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
-
-/* Sidebar */
-.sidebar { position: sticky; top: 88px; display: grid; gap: 20px; }
-.side-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 18px;
-}
-.side-card h3 {
-  margin: 0 0 12px; font-size: 0.95rem; text-transform: uppercase;
-  letter-spacing: 0.04em; color: var(--subtle);
-}
-.toc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 0.9rem; }
-.toc-list a { color: var(--muted); }
-.toc-list a:hover { color: var(--primary); }
-.related-links { display: grid; gap: 10px; font-size: 0.92rem; }
-.related-links a {
-  display: block; padding: 10px 12px; background: #fff;
-  border: 1px solid var(--border); border-radius: 9px; color: var(--text);
-  font-weight: 600;
-}
-.related-links a:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
-
-/* Footer */
-.site-footer {
-  border-top: 1px solid var(--border); background: var(--surface);
-  padding: 40px 0 28px; color: var(--muted); font-size: 0.9rem;
-}
-.footer-grid {
-  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; margin-bottom: 24px;
-}
-.footer-col h4 { margin: 0 0 12px; color: var(--text); font-size: 0.95rem; }
-.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.footer-col a { color: var(--muted); }
-.footer-bottom {
-  border-top: 1px solid var(--border); padding-top: 18px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  font-size: 0.84rem; color: var(--subtle);
-}
-
-@media (max-width: 900px) {
-  .article-shell { grid-template-columns: 1fr; gap: 28px; }
-  .sidebar { position: static; }
-  .footer-grid { grid-template-columns: 1fr; gap: 20px; }
-}
-@media (max-width: 720px) {
-  .nav-links { display: none; }
-}
-</style>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "10 Rumus Excel Wajib untuk Admin dan Staf Gudang",
-  "description": "Daftar 10 rumus Excel paling penting untuk pekerjaan admin kantor, kasir, dan staf gudang lengkap dengan fungsi serta contoh penulisan siap pakai.",
-  "author": {
-    "@type": "Organization",
-    "name": "ruangadmin.my.id"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ruangadmin.my.id",
-    "url": "https://ruangadmin.my.id"
-  },
-  "datePublished": "2026-12-25",
-  "dateModified": "2026-12-25",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ruangadmin.my.id/artikel/excel/rumus-excel-wajib-admin-dan-staf-gudang.html"
-  },
-  "inLanguage": "id-ID"
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Apa bedanya SUMIF dan SUMIFS?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "SUMIF hanya mendukung satu kriteria penjumlahan, sedangkan SUMIFS dapat menggunakan banyak kriteria sekaligus seperti kode barang, jenis transaksi, dan bulan."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Bagaimana jika versi Excel saya belum mendukung XLOOKUP?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Gunakan kombinasi INDEX dan MATCH, atau VLOOKUP untuk memastikan file tetap berjalan normal di Excel versi lama seperti Excel 2010 atau 2016."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Kenapa rumus lookup menghasilkan #N/A padahal kodenya terlihat sama?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Penyebab tersering adalah perbedaan spasi tersembunyi atau format sel (teks vs angka). Gunakan TRIM atau seragamkan format kolom terlebih dahulu."
-      }
-    }
-  ]
-}
-  </script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- GANTI: Judul & deskripsi -->
+<title>10 Rumus Excel Wajib untuk Admin dan Staf Gudang (+ Contoh) | ruangadmin.my.id</title>
+<meta content="Daftar 10 rumus Excel paling penting untuk pekerjaan admin kantor, kasir, dan staf gudang lengkap dengan fungsi serta contoh penulisan siap pakai." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="../../assets/artikel.css" rel="stylesheet"/>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="/">
-        <span class="brand-badge">ra</span>
-        <span>ruangadmin<span class="brand-tld">.MY.ID</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="/#pilar">Excel</a>
-        <a href="/#pilar">Akuntansi</a>
-        <a href="/#pilar">Administrasi</a>
-        <a href="/#pilar">Arsip Digital</a>
-        <a href="/pages/tentang.html">Tentang</a>
-      </nav>
-      <a class="btn-cta" href="/#artikel">Semua Panduan</a>
-    </div>
-  </header>
-
-  <section class="article-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Beranda</a>
-        <span>/</span>
-        <span>Excel</span>
-        <span>/</span>
-        <span>Excel &amp; Spreadsheet</span>
-      </nav>
-      <span class="category-pill">Excel &amp; Spreadsheet</span>
-      <h1>10 Rumus Excel Wajib untuk Admin dan Staf Gudang</h1>
-      <p class="article-lead">Kuasai sepuluh fungsi inti Excel ini untuk mempercepat rekap transaksi, validasi stok, dan pembuatan laporan harian.</p>
-      <div class="meta-row">
-        <span>Diperbarui: 25 Desember 2026</span>
-        <span>Estimasi baca: 5 menit baca</span>
-        <span>Oleh: Tim Redaksi ruangadmin.my.id</span>
-      </div>
-    </div>
-  </section>
-
-  <main class="container article-shell">
-    <article class="article-body">
-      <p>Untuk bekerja cepat sebagai admin kantor atau staf gudang, Anda tidak perlu menghafal ratusan fungsi Excel. Sepuluh rumus di bawah ini sudah mencakup mayoritas kebutuhan harian, mulai dari penjumlahan bersyarat hingga pencocokan kode barang.</p>
-
+<!-- HEADER / NAVBAR -->
+<header class="site-header">
+<div class="container navbar">
+<a class="brand" href="../../index.html">
+<div class="brand-mark">ra</div>
+<div class="brand-text">
+<span class="brand-name">ruang<span>admin</span></span>
+<span class="brand-tld">.my.id</span>
+</div>
+</a>
+<nav aria-label="Navigasi utama" class="nav-links">
+<a href="../../index.html#pilar-excel">Excel</a>
+<a href="../../index.html#pilar-akuntansi">Akuntansi</a>
+<a href="../../index.html#pilar-administrasi">Administrasi</a>
+<a href="../../index.html#pilar-arsip">Arsip Digital</a>
+<a href="../../index.html#artikel">Daftar Panduan</a>
+</nav>
+<div class="nav-actions">
+<a class="nav-about" href="../../pages/tentang.html">Tentang</a>
+<a class="btn-primary" href="../../index.html#artikel">Mulai Baca</a>
+</div>
+<button aria-label="Buka menu" class="menu-toggle" id="menu-toggle" type="button">
+<i class="fa-solid fa-bars"></i>
+</button>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+<a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+<a href="../../index.html#pilar-akuntansi">Akuntansi Praktis</a>
+<a href="../../index.html#pilar-administrasi">Administrasi &amp; BAPP</a>
+<a href="../../index.html#pilar-arsip">Arsip Digital</a>
+<a href="../../index.html#artikel">Daftar Panduan</a>
+<a href="../../pages/tentang.html">Tentang Kami</a>
+</div>
+</header>
+<!-- KONTEN UTAMA -->
+<main class="page-main">
+<div class="container">
+<!-- GANTI: Breadcrumb -->
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="../../index.html">Beranda</a><span>/</span><a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a><span>/</span><span class="current">10 Rumus Excel Wajib untuk Admin dan Staf Gudang</span></nav>
+<div class="article-shell">
+<article class="article-body">
+<header class="article-header"><span class="badge">Excel &amp; Spreadsheet</span>
+<h1>10 Rumus Excel Wajib untuk Admin dan Staf Gudang</h1>
+<div class="article-meta">
+<span><i class="fa-regular fa-calendar"></i> 25 Desember 2026</span>
+<span><i class="fa-regular fa-clock"></i> Estimasi baca 3 menit</span>
+<span><i class="fa-regular fa-user"></i> Tim ruangadmin.my.id</span>
+</div></header>
+<!-- GANTI: Isi artikel -->
+<div class="article-content"><p>Untuk bekerja cepat sebagai admin kantor atau staf gudang, Anda tidak perlu menghafal ratusan fungsi Excel. Sepuluh rumus di bawah ini sudah mencakup mayoritas kebutuhan harian, mulai dari penjumlahan bersyarat hingga pencocokan kode barang.</p>
 <h2 id="daftar">Daftar 10 Rumus Excel Wajib</h2>
 <div class="table-wrap">
-  <table>
-    <thead>
-      <tr><th>No</th><th>Rumus</th><th>Fungsi Utama</th><th>Contoh Penulisan</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>1</td><td><code>SUMIFS</code></td><td>Menjumlahkan dengan banyak syarat (mis. per barang &amp; status)</td><td><code>=SUMIFS(E:E,B:B,"BRG-001",D:D,"Keluar")</code></td></tr>
-      <tr><td>2</td><td><code>COUNTIFS</code></td><td>Menghitung jumlah transaksi berdasarkan kriteria</td><td><code>=COUNTIFS(D:D,"Masuk",B:B,"BRG-001")</code></td></tr>
-      <tr><td>3</td><td><code>XLOOKUP</code></td><td>Mencari nama atau harga barang dari tabel master</td><td><code>=XLOOKUP(A2,Master!A:A,Master!B:B,"Tidak Ada")</code></td></tr>
-      <tr><td>4</td><td><code>IF</code></td><td>Memberi status otomatis (mis. Stok Aman / Pesan Ulang)</td><td><code>=IF(E2&lt;=F2,"Pesan Ulang","Aman")</code></td></tr>
-      <tr><td>5</td><td><code>IFERROR</code></td><td>Menyembunyikan pesan error <code>#N/A</code> atau <code>#DIV/0!</code></td><td><code>=IFERROR(C2/B2,0)</code></td></tr>
-      <tr><td>6</td><td><code>TRIM</code></td><td>Menghapus spasi ganda/tersembunyi agar lookup berhasil</td><td><code>=TRIM(A2)</code></td></tr>
-      <tr><td>7</td><td><code>UNIQUE</code></td><td>Mengambil daftar kode barang unik tanpa duplikat</td><td><code>=UNIQUE(B2:B500)</code></td></tr>
-      <tr><td>8</td><td><code>EOMONTH</code></td><td>Menentukan tanggal akhir bulan atau jatuh tempo</td><td><code>=EOMONTH(A2,0)</code></td></tr>
-      <tr><td>9</td><td><code>DATEDIF</code></td><td>Menghitung selisih hari (usia stok atau keterlambatan)</td><td><code>=DATEDIF(A2,TODAY(),"D")</code></td></tr>
-      <tr><td>10</td><td><code>TEXTJOIN</code></td><td>Menggabungkan kode atau keterangan dari beberapa sel</td><td><code>=TEXTJOIN("-",TRUE,A2,B2,C2)</code></td></tr>
-    </tbody>
-  </table>
+<table>
+<thead>
+<tr><th>No</th><th>Rumus</th><th>Fungsi Utama</th><th>Contoh Penulisan</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>SUMIFS</code></td><td>Menjumlahkan dengan banyak syarat (mis. per barang &amp; status)</td><td><code>=SUMIFS(E:E,B:B,"BRG-001",D:D,"Keluar")</code></td></tr>
+<tr><td>2</td><td><code>COUNTIFS</code></td><td>Menghitung jumlah transaksi berdasarkan kriteria</td><td><code>=COUNTIFS(D:D,"Masuk",B:B,"BRG-001")</code></td></tr>
+<tr><td>3</td><td><code>XLOOKUP</code></td><td>Mencari nama atau harga barang dari tabel master</td><td><code>=XLOOKUP(A2,Master!A:A,Master!B:B,"Tidak Ada")</code></td></tr>
+<tr><td>4</td><td><code>IF</code></td><td>Memberi status otomatis (mis. Stok Aman / Pesan Ulang)</td><td><code>=IF(E2&lt;=F2,"Pesan Ulang","Aman")</code></td></tr>
+<tr><td>5</td><td><code>IFERROR</code></td><td>Menyembunyikan pesan error <code>#N/A</code> atau <code>#DIV/0!</code></td><td><code>=IFERROR(C2/B2,0)</code></td></tr>
+<tr><td>6</td><td><code>TRIM</code></td><td>Menghapus spasi ganda/tersembunyi agar lookup berhasil</td><td><code>=TRIM(A2)</code></td></tr>
+<tr><td>7</td><td><code>UNIQUE</code></td><td>Mengambil daftar kode barang unik tanpa duplikat</td><td><code>=UNIQUE(B2:B500)</code></td></tr>
+<tr><td>8</td><td><code>EOMONTH</code></td><td>Menentukan tanggal akhir bulan atau jatuh tempo</td><td><code>=EOMONTH(A2,0)</code></td></tr>
+<tr><td>9</td><td><code>DATEDIF</code></td><td>Menghitung selisih hari (usia stok atau keterlambatan)</td><td><code>=DATEDIF(A2,TODAY(),"D")</code></td></tr>
+<tr><td>10</td><td><code>TEXTJOIN</code></td><td>Menggabungkan kode atau keterangan dari beberapa sel</td><td><code>=TEXTJOIN("-",TRUE,A2,B2,C2)</code></td></tr>
+</tbody>
+</table>
 </div>
-
 <h2 id="tips">Tips Menggabungkan Rumus Agar Bebas Error</h2>
 <p>Salah satu penyebab paling umum gagalnya pencocokan kode barang antar file adalah spasi tak terlihat di awal atau akhir teks. Biasakan membersihkan kode menggunakan <code>TRIM</code> terlebih dahulu, lalu bungkus rumus pembagian atau lookup dengan <code>IFERROR</code> agar tampilan laporan tetap rapi saat dicetak.</p>
 <div class="code-block">=IFERROR(XLOOKUP(TRIM(A2),Master!A:A,Master!B:B),"Cek Kode")</div>
 <p>Lanjutkan latihan praktis Anda dengan membaca panduan <a href="/artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a> dan <a href="/artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP</a>.</p>
-      <h2 id="faq">Pertanyaan Umum (FAQ)</h2>
-      <div class="faq-list">
-        <details class="faq-item" open><summary>Apa bedanya SUMIF dan SUMIFS?</summary><p>SUMIF hanya mendukung satu kriteria penjumlahan, sedangkan SUMIFS dapat menggunakan banyak kriteria sekaligus seperti kode barang, jenis transaksi, dan bulan.</p></details>
-<details class="faq-item"><summary>Bagaimana jika versi Excel saya belum mendukung XLOOKUP?</summary><p>Gunakan kombinasi INDEX dan MATCH, atau VLOOKUP untuk memastikan file tetap berjalan normal di Excel versi lama seperti Excel 2010 atau 2016.</p></details>
-<details class="faq-item"><summary>Kenapa rumus lookup menghasilkan #N/A padahal kodenya terlihat sama?</summary><p>Penyebab tersering adalah perbedaan spasi tersembunyi atau format sel (teks vs angka). Gunakan TRIM atau seragamkan format kolom terlebih dahulu.</p></details>
-      </div>
-    </article>
-
-    <aside class="sidebar">
-      <div class="side-card">
-        <h3>Daftar Isi</h3>
-        <ul class="toc-list">
-          <li><a href="#daftar">Daftar 10 Rumus Excel Wajib</a></li>
-<li><a href="#tips">Tips Menggabungkan Rumus Agar Bebas Error</a></li>
-<li><a href="#faq">Pertanyaan Umum (FAQ)</a></li>
-        </ul>
-      </div>
-      <div class="side-card">
-        <h3>Panduan Terkait</h3>
-        <div class="related-links">
-          <a href="/artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang &rarr;</a>
-<a href="/artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP &rarr;</a>
-<a href="/artikel/akuntansi/cara-membuat-jurnal-penyesuaian-excel.html">Cara Membuat Jurnal Penyesuaian di Excel &rarr;</a>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>ruangadmin.my.id</h4>
-          <p>Pusat panduan praktis untuk admin kantor, staf akuntansi, dan operasional gudang di Indonesia.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Panduan Populer</h4>
-          <ul>
-            <li><a href="/artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok XLOOKUP</a></li>
-            <li><a href="/artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a></li>
-            <li><a href="/artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
-            <li><a href="/artikel/administrasi/berita-acara-serah-terima-bapp.html">Berita Acara (BAPP)</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Informasi</h4>
-          <ul>
-            <li><a href="/pages/tentang.html">Tentang Kami</a></li>
-            <li><a href="/pages/kontak.html">Kontak</a></li>
-            <li><a href="/pages/kebijakan-privasi.html">Kebijakan Privasi</a></li>
-            <li><a href="/pages/ketentuan-layanan.html">Ketentuan Layanan</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 ruangadmin.my.id. Seluruh hak cipta dilindungi.</span>
-        <span>Referensi Administrasi, Akuntansi &amp; Excel</span>
-      </div>
-    </div>
-  </footer>
+<h2 id="faq">Pertanyaan Umum (FAQ)</h2>
+<div class="faq-list">
+<details open=""><summary>Apa bedanya SUMIF dan SUMIFS?</summary><p>SUMIF hanya mendukung satu kriteria penjumlahan, sedangkan SUMIFS dapat menggunakan banyak kriteria sekaligus seperti kode barang, jenis transaksi, dan bulan.</p></details>
+<details><summary>Bagaimana jika versi Excel saya belum mendukung XLOOKUP?</summary><p>Gunakan kombinasi INDEX dan MATCH, atau VLOOKUP untuk memastikan file tetap berjalan normal di Excel versi lama seperti Excel 2010 atau 2016.</p></details>
+<details><summary>Kenapa rumus lookup menghasilkan #N/A padahal kodenya terlihat sama?</summary><p>Penyebab tersering adalah perbedaan spasi tersembunyi atau format sel (teks vs angka). Gunakan TRIM atau seragamkan format kolom terlebih dahulu.</p></details>
+</div></div>
+<footer class="article-footer">
+<a class="back-link" href="../../index.html#artikel">
+<i class="fa-solid fa-arrow-left"></i> Kembali ke semua panduan
+                        </a>
+<a class="suggest-link" href="../../pages/kontak.html">
+                            Ada koreksi? Hubungi kami
+                        </a>
+</footer>
+</article>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="sidebar-card">
+<h2>Panduan Terkait</h2>
+<ul class="sidebar-list">
+<li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP</a></li>
+<li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Rekap Mutasi Gudang dengan Pivot Table</a></li>
+<li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+<li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+<li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Panduan Berita Acara (BAPP)</a></li>
+</ul>
+</div>
+<div class="sidebar-card sidebar-note">
+<h2>Punya kendala kerja lain?</h2>
+<p>Kalau ada masalah Excel atau dokumen kantor yang belum dibahas, kirimkan lewat halaman kontak.</p>
+<a class="sidebar-cta" href="../../pages/kontak.html">Kirim usulan topik →</a>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="brand" href="../../index.html">
+<div class="brand-mark">ra</div>
+<div class="brand-text">
+<span class="brand-name">ruang<span>admin</span></span>
+<span class="brand-tld">.my.id</span>
+</div>
+</a>
+<p class="footer-desc">
+                        Kumpulan catatan praktis seputar Excel, akuntansi operasional, administrasi kantor, dan arsip digital untuk kebutuhan kerja sehari-hari.
+                    </p>
+</div>
+<div class="footer-col">
+<h4>Panduan Populer</h4>
+<ul>
+<li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok XLOOKUP</a></li>
+<li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a></li>
+<li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+<li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+<li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Berita Acara (BAPP)</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Informasi</h4>
+<ul>
+<li><a href="../../pages/tentang.html">Tentang Kami</a></li>
+<li><a href="../../pages/kontak.html">Kontak</a></li>
+<li><a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+<li><a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</span>
+<span>Dikelola oleh tim ruangadmin.my.id.</span>
+</div>
+</div>
+</footer>
+<script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('is-open');
+        });
+    </script>
 </body>
 </html>
