@@ -8,7 +8,7 @@
   },
   {
     "judul": "Cara Membuat Jurnal Penyesuaian di Excel Lengkap dengan Contoh Kasus",
-    "kategori": "Akuntansi Operasional",
+    "kategori": "Akuntansi Praktis",
     "ringkasan": "Cara menyusun jurnal penyesuaian akhir periode di Excel lengkap dengan contoh akun umum, rumus kontrol balance, dan FAQ.",
     "url": "artikel/akuntansi/cara-membuat-jurnal-penyesuaian-excel.html",
     "tanggal": "2026-12-25"
@@ -22,7 +22,7 @@
   },
   {
     "judul": "Cara Menata Arsip Digital Kantor di Google Drive agar Cepat Dicari",
-    "kategori": "Administrasi & BAPP",
+    "kategori": "Arsip Digital",
     "ringkasan": "Struktur folder maksimal 4 tingkat, standar penamaan file ISO, pengaturan hak akses tim, dan jadwal backup arsip digital.",
     "url": "artikel/administrasi/cara-menata-arsip-digital-google-drive.html",
     "tanggal": "2026-12-25"
@@ -36,14 +36,14 @@
   },
   {
     "judul": "Standar Sistem Penomoran Surat Resmi, Kode Divisi, dan Register Surat Keluar-Masuk",
-    "kategori": "Administrasi & Operasional",
+    "kategori": "Administrasi & BAPP",
     "ringkasan": "Cara membuat sistem penomoran surat resmi yang rapi untuk kantor dan proyek: struktur kode, contoh kode divisi, format register Excel, penanganan nomor dobel, dan FAQ.",
     "url": "artikel/administrasi/sistem-penomoran-surat-resmi.html",
     "tanggal": "2026-12-20"
   },
   {
     "judul": "Cara Menyusun SOP Administrasi Kantor yang Benar-Benar Dipakai Tim",
-    "kategori": "Administrasi & Operasional",
+    "kategori": "Administrasi & BAPP",
     "ringkasan": "Panduan praktis menyusun SOP administrasi kantor tanpa bertele-tele: komponen wajib, matriks RACI, contoh tabel SOP surat masuk, cara mengatasi hambatan di lapangan, dan FAQ.",
     "url": "artikel/administrasi/cara-menyusun-sop-administrasi-kantor.html",
     "tanggal": "2026-12-20"
@@ -64,14 +64,14 @@
   },
   {
     "judul": "Cek Selisih Neraca Saldo",
-    "kategori": "Akuntansi Operasional",
+    "kategori": "Akuntansi Praktis",
     "ringkasan": "Urutan pemeriksaan debit dan kredit saat neraca saldo tidak seimbang menjelang tutup buku.",
     "url": "artikel/akuntansi/cek-selisih-neraca-saldo.html",
     "tanggal": "2026-12-17"
   },
   {
     "judul": "Struktur Arsip Digital untuk Audit",
-    "kategori": "Administrasi & BAPP",
+    "kategori": "Arsip Digital",
     "ringkasan": "Aturan penamaan file dan susunan folder agar dokumen mudah ditemukan saat pemeriksaan.",
     "url": "artikel/administrasi/struktur-arsip-digital.html",
     "tanggal": "2026-12-16"
