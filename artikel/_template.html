@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- GANTI: Judul & deskripsi -->
+    <title>Judul Artikel — ruangadmin.my.id</title>
+    <meta name="description" content="Ringkasan singkat isi artikel.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/artikel.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="../../index.html" class="brand">
+                <div class="brand-mark">ra</div>
+                <div class="brand-text">
+                    <span class="brand-name">ruang<span>admin</span></span>
+                    <span class="brand-tld">.my.id</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../../index.html#pilar-excel">Excel</a>
+                <a href="../../index.html#pilar-akuntansi">Akuntansi</a>
+                <a href="../../index.html#pilar-administrasi">Administrasi</a>
+                <a href="../../index.html#pilar-arsip">Arsip Digital</a>
+                <a href="../../index.html#artikel">Daftar Panduan</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="../../pages/tentang.html" class="nav-about">Tentang</a>
+                <a href="../../index.html#artikel" class="btn-primary">Mulai Baca</a>
+            </div>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+            <a href="../../index.html#pilar-akuntansi">Akuntansi Praktis</a>
+            <a href="../../index.html#pilar-administrasi">Administrasi &amp; BAPP</a>
+            <a href="../../index.html#pilar-arsip">Arsip Digital</a>
+            <a href="../../index.html#artikel">Daftar Panduan</a>
+            <a href="../../pages/tentang.html">Tentang Kami</a>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="page-main">
+        <div class="container">
+            <!-- GANTI: Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Beranda</a>
+                <span>/</span>
+                <a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+                <span>/</span>
+                <span class="current">Judul Singkat Artikel</span>
+            </nav>
+
+            <div class="article-shell">
+                <article class="article-body">
+                    <header class="article-header">
+                        <!-- GANTI: Kategori, Judul, Metadata -->
+                        <span class="badge">Excel &amp; Spreadsheet</span>
+                        <h1>Judul Lengkap Artikel di Sini</h1>
+                        <div class="article-meta">
+                            <span><i class="fa-regular fa-calendar"></i> 25 Desember 2026</span>
+                            <span><i class="fa-regular fa-clock"></i> Estimasi baca 5 menit</span>
+                            <span><i class="fa-regular fa-user"></i> Tim ruangadmin.my.id</span>
+                        </div>
+                    </header>
+
+                    <!-- GANTI: Isi artikel -->
+                    <div class="article-content">
+                        <p>
+                            Paragraf pembuka langsung membahas masalah kerja yang ingin diselesaikan. Nama file panjang seperti <code>2026-12-20_BAPP_042_Perawatan-Drainase.pdf</code> sekarang otomatis turun baris dengan aman di layar HP.
+                        </p>
+
+                        <h2>1. Contoh Blok Rumus</h2>
+                        <div class="code-block"><code>=IFERROR(XLOOKUP(TRIM(A2),Master!A:A,Master!B:B),"Cek Kode")</code></div>
+
+                        <h2>2. Contoh Struktur Folder</h2>
+                        <div class="code-block folder-tree">2026/
+  01_Keuangan/
+    12_Desember/
+      2026-12-25_INV_118_Pembelian-Oli.pdf</div>
+
+                        <div class="callout">
+                            <strong>Catatan:</strong> Tambahkan tips praktis atau hal yang paling sering bikin salah saat praktik.
+                        </div>
+
+                        <h2>3. Contoh Tabel</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Nama Barang</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>BRG-001</code></td>
+                                        <td>Oli Mesin 1L</td>
+                                        <td>Aman</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <footer class="article-footer">
+                        <a href="../../index.html#artikel" class="back-link">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke semua panduan
+                        </a>
+                        <a href="../../pages/kontak.html" class="suggest-link">
+                            Ada koreksi? Hubungi kami
+                        </a>
+                    </footer>
+                </article>
+
+                <!-- SIDEBAR -->
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h2>Panduan Terkait</h2>
+                        <ul class="sidebar-list">
+                            <li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP</a></li>
+                            <li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Rekap Mutasi Gudang dengan Pivot Table</a></li>
+                            <li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+                            <li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+                            <li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Panduan Berita Acara (BAPP)</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card sidebar-note">
+                        <h2>Punya kendala kerja lain?</h2>
+                        <p>Kalau ada masalah Excel atau dokumen kantor yang belum dibahas, kirimkan lewat halaman kontak.</p>
+                        <a href="../../pages/kontak.html" class="sidebar-cta">Kirim usulan topik &rarr;</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../../index.html" class="brand">
+                        <div class="brand-mark">ra</div>
+                        <div class="brand-text">
+                            <span class="brand-name">ruang<span>admin</span></span>
+                            <span class="brand-tld">.my.id</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">
+                        Kumpulan catatan praktis seputar Excel, akuntansi operasional, administrasi kantor, dan arsip digital untuk kebutuhan kerja sehari-hari.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Panduan Populer</h4>
+                    <ul>
+                        <li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+                        <li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Informasi</h4>
+                    <ul>
+                        <li><a href="../../pages/tentang.html">Tentang Kami</a></li>
+                        <li><a href="../../pages/kontak.html">Kontak</a></li>
+                        <li><a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</span>
+                <span>Dikelola oleh tim ruangadmin.my.id.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('is-open');
+        });
+    </script>
+</body>
+</html>
