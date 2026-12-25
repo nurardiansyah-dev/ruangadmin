@@ -75,5 +75,12 @@
     "ringkasan": "Aturan penamaan file dan susunan folder agar dokumen mudah ditemukan saat pemeriksaan.",
     "url": "artikel/administrasi/struktur-arsip-digital.html",
     "tanggal": "2026-12-16"
+  },
+  {
+    "judul": "Rumus IF Bertingkat untuk Menghitung Lembur di Excel",
+    "kategori": "Excel & Spreadsheet",
+    "ringkasan": "Panduan praktis memakai rumus IF bertingkat di Excel untuk menghitung jam lembur harian, memisahkan jam normal vs lembur, dan validasi jam kerja.",
+    "url": "artikel/excel/rumus-if-bertingkat-lembur.html",
+    "tanggal": "2026-12-19"
   }
 ]
