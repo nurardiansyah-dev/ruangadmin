@@ -1,5 +1,40 @@
 [
   {
+    "judul": "Cara Membuat Berita Acara Serah Terima Pekerjaan (BAPP): Struktur dan Contoh",
+    "kategori": "Administrasi & BAPP",
+    "ringkasan": "Panduan lengkap membuat BAPP beserta komponen wajib, alur tanda tangan, contoh format siap pakai, dan tips verifikasi keuangan.",
+    "url": "artikel/administrasi/berita-acara-serah-terima-bapp.html",
+    "tanggal": "2026-12-25"
+  },
+  {
+    "judul": "Cara Membuat Jurnal Penyesuaian di Excel Lengkap dengan Contoh Kasus",
+    "kategori": "Akuntansi Operasional",
+    "ringkasan": "Cara menyusun jurnal penyesuaian akhir periode di Excel lengkap dengan contoh akun umum, rumus kontrol balance, dan FAQ.",
+    "url": "artikel/akuntansi/cara-membuat-jurnal-penyesuaian-excel.html",
+    "tanggal": "2026-12-25"
+  },
+  {
+    "judul": "10 Rumus Excel Wajib untuk Admin dan Staf Gudang",
+    "kategori": "Excel & Spreadsheet",
+    "ringkasan": "Daftar 10 rumus Excel terpenting (SUMIFS, XLOOKUP, IFERROR, TRIM, DATEDIF, dan lainnya) lengkap dengan contoh penulisan harian.",
+    "url": "artikel/excel/rumus-excel-wajib-admin-dan-staf-gudang.html",
+    "tanggal": "2026-12-25"
+  },
+  {
+    "judul": "Cara Menata Arsip Digital Kantor di Google Drive agar Cepat Dicari",
+    "kategori": "Administrasi & BAPP",
+    "ringkasan": "Struktur folder maksimal 4 tingkat, standar penamaan file ISO, pengaturan hak akses tim, dan jadwal backup arsip digital.",
+    "url": "artikel/administrasi/cara-menata-arsip-digital-google-drive.html",
+    "tanggal": "2026-12-25"
+  },
+  {
+    "judul": "Cara Rekap Mutasi Gudang Cepat dengan Pivot Table di Excel",
+    "kategori": "Excel & Spreadsheet",
+    "ringkasan": "Tutorial langkah demi langkah merekap barang masuk, keluar, dan mutasi bersih gudang memakai Pivot Table dan Slicer di Excel.",
+    "url": "artikel/excel/pivot-table-mutasi-gudang.html",
+    "tanggal": "2026-12-25"
+  },
+  {
     "judul": "Standar Sistem Penomoran Surat Resmi, Kode Divisi, dan Register Surat Keluar-Masuk",
     "kategori": "Administrasi & Operasional",
     "ringkasan": "Cara membuat sistem penomoran surat resmi yang rapi untuk kantor dan proyek: struktur kode, contoh kode divisi, format register Excel, penanganan nomor dobel, dan FAQ.",
@@ -19,13 +54,6 @@
     "ringkasan": "Perjalanan VisiCalc, Lotus 1-2-3, era Windows, Power Query, hingga Dynamic Arrays dan dampaknya pada administrasi.",
     "url": "artikel/excel/perkembangan-excel-dari-awal-hingga-saat-ini.html",
     "tanggal": "2026-12-20"
-  },
-  {
-    "judul": "Cara Rekap Mutasi Gudang Cepat dengan Pivot Table di Excel",
-    "kategori": "Excel & Spreadsheet",
-    "ringkasan": "Merangkum ribuan baris barang masuk dan keluar di gudang memakai Pivot Table agar laporan stok bulanan lebih cepat.",
-    "url": "artikel/excel/pivot-table-mutasi-gudang.html",
-    "tanggal": "2026-12-19"
   },
   {
     "judul": "Rekonsiliasi Stok Gudang dengan XLOOKUP & SUMIFS",
