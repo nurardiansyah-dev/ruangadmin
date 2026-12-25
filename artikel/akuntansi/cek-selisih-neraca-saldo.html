@@ -1,276 +1,200 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memahami Neraca Saldo &amp; Langkah Dasar Cek Selisih Pembukuan — ruangadmin.my.id</title>
-    <meta name="description" content="Checklist praktis menelusuri ketidakseimbangan debit dan kredit pada Neraca Saldo sebelum tutup buku bulanan.">
-    <link rel="canonical" href="https://ruangadmin.my.id/artikel/akuntansi/cek-selisih-neraca-saldo.html">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        ra: {
-                            navy: '#0F172A',
-                            deep: '#1E3A8A',
-                            royal: '#2563EB',
-                            royalhover: '#1D4ED8',
-                            sky: '#38BDF8',
-                            soft: '#EFF6FF',
-                            border: '#E2E8F0'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .hero-pattern {
-            background-color: #0F172A;
-            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
-            background-size: 28px 28px;
-        }
-        /* Anti-CLS untuk slot iklan AdSense */
-        .ad-slot {
-            min-height: 90px;
-        }
-        @media (min-width: 768px) {
-            .ad-slot-leaderboard {
-                min-height: 110px;
-            }
-        }
-    </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- GANTI: Judul & deskripsi -->
+<title>Memahami Neraca Saldo &amp; Langkah Dasar Cek Selisih Pembukuan — ruangadmin.my.id</title>
+<meta content="Checklist praktis menelusuri ketidakseimbangan debit dan kredit pada Neraca Saldo sebelum tutup buku bulanan." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="../../assets/artikel.css" rel="stylesheet"/>
 </head>
-<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden flex flex-col min-h-screen">
-
-    <!-- 1. NAVBAR STICKY (Path ../../ untuk artikel/akuntansi/*.html) -->
-    <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="../../index.html" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
-                        <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-xl font-extrabold text-ra-navy tracking-tight leading-none">ruang<span class="text-ra-royal">admin</span></span>
-                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
-                    </div>
-                </a>
-
-                <nav class="hidden lg:flex items-center gap-7">
-                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
-                    <a href="../../index.html#pilar" class="text-sm font-semibold text-ra-royal transition-colors">Akuntansi</a>
-                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
-                    <a href="../../index.html#pilar" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
-                    <a href="../../index.html#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
-                </nav>
-
-                <div class="hidden lg:flex items-center gap-3">
-                    <a href="../../pages/tentang.html" class="text-sm font-semibold text-ra-navy hover:text-ra-royal px-3 py-2 rounded-lg transition-colors">Tentang</a>
-                    <a href="../../index.html#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">Mulai Belajar</a>
-                </div>
-
-                <div class="lg:hidden flex items-center">
-                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel &amp; Spreadsheet</a>
-            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
-            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi &amp; BAPP</a>
-            <a href="../../index.html#pilar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
-            <a href="../../index.html#artikel" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
-            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
-                <a href="../../pages/tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
-                <a href="../../index.html#artikel" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- HEADER ARTIKEL -->
-    <section class="hero-pattern text-white py-12 sm:py-16 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-xs sm:text-sm text-blue-200 mb-4 flex flex-wrap items-center gap-2">
-                <a href="../../index.html" class="hover:text-white transition-colors">Beranda</a>
-                <span>/</span>
-                <a href="../../index.html#pilar" class="hover:text-white transition-colors">Akuntansi</a>
-                <span>/</span>
-                <span class="text-white font-semibold">Cek Selisih Neraca Saldo</span>
-            </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-ra-sky mb-4">
-                <i class="fa-solid fa-scale-balanced"></i> Akuntansi Operasional
-            </div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
-                Memahami Neraca Saldo &amp; Langkah Dasar Cek Selisih Pembukuan
-            </h1>
-            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
-                <span><i class="fa-regular fa-calendar mr-1.5 text-ra-sky"></i>Diperbarui: Desember 2026</span>
-                <span><i class="fa-solid fa-folder-open mr-1.5 text-ra-sky"></i>Kategori: Akuntansi Operasional</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLOT IKLAN ADSENSE 1 (ANTI-CLS) -->
-    <div class="bg-ra-soft/60 border-b border-blue-100 py-4">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
-                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
-                <p class="text-xs text-slate-400">Ruang Iklan Atas Artikel (Anti-CLS)</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- KONTEN ARTIKEL -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
-            <section class="space-y-3">
-                <p class="font-body text-slate-700 text-base sm:text-lg leading-relaxed">
-                    <strong>Neraca Saldo</strong> (<em>Trial Balance</em>) merangkum saldo akhir seluruh akun di Buku Besar pada akhir periode. Ketidakseimbangan antara total Debit dan Kredit tidak selalu berarti laporan sudah benar—tetapi bila selisihnya muncul, tutup buku harus ditahan sampai sumbernya ketemu.
+<body>
+<!-- HEADER / NAVBAR -->
+<header class="site-header">
+<div class="container navbar">
+<a class="brand" href="../../index.html">
+<div class="brand-mark">ra</div>
+<div class="brand-text">
+<span class="brand-name">ruang<span>admin</span></span>
+<span class="brand-tld">.my.id</span>
+</div>
+</a>
+<nav aria-label="Navigasi utama" class="nav-links">
+<a href="../../index.html#pilar-excel">Excel</a>
+<a href="../../index.html#pilar-akuntansi">Akuntansi</a>
+<a href="../../index.html#pilar-administrasi">Administrasi</a>
+<a href="../../index.html#pilar-arsip">Arsip Digital</a>
+<a href="../../index.html#artikel">Daftar Panduan</a>
+</nav>
+<div class="nav-actions">
+<a class="nav-about" href="../../pages/tentang.html">Tentang</a>
+<a class="btn-primary" href="../../index.html#artikel">Mulai Baca</a>
+</div>
+<button aria-label="Buka menu" class="menu-toggle" id="menu-toggle" type="button">
+<i class="fa-solid fa-bars"></i>
+</button>
+</div>
+<div class="mobile-menu" id="mobile-menu">
+<a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+<a href="../../index.html#pilar-akuntansi">Akuntansi Praktis</a>
+<a href="../../index.html#pilar-administrasi">Administrasi &amp; BAPP</a>
+<a href="../../index.html#pilar-arsip">Arsip Digital</a>
+<a href="../../index.html#artikel">Daftar Panduan</a>
+<a href="../../pages/tentang.html">Tentang Kami</a>
+</div>
+</header>
+<!-- KONTEN UTAMA -->
+<main class="page-main">
+<div class="container">
+<!-- GANTI: Breadcrumb -->
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="../../index.html">Beranda</a><span>/</span><a href="../../index.html#pilar-akuntansi">Akuntansi Praktis</a><span>/</span><span class="current">Memahami Neraca Saldo &amp; Langkah Dasar Cek Selisih Pe…</span></nav>
+<div class="article-shell">
+<article class="article-body">
+<header class="article-header"><span class="badge">Akuntansi Praktis</span>
+<h1>Memahami Neraca Saldo &amp; Langkah Dasar Cek Selisih Pembukuan</h1>
+<div class="article-meta">
+<span><i class="fa-regular fa-calendar"></i> 17 Desember 2026</span>
+<span><i class="fa-regular fa-clock"></i> Estimasi baca 3 menit</span>
+<span><i class="fa-regular fa-user"></i> Tim ruangadmin.my.id</span>
+</div></header>
+<!-- GANTI: Isi artikel -->
+<div class="article-content"><section>
+<p>
+<strong>Neraca Saldo</strong> (<em>Trial Balance</em>) merangkum saldo akhir seluruh akun di Buku Besar pada akhir periode. Ketidakseimbangan antara total Debit dan Kredit tidak selalu berarti laporan sudah benar—tetapi bila selisihnya muncul, tutup buku harus ditahan sampai sumbernya ketemu.
                 </p>
-            </section>
-
-            <!-- 1. Cek Kelipatan Selisih -->
-            <section class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">1. Cek Kelipatan Selisih (Petunjuk Cepat)</h2>
-                <div class="overflow-x-auto rounded-xl border border-slate-200">
-                    <table class="min-w-[540px] w-full text-sm text-left border-collapse">
-                        <thead class="bg-ra-soft text-ra-deep font-bold border-b border-blue-100">
-                            <tr>
-                                <th class="px-4 py-3">Pola Selisih</th>
-                                <th class="px-4 py-3">Dugaan Sumber Kesalahan</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 text-slate-700 font-body">
-                            <tr>
-                                <td class="px-4 py-3 font-semibold text-ra-navy">Habis dibagi 2</td>
-                                <td class="px-4 py-3">Curigai transaksi yang salah posisi (Debit dicatat di Kredit atau sebaliknya).</td>
-                            </tr>
-                            <tr>
-                                <td class="px-4 py-3 font-semibold text-ra-navy">Habis dibagi 9</td>
-                                <td class="px-4 py-3">Sering menandakan salah ketik digit (<em>transposition error</em>, misalnya 540 jadi 450).</td>
-                            </tr>
-                            <tr>
-                                <td class="px-4 py-3 font-semibold text-ra-navy">Desimal kecil</td>
-                                <td class="px-4 py-3">Periksa pembulatan kurs, pajak, atau alokasi biaya tidak langsung.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- 2. Urutan Audit di Buku Besar -->
-            <section class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">2. Urutan Audit di Buku Besar</h2>
-                <ol class="list-decimal pl-5 space-y-2.5 text-slate-700 font-body">
-                    <li>Pastikan saldo awal periode cocok dengan Neraca Saldo penutup bulan sebelumnya.</li>
-                    <li>Cocokkan total mutasi jurnal harian dengan rekap posting ke Buku Besar.</li>
-                    <li>Periksa akun kontrol (kas, bank, persediaan, utang/piutang) terhadap daftar rinciannya.</li>
-                    <li>Cek apakah ada akun bersaldo terbalik (misalnya kas/persediaan bersaldo kredit tanpa alasan valid).</li>
-                </ol>
-            </section>
-
-            <!-- Catatan Audit -->
-            <div class="bg-ra-soft border-l-4 border-ra-royal px-5 py-4 rounded-r-xl text-slate-700 font-body text-sm sm:text-base leading-relaxed">
-                <strong class="text-ra-deep">Catatan Audit:</strong> Neraca Saldo yang seimbang tetap bisa menyembunyikan salah akun (misalnya biaya BBM masuk ke perlengkapan kantor). Lakukan rekonsiliasi akun kunci sebelum membuat jurnal penyesuaian.
+</section>
+ 1. Cek Kelipatan Selisih 
+<section>
+<h2>1. Cek Kelipatan Selisih (Petunjuk Cepat)</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Pola Selisih</th>
+<th>Dugaan Sumber Kesalahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habis dibagi 2</td>
+<td>Curigai transaksi yang salah posisi (Debit dicatat di Kredit atau sebaliknya).</td>
+</tr>
+<tr>
+<td>Habis dibagi 9</td>
+<td>Sering menandakan salah ketik digit (<em>transposition error</em>, misalnya 540 jadi 450).</td>
+</tr>
+<tr>
+<td>Desimal kecil</td>
+<td>Periksa pembulatan kurs, pajak, atau alokasi biaya tidak langsung.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+ 2. Urutan Audit di Buku Besar 
+<section>
+<h2>2. Urutan Audit di Buku Besar</h2>
+<ol>
+<li>Pastikan saldo awal periode cocok dengan Neraca Saldo penutup bulan sebelumnya.</li>
+<li>Cocokkan total mutasi jurnal harian dengan rekap posting ke Buku Besar.</li>
+<li>Periksa akun kontrol (kas, bank, persediaan, utang/piutang) terhadap daftar rinciannya.</li>
+<li>Cek apakah ada akun bersaldo terbalik (misalnya kas/persediaan bersaldo kredit tanpa alasan valid).</li>
+</ol>
+</section>
+ Catatan Audit 
+<div class="callout">
+<strong>Catatan Audit:</strong> Neraca Saldo yang seimbang tetap bisa menyembunyikan salah akun (misalnya biaya BBM masuk ke perlengkapan kantor). Lakukan rekonsiliasi akun kunci sebelum membuat jurnal penyesuaian.
             </div>
-
-            <!-- 3. Ringkasan -->
-            <section class="space-y-3">
-                <h2 class="text-xl sm:text-2xl font-bold text-ra-navy">3. Ringkasan</h2>
-                <p class="font-body text-slate-700 leading-relaxed">
+ 3. Ringkasan 
+<section>
+<h2>3. Ringkasan</h2>
+<p>
                     Menelusuri selisih secara berurutan—dari kelipatan angka, saldo awal, hingga akun kontrol—menghemat waktu dibanding membongkar seluruh jurnal secara acak.
                 </p>
-            </section>
-
-            <!-- Navigasi Bawah Artikel -->
-            <section class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                <a href="../../index.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-ra-navy font-bold text-sm hover:bg-slate-50 transition-colors">
-                    <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke Beranda RuangAdmin
-                </a>
-                <a href="../administrasi/struktur-arsip-digital.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold text-sm transition-colors">
-                    Lanjut: Struktur Arsip Digital <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-            </section>
-        </article>
-
-        <!-- SLOT IKLAN ADSENSE 2 (ANTI-CLS) -->
-        <div class="mt-8 ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
-            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
-            <p class="text-xs text-slate-400">Ruang Iklan Bawah Artikel (Anti-CLS)</p>
-        </div>
-    </main>
-
-    <!-- 7. FOOTER LENGKAP (Path ../../) -->
-    <footer class="bg-ra-navy text-slate-300 pt-16 pb-10 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
-                <div class="lg:col-span-2">
-                    <a href="../../index.html" class="flex items-center gap-2.5 mb-5">
-                        <div class="w-9 h-9 rounded-xl bg-ra-royal flex items-center justify-center">
-                            <span class="text-white font-extrabold text-lg leading-none">ra</span>
-                        </div>
-                        <span class="text-2xl font-extrabold text-white tracking-tight">ruang<span class="text-ra-sky">admin</span>.my.id</span>
-                    </a>
-                    <p class="font-body text-sm text-slate-400 leading-relaxed max-w-md mb-6">
-                        Portal edukasi dan referensi praktis seputar Excel, akuntansi operasional, administrasi perkantoran, dan manajemen arsip digital untuk mendukung produktivitas kerja di Indonesia.
+</section>
+ Navigasi Bawah Artikel</div>
+<footer class="article-footer">
+<a class="back-link" href="../../index.html#artikel">
+<i class="fa-solid fa-arrow-left"></i> Kembali ke semua panduan
+                        </a>
+<a class="suggest-link" href="../../pages/kontak.html">
+                            Ada koreksi? Hubungi kami
+                        </a>
+</footer>
+</article>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="sidebar-card">
+<h2>Panduan Terkait</h2>
+<ul class="sidebar-list">
+<li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP</a></li>
+<li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Rekap Mutasi Gudang dengan Pivot Table</a></li>
+<li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+<li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+<li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Panduan Berita Acara (BAPP)</a></li>
+</ul>
+</div>
+<div class="sidebar-card sidebar-note">
+<h2>Punya kendala kerja lain?</h2>
+<p>Kalau ada masalah Excel atau dokumen kantor yang belum dibahas, kirimkan lewat halaman kontak.</p>
+<a class="sidebar-cta" href="../../pages/kontak.html">Kirim usulan topik →</a>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="brand" href="../../index.html">
+<div class="brand-mark">ra</div>
+<div class="brand-text">
+<span class="brand-name">ruang<span>admin</span></span>
+<span class="brand-tld">.my.id</span>
+</div>
+</a>
+<p class="footer-desc">
+                        Kumpulan catatan praktis seputar Excel, akuntansi operasional, administrasi kantor, dan arsip digital untuk kebutuhan kerja sehari-hari.
                     </p>
-                </div>
-
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Panduan</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="../excel/rekonsiliasi-stok-xlookup.html" class="hover:text-white transition-colors">Rekonsiliasi Stok XLOOKUP</a></li>
-                        <li><a href="../excel/pivot-table-mutasi-gudang.html" class="hover:text-white transition-colors">Pivot Table Mutasi Gudang</a></li>
-                        <li><a href="cek-selisih-neraca-saldo.html" class="hover:text-white transition-colors">Cek Selisih Neraca Saldo</a></li>
-                        <li><a href="../administrasi/struktur-arsip-digital.html" class="hover:text-white transition-colors">Struktur Arsip Digital</a></li>
-                        <li><a href="../administrasi/berita-acara-serah-terima-bapp.html" class="hover:text-white transition-colors">Berita Acara (BAPP)</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Informasi</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="../../pages/tentang.html" class="hover:text-white transition-colors">Tentang Kami</a></li>
-                        <li><a href="../../pages/kontak.html" class="hover:text-white transition-colors">Kontak</a></li>
-                        <li><a href="../../pages/kebijakan-privasi.html" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
-                        <li><a href="../../pages/ketentuan-layanan.html" class="hover:text-white transition-colors">Ketentuan Layanan</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
-                <div class="flex items-center gap-6">
-                    <a href="../../pages/kebijakan-privasi.html" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
-                    <a href="../../pages/ketentuan-layanan.html" class="hover:text-slate-300 transition-colors">Ketentuan Layanan</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+</div>
+<div class="footer-col">
+<h4>Panduan Populer</h4>
+<ul>
+<li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok XLOOKUP</a></li>
+<li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a></li>
+<li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+<li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+<li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Berita Acara (BAPP)</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Informasi</h4>
+<ul>
+<li><a href="../../pages/tentang.html">Tentang Kami</a></li>
+<li><a href="../../pages/kontak.html">Kontak</a></li>
+<li><a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+<li><a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</span>
+<span>Dikelola oleh tim ruangadmin.my.id.</span>
+</div>
+</div>
+</footer>
+<script>
+        const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        }
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('is-open');
+        });
     </script>
 </body>
 </html>
