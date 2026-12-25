@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ruangadmin.my.id/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://ruangadmin.my.id/pages/tentang.html</loc>
@@ -21,23 +21,27 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://ruangadmin.my.id/artikel/excel/rekonsiliasi-stok-xlookup.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://ruangadmin.my.id/artikel/administrasi/berita-acara-serah-terima-bapp.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ruangadmin.my.id/artikel/akuntansi/cara-membuat-jurnal-penyesuaian-excel.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ruangadmin.my.id/artikel/excel/rumus-excel-wajib-admin-dan-staf-gudang.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://ruangadmin.my.id/artikel/administrasi/cara-menata-arsip-digital-google-drive.html</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://ruangadmin.my.id/artikel/excel/pivot-table-mutasi-gudang.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://ruangadmin.my.id/artikel/akuntansi/cek-selisih-neraca-saldo.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://ruangadmin.my.id/artikel/administrasi/struktur-arsip-digital.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://ruangadmin.my.id/artikel/administrasi/berita-acara-serah-terima-bapp.html</loc>
+    <loc>https://ruangadmin.my.id/artikel/administrasi/sistem-penomoran-surat-resmi.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -45,7 +49,19 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://ruangadmin.my.id/artikel/administrasi/sistem-penomoran-surat-resmi.html</loc>
+    <loc>https://ruangadmin.my.id/artikel/excel/perkembangan-excel-dari-awal-hingga-saat-ini.html</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://ruangadmin.my.id/artikel/excel/rekonsiliasi-stok-xlookup.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://ruangadmin.my.id/artikel/akuntansi/cek-selisih-neraca-saldo.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://ruangadmin.my.id/artikel/administrasi/struktur-arsip-digital.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
