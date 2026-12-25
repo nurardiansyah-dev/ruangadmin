@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ruangadmin.my.id — Panduan Praktis Excel, Akuntansi, Administrasi & Arsip Digital</title>
-    <meta name="description" content="Pusat panduan praktis untuk admin, staf akuntansi, dan operasional gudang. Pelajari rekonsiliasi stok Excel, cek selisih neraca saldo, BAPP, dan tata kelola arsip digital.">
+    <title>ruangadmin.my.id: Catatan Kerja Excel, Akuntansi &amp; Administrasi</title>
+    <meta name="description" content="Catatan praktis seputar kerja admin, akuntansi, dan gudang. Mulai dari rekonsiliasi stok di Excel, cek selisih neraca saldo, BAPP, sampai penataan arsip file.">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <script>
-        // Konfigurasi Kustom Warna Tailwind: Dominasi Biru Profesional untuk ruangadmin.my.id
         tailwind.config = {
             theme: {
                 extend: {
@@ -25,12 +24,12 @@
                     },
                     colors: {
                         ra: {
-                            navy: '#0F172A',      // Biru Tua / Slate Navy utama
-                            deep: '#1E3A8A',      // Biru Tua korporat
-                            royal: '#2563EB',     // Biru Royal untuk tombol CTA & aksen
-                            royalhover: '#1D4ED8',// Hover tombol CTA
-                            sky: '#38BDF8',       // Aksen biru cerah di latar gelap
-                            soft: '#EFF6FF',      // Latar belakang biru muda lembut
+                            navy: '#0F172A',
+                            deep: '#1E3A8A',
+                            royal: '#2563EB',
+                            royalhover: '#1D4ED8',
+                            sky: '#38BDF8',
+                            soft: '#EFF6FF',
                             border: '#E2E8F0'
                         }
                     }
@@ -57,7 +56,7 @@
             transform: translateY(-4px);
             box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12);
         }
-        /* Anti-CLS untuk slot iklan AdSense */
+        /* Anti-CLS untuk slot iklan AdSense saat sudah diaktifkan */
         .ad-slot {
             min-height: 90px;
         }
@@ -87,11 +86,11 @@
 
                 <!-- Menu Navigasi Desktop -->
                 <nav class="hidden lg:flex items-center gap-7">
-                    <a href="#pilar" onclick="switchPillarTab('excel')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
-                    <a href="#pilar" onclick="switchPillarTab('akuntansi')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
-                    <a href="#pilar" onclick="switchPillarTab('administrasi')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
-                    <a href="#pilar" onclick="switchPillarTab('arsip')" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
-                    <a href="#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Artikel Unggulan</a>
+                    <a href="#pilar-excel" onclick="return goToPillar('excel', event)" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Excel</a>
+                    <a href="#pilar-akuntansi" onclick="return goToPillar('akuntansi', event)" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Akuntansi</a>
+                    <a href="#pilar-administrasi" onclick="return goToPillar('administrasi', event)" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Administrasi</a>
+                    <a href="#pilar-arsip" onclick="return goToPillar('arsip', event)" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Arsip Digital</a>
+                    <a href="#artikel" class="text-sm font-semibold text-slate-600 hover:text-ra-royal transition-colors">Daftar Panduan</a>
                 </nav>
 
                 <!-- Tombol Aksi Desktop -->
@@ -100,7 +99,7 @@
                         Tentang
                     </a>
                     <a href="#artikel" class="bg-ra-royal hover:bg-ra-royalhover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all hover:shadow-lg active:scale-95">
-                        Mulai Belajar
+                        Mulai Baca
                     </a>
                 </div>
 
@@ -115,21 +114,20 @@
 
         <!-- Menu Navigasi Mobile -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-            <a href="#pilar" onclick="switchPillarTab('excel'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel & Spreadsheet</a>
-            <a href="#pilar" onclick="switchPillarTab('akuntansi'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
-            <a href="#pilar" onclick="switchPillarTab('administrasi'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi & BAPP</a>
-            <a href="#pilar" onclick="switchPillarTab('arsip'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
-            <a href="#artikel" onclick="closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Artikel Unggulan</a>
+            <a href="#pilar-excel" onclick="closeMobileMenu(); return goToPillar('excel', event)" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Excel &amp; Spreadsheet</a>
+            <a href="#pilar-akuntansi" onclick="closeMobileMenu(); return goToPillar('akuntansi', event)" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Akuntansi Praktis</a>
+            <a href="#pilar-administrasi" onclick="closeMobileMenu(); return goToPillar('administrasi', event)" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Administrasi &amp; BAPP</a>
+            <a href="#pilar-arsip" onclick="closeMobileMenu(); return goToPillar('arsip', event)" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Arsip Digital</a>
+            <a href="#artikel" onclick="closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-ra-soft hover:text-ra-royal">Daftar Panduan</a>
             <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
                 <a href="pages/tentang.html" class="w-full text-center py-2.5 rounded-xl border border-slate-300 text-ra-navy font-bold text-sm">Tentang Kami</a>
-                <a href="#artikel" onclick="closeMobileMenu();" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Belajar</a>
+                <a href="#artikel" onclick="closeMobileMenu();" class="w-full text-center py-2.5 rounded-xl bg-ra-royal text-white font-bold text-sm shadow-md">Mulai Baca</a>
             </div>
         </div>
     </header>
 
     <!-- 2. HERO SECTION -->
     <section class="hero-pattern relative text-white pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
-        <!-- Aksen Dekoratif Blur Biru -->
         <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-ra-royal/25 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-12 w-80 h-80 bg-ra-sky/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -138,38 +136,38 @@
                 <!-- Kolom Teks Kiri -->
                 <div class="lg:col-span-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
-                        <span class="w-2 h-2 rounded-full bg-ra-sky animate-pulse"></span>
-                        <span class="text-xs sm:text-sm font-medium text-blue-100">Pusat Referensi Admin & Akuntansi Indonesia</span>
+                        <span class="w-2 h-2 rounded-full bg-ra-sky"></span>
+                        <span class="text-xs sm:text-sm font-medium text-blue-100">Untuk admin, akuntansi &amp; staf gudang</span>
                     </div>
                     
-                    <h1 class="text-4xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight leading-[1.15] mb-6">
-                        Kerja Admin & Akuntansi Jadi <span class="text-ra-sky">Lebih Rapi</span>, Cepat & Akurat
+                    <h1 class="text-4xl sm:text-5xl lg:text-[48px] font-extrabold tracking-tight leading-[1.18] mb-6">
+                        Catatan kerja admin yang <span class="text-ra-sky">langsung bisa dipakai</span>
                     </h1>
                     
                     <p class="font-body text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-                        Temukan panduan teknis siap praktik seputar rekonsiliasi stok Excel, cek selisih neraca saldo, penyusunan BAPP, hingga tata kelola arsip digital yang langsung terpakai di meja kerja.
+                        Kumpulan panduan teknis yang sering dicari di meja kerja: mencocokkan stok gudang di Excel, mencari selisih neraca saldo, menyusun BAPP, sampai merapikan folder arsip kantor.
                     </p>
                     
                     <!-- Tombol CTA Hero -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                         <a href="#artikel" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold text-base shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                            <span>Jelajahi Panduan</span>
+                            <span>Lihat Semua Panduan</span>
                             <i class="fa-solid fa-arrow-right text-sm"></i>
                         </a>
                         <a href="#pilar" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-layer-group"></i>
-                            <span>Lihat 4 Pilar Materi</span>
+                            <span>Pilih Topik</span>
                         </a>
                     </div>
 
                     <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-ra-sky"></i> Studi kasus kerja nyata</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-ra-sky"></i> Rumus Excel teruji</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-ra-sky"></i> 100% Akses gratis</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-ra-sky"></i> Contoh kasus nyata</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-ra-sky"></i> Rumus Excel siap salin</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-ra-sky"></i> Gratis tanpa daftar</span>
                     </div>
                 </div>
 
-                <!-- Kolom Mockup Dashboard Interaktif Kanan -->
+                <!-- Kolom Ilustrasi Rekap Interaktif Kanan -->
                 <div class="lg:col-span-6">
                     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-slate-800 transform lg:rotate-1 hover:rotate-0 transition-transform duration-500">
                         <!-- Top Bar Mockup -->
@@ -178,66 +176,60 @@
                                 <span class="w-3 h-3 rounded-full bg-slate-300 shrink-0"></span>
                                 <span class="w-3 h-3 rounded-full bg-slate-300 shrink-0"></span>
                                 <span class="w-3 h-3 rounded-full bg-ra-royal shrink-0"></span>
-                                <span class="ml-1 text-xs font-semibold text-slate-600 truncate">Workspace — ruangadmin.my.id</span>
+                                <span class="ml-1 text-xs font-semibold text-slate-600 truncate">Ilustrasi Rekap Bulanan</span>
                             </div>
-                            <!-- Switcher Tab Interaktif Bulanan / Tahunan -->
                             <div class="flex bg-blue-100/70 p-0.5 rounded-lg text-[11px] font-bold shrink-0">
-                                <button onclick="updateDashboard('bulanan')" id="btn-bulanan" class="px-2.5 py-1 rounded-md bg-white text-ra-deep shadow-sm transition-all">Bulanan</button>
-                                <button onclick="updateDashboard('tahunan')" id="btn-tahunan" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-ra-deep transition-all">Tahunan</button>
+                                <button type="button" onclick="updateDashboard('bulanan')" id="btn-bulanan" class="px-2.5 py-1 rounded-md bg-white text-ra-deep shadow-sm transition-all">Bulanan</button>
+                                <button type="button" onclick="updateDashboard('tahunan')" id="btn-tahunan" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-ra-deep transition-all">Tahunan</button>
                             </div>
                         </div>
 
-                        <!-- Isi Dashboard Kerja Admin & Akuntansi -->
+                        <!-- Isi Dashboard -->
                         <div class="p-5 sm:p-6 space-y-5">
-                            <!-- Kartu Ringkasan KPI Operasional -->
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div class="p-3.5 rounded-xl bg-ra-soft border border-blue-100">
-                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Rekonsiliasi Stok</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Stok Gudang</p>
                                     <p id="kpi-stok" class="text-lg font-extrabold text-ra-navy mt-1">1.240 SKU</p>
                                     <span id="kpi-stok-trend" class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1 mt-1">
-                                        <i class="fa-solid fa-check-double"></i> 99,2% Cocok
+                                        <i class="fa-solid fa-check-double"></i> 99,2% cocok
                                     </span>
                                 </div>
                                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Selisih Neraca Saldo</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Selisih Neraca</p>
                                     <p id="kpi-neraca" class="text-lg font-extrabold text-ra-deep mt-1">Rp 0</p>
                                     <span id="kpi-neraca-trend" class="text-[11px] font-semibold text-ra-royal flex items-center gap-1 mt-1">
-                                        <i class="fa-solid fa-scale-balanced"></i> Seimbang
+                                        <i class="fa-solid fa-scale-balanced"></i> Balance
                                     </span>
                                 </div>
                                 <div class="p-3.5 rounded-xl bg-ra-soft border border-blue-100">
-                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Progres BAPP</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Berkas BAPP</p>
                                     <p id="kpi-bapp" class="text-lg font-extrabold text-ra-navy mt-1">28 Dokumen</p>
                                     <span id="kpi-bapp-trend" class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1 mt-1">
-                                        <i class="fa-solid fa-arrow-trend-up"></i> 93% Selesai
+                                        <i class="fa-solid fa-arrow-trend-up"></i> 93% beres
                                     </span>
                                 </div>
                             </div>
 
-                            <!-- Grafik Batang Penyelesaian Kerja Admin -->
                             <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
                                 <div class="flex items-center justify-between mb-4">
-                                    <h4 class="text-xs font-bold text-ra-navy">Grafik Penyelesaian Dokumen & Rekonsiliasi</h4>
+                                    <h4 class="text-xs font-bold text-ra-navy">Contoh progres dokumen</h4>
                                     <div class="flex items-center gap-3 text-[10px] font-medium text-slate-500">
                                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-ra-deep"></span> Selesai</span>
-                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-ra-sky"></span> Validasi</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-ra-sky"></span> Dicek</span>
                                     </div>
                                 </div>
-                                <div id="bar-chart" class="flex items-end justify-between h-28 gap-2 sm:gap-4 px-1">
-                                    <!-- Dirender dinamis oleh JavaScript -->
-                                </div>
+                                <div id="bar-chart" class="flex items-end justify-between h-28 gap-2 sm:gap-4 px-1"></div>
                                 <div class="flex justify-between text-[10px] font-semibold text-slate-400 mt-2 px-1" id="bar-labels">
                                     <span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span>
                                 </div>
                             </div>
 
-                            <!-- Status Sinkronisasi / Checklist -->
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                                 <div class="flex items-center gap-2 text-slate-600">
                                     <span class="w-2 h-2 rounded-full bg-ra-royal"></span>
-                                    <span>Arsip Digital & Mutasi Gudang <strong>Terverifikasi</strong></span>
+                                    <span>Data contoh untuk gambaran alur kerja</span>
                                 </div>
-                                <span class="text-[11px] font-semibold text-ra-deep bg-blue-100 px-2.5 py-1 rounded-full">Siap Audit</span>
+                                <span class="text-[11px] font-semibold text-ra-deep bg-blue-100 px-2.5 py-1 rounded-full">Simulasi</span>
                             </div>
                         </div>
                     </div>
@@ -246,121 +238,114 @@
         </div>
     </section>
 
-    <!-- 3. STRIP STATISTIK / KEPERCAYAAN -->
+    <!-- 3. STRIP RINGKASAN -->
     <section class="bg-white border-b border-slate-200 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
                 <div class="p-2">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-navy mb-1">4 Pilar</div>
-                    <p class="text-sm font-medium text-slate-500">Topik Utama Terstruktur</p>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-navy mb-1">4 Topik</div>
+                    <p class="text-sm font-medium text-slate-500">Excel, akuntansi, admin, arsip</p>
                 </div>
                 <div class="p-2">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-royal mb-1">100%</div>
-                    <p class="text-sm font-medium text-slate-500">Panduan Studi Kasus Nyata</p>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-royal mb-1">Gratis</div>
+                    <p class="text-sm font-medium text-slate-500">Tanpa akun atau langganan</p>
                 </div>
                 <div class="p-2">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-navy mb-1">Siap Pakai</div>
-                    <p class="text-sm font-medium text-slate-500">Rumus & Format Dokumen</p>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-navy mb-1">Praktis</div>
+                    <p class="text-sm font-medium text-slate-500">Fokus pada masalah harian</p>
                 </div>
                 <div class="p-2">
-                    <div class="flex items-center justify-center gap-2 text-3xl sm:text-4xl font-extrabold text-ra-navy mb-1">
-                        <i class="fa-solid fa-folder-tree text-ra-royal text-2xl sm:text-3xl"></i>
-                        <span>Rapi</span>
-                    </div>
-                    <p class="text-sm font-medium text-slate-500">Standar Arsip Digital</p>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-ra-navy mb-1">Ringkas</div>
+                    <p class="text-sm font-medium text-slate-500">Minim istilah yang membingungkan</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SLOT IKLAN ADSENSE 1 (ANTI-CLS) -->
-    <div class="bg-ra-soft/50 py-5 border-b border-slate-100">
+    <!-- SLOT IKLAN ADSENSE 1 (Disembunyikan sementara; hapus class "hidden" saat AdSense aktif) -->
+    <div class="hidden bg-ra-soft/50 py-5 border-b border-slate-100">
         <div class="max-w-5xl mx-auto px-4">
             <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-blue-200 bg-white flex flex-col items-center justify-center p-4 text-center">
                 <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
                 <!-- Tempatkan kode Google AdSense di sini -->
-                <p class="text-xs text-slate-400">Ruang Iklan Responsif (Anti-CLS)</p>
             </div>
         </div>
     </div>
 
-    <!-- 4. SECTION TAB INTERAKTIF: 4 PILAR KONTEN -->
-    <section id="pilar" class="py-20 bg-white">
+    <!-- 4. SECTION TAB INTERAKTIF: 4 TOPIK UTAMA -->
+    <section id="pilar" class="scroll-mt-20 py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-ra-royal bg-ra-soft px-3.5 py-1.5 rounded-full">Pilar Materi</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-ra-navy mt-4 mb-4">4 Pilar Utama ruangadmin.my.id</h2>
-                <p class="font-body text-slate-600 text-base sm:text-lg">Pilih kategori panduan sesuai kebutuhan pekerjaan harian Anda — dari olah data di Excel hingga penataan arsip siap audit.</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-ra-royal bg-ra-soft px-3.5 py-1.5 rounded-full">Topik Pembahasan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ra-navy mt-4 mb-4">Mulai dari bagian yang paling sering Anda kerjakan</h2>
+                <p class="font-body text-slate-600 text-base sm:text-lg">Pilih salah satu topik di bawah ini untuk melihat ringkasan materi dan tautan artikel terkait.</p>
             </div>
 
-            <!-- Tab Navigasi 4 Pilar -->
-            <div class="flex flex-wrap justify-center gap-3 mb-10">
-                <button onclick="switchPillarTab('excel')" id="tab-excel" class="pillar-tab tab-active px-5 sm:px-6 py-3 rounded-xl text-sm font-bold border border-slate-200 transition-all">
-                    <i class="fa-solid fa-table mr-1.5"></i> Excel & Spreadsheet
+            <!-- Tab Navigasi 4 Topik -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist">
+                <button type="button" role="tab" onclick="switchPillarTab('excel')" id="tab-excel" class="pillar-tab tab-active px-5 sm:px-6 py-3 rounded-xl text-sm font-bold border border-slate-200 transition-all">
+                    <i class="fa-solid fa-table mr-1.5"></i> Excel &amp; Spreadsheet
                 </button>
-                <button onclick="switchPillarTab('akuntansi')" id="tab-akuntansi" class="pillar-tab px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-slate-50 text-slate-600 hover:bg-ra-soft hover:text-ra-royal border border-slate-200 transition-all">
+                <button type="button" role="tab" onclick="switchPillarTab('akuntansi')" id="tab-akuntansi" class="pillar-tab px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-slate-50 text-slate-600 hover:bg-ra-soft hover:text-ra-royal border border-slate-200 transition-all">
                     <i class="fa-solid fa-scale-balanced mr-1.5"></i> Akuntansi Praktis
                 </button>
-                <button onclick="switchPillarTab('administrasi')" id="tab-administrasi" class="pillar-tab px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-slate-50 text-slate-600 hover:bg-ra-soft hover:text-ra-royal border border-slate-200 transition-all">
-                    <i class="fa-solid fa-file-signature mr-1.5"></i> Administrasi & BAPP
+                <button type="button" role="tab" onclick="switchPillarTab('administrasi')" id="tab-administrasi" class="pillar-tab px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-slate-50 text-slate-600 hover:bg-ra-soft hover:text-ra-royal border border-slate-200 transition-all">
+                    <i class="fa-solid fa-file-signature mr-1.5"></i> Administrasi &amp; BAPP
                 </button>
-                <button onclick="switchPillarTab('arsip')" id="tab-arsip" class="pillar-tab px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-slate-50 text-slate-600 hover:bg-ra-soft hover:text-ra-royal border border-slate-200 transition-all">
+                <button type="button" role="tab" onclick="switchPillarTab('arsip')" id="tab-arsip" class="pillar-tab px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-slate-50 text-slate-600 hover:bg-ra-soft hover:text-ra-royal border border-slate-200 transition-all">
                     <i class="fa-solid fa-folder-open mr-1.5"></i> Arsip Digital
                 </button>
             </div>
 
-            <!-- Konten Tab Pilar -->
+            <!-- Konten Tab Topik -->
             <div class="bg-ra-soft/70 border border-blue-100 rounded-3xl p-6 sm:p-10 lg:p-12">
-                <div id="pillar-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Dirender dinamis oleh JavaScript -->
-                </div>
+                <div id="pillar-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"></div>
             </div>
         </div>
     </section>
 
-    <!-- 5. DAFTAR ARTIKEL UNGGULAN -->
-    <section id="artikel" class="py-20 bg-slate-50 border-t border-slate-200">
+    <!-- 5. DAFTAR ARTIKEL -->
+    <section id="artikel" class="scroll-mt-20 py-20 bg-slate-50 border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
                 <div class="max-w-2xl">
-                    <span class="text-xs font-bold uppercase tracking-widest text-ra-deep bg-blue-100 px-3.5 py-1.5 rounded-full">Artikel Unggulan</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-ra-navy mt-4 mb-3">Panduan Teknis Paling Sering Dicari</h2>
-                    <p class="font-body text-slate-600 text-base">Langsung menuju artikel langkah demi langkah yang siap dipraktikkan di pekerjaan Anda.</p>
+                    <span class="text-xs font-bold uppercase tracking-widest text-ra-deep bg-blue-100 px-3.5 py-1.5 rounded-full">Daftar Panduan</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-ra-navy mt-4 mb-3">Artikel yang baru dan sering dibuka</h2>
+                    <p class="font-body text-slate-600 text-base">Baca sesuai kebutuhan, bisa langsung dicoba di file kerja Anda.</p>
                 </div>
                 <a href="#pilar" class="text-sm font-bold text-ra-royal hover:text-ra-deep flex items-center gap-1.5 shrink-0">
-                    Lihat semua pilar <i class="fa-solid fa-arrow-right"></i>
+                    Lihat topik <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
 
-            <div id="daftar-artikel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="daftar-artikel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 <!-- Kartu artikel akan diisi otomatis dari data/artikel.json -->
             </div>
 
-            <!-- Kartu Ajakan Kontribusi / Kontak -->
-            <div class="mt-8 bg-gradient-to-br from-ra-navy to-ra-deep rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
+            <!-- Kartu Ajakan Usulan Topik -->
+            <div class="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
                 <div class="flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-lightbulb text-ra-sky text-xl"></i>
+                    <div class="w-11 h-11 rounded-xl bg-ra-soft flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-lightbulb text-ra-royal text-xl"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold mb-1">Butuh Topik Panduan Lainnya?</h3>
-                        <p class="font-body text-sm text-blue-100 leading-relaxed">Sampaikan kendala Excel, akuntansi, atau administrasi yang sering Anda temui di pekerjaan sehari-hari.</p>
+                        <h3 class="text-lg font-bold text-ra-navy mb-1">Punya masalah kerja yang belum dibahas?</h3>
+                        <p class="font-body text-sm text-slate-600 leading-relaxed">Kalau ada kendala Excel, pembukuan, atau dokumen admin yang sering bikin makan waktu, silakan kirim lewat halaman kontak.</p>
                     </div>
                 </div>
-                <a href="pages/kontak.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-ra-deep hover:bg-blue-50 font-bold text-sm transition-colors shrink-0">
-                    Hubungi Redaksi <i class="fa-solid fa-paper-plane text-xs"></i>
+                <a href="pages/kontak.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ra-soft text-ra-deep hover:bg-blue-100 border border-blue-200 font-bold text-sm transition-colors shrink-0">
+                    Kirim Usulan Topik <i class="fa-solid fa-paper-plane text-xs"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- SLOT IKLAN ADSENSE 2 (ANTI-CLS) -->
-    <div class="bg-white py-6 border-t border-slate-100">
+    <!-- SLOT IKLAN ADSENSE 2 (Disembunyikan sementara; hapus class "hidden" saat AdSense aktif) -->
+    <div class="hidden bg-white py-6 border-t border-slate-100">
         <div class="max-w-5xl mx-auto px-4">
             <div class="ad-slot ad-slot-leaderboard w-full rounded-2xl border border-dashed border-slate-200 bg-slate-50 flex flex-col items-center justify-center p-4 text-center">
                 <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Iklan</span>
                 <!-- Tempatkan kode Google AdSense di sini -->
-                <p class="text-xs text-slate-400">Ruang Iklan Responsif (Anti-CLS)</p>
             </div>
         </div>
     </div>
@@ -373,14 +358,14 @@
                 <div class="absolute bottom-0 left-0 w-72 h-72 bg-ra-sky/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
                 
                 <div class="relative z-10 max-w-2xl mx-auto">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Rapikan alur kerja administrasi Anda hari ini</h2>
-                    <p class="font-body text-slate-300 text-base sm:text-lg mb-8">Mulai dari rekonsiliasi stok yang akurat hingga arsip digital yang siap diaudit kapan saja — semuanya gratis di ruangadmin.my.id.</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Mau mulai dari panduan yang paling banyak dicari?</h2>
+                    <p class="font-body text-slate-300 text-base sm:text-lg mb-8">Coba baca cara rekonsiliasi stok gudang dengan XLOOKUP. Isinya langsung memakai contoh tabel yang umum ditemui di lapangan.</p>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <a href="artikel/excel/rekonsiliasi-stok-xlookup.html" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-ra-royal hover:bg-ra-royalhover text-white font-bold shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-0.5">
-                            Baca Panduan Populer
+                            Baca Panduan XLOOKUP
                         </a>
                         <a href="pages/tentang.html" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-ra-navy hover:bg-slate-100 font-bold transition-all">
-                            Tentang ruangadmin
+                            Kenali ruangadmin
                         </a>
                     </div>
                 </div>
@@ -388,26 +373,29 @@
         </div>
     </section>
 
-    <!-- 7. FOOTER LENGKAP -->
+    <!-- 7. FOOTER -->
     <footer class="bg-ra-navy text-slate-300 pt-16 pb-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
                 <!-- Kolom Brand -->
                 <div class="lg:col-span-2">
-                    <a href="index.html" class="flex items-center gap-2.5 mb-5">
-                        <div class="w-9 h-9 rounded-xl bg-ra-royal flex items-center justify-center">
-                            <span class="text-white font-extrabold text-lg leading-none">ra</span>
+                    <a href="index.html" class="flex items-center gap-2.5 mb-5 w-fit">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ra-deep to-ra-royal flex items-center justify-center">
+                            <span class="text-white font-extrabold text-xl leading-none tracking-tighter">ra</span>
                         </div>
-                        <span class="text-2xl font-extrabold text-white tracking-tight">ruang<span class="text-ra-sky">admin</span>.my.id</span>
+                        <div class="flex flex-col">
+                            <span class="text-xl font-extrabold text-white tracking-tight leading-none">ruang<span class="text-ra-sky">admin</span></span>
+                            <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-0.5">.my.id</span>
+                        </div>
                     </a>
                     <p class="font-body text-sm text-slate-400 leading-relaxed max-w-md mb-6">
-                        Portal edukasi dan referensi praktis seputar Excel, akuntansi operasional, administrasi perkantoran, dan manajemen arsip digital untuk mendukung produktivitas kerja di Indonesia.
+                        Kumpulan catatan praktis seputar Excel, akuntansi operasional, administrasi kantor, dan arsip digital untuk kebutuhan kerja sehari-hari.
                     </p>
                 </div>
 
-                <!-- Kolom Kategori -->
+                <!-- Kolom Panduan Populer -->
                 <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kategori Panduan</h4>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Panduan Populer</h4>
                     <ul class="space-y-2.5 text-sm text-slate-400">
                         <li><a href="artikel/excel/rekonsiliasi-stok-xlookup.html" class="hover:text-white transition-colors">Rekonsiliasi Stok XLOOKUP</a></li>
                         <li><a href="artikel/excel/pivot-table-mutasi-gudang.html" class="hover:text-white transition-colors">Pivot Table Mutasi Gudang</a></li>
@@ -431,10 +419,7 @@
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                 <p>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</p>
-                <div class="flex items-center gap-6">
-                    <a href="pages/kebijakan-privasi.html" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
-                    <a href="pages/ketentuan-layanan.html" class="hover:text-slate-300 transition-colors">Ketentuan Layanan</a>
-                </div>
+                <p class="text-slate-500">Dikelola oleh tim ruangadmin.my.id.</p>
             </div>
         </div>
     </footer>
@@ -451,15 +436,15 @@
             mobileMenu.classList.add('hidden');
         }
 
-        // Data Mockup Dashboard Interaktif (Bulanan / Tahunan)
+        // Data Ilustrasi Rekap (Bulanan / Tahunan)
         const dashboardData = {
             bulanan: {
                 stok: '1.240 SKU',
-                stokTrend: '<i class="fa-solid fa-check-double"></i> 99,2% Cocok',
+                stokTrend: '<i class="fa-solid fa-check-double"></i> 99,2% cocok',
                 neraca: 'Rp 0',
-                neracaTrend: '<i class="fa-solid fa-scale-balanced"></i> Seimbang',
+                neracaTrend: '<i class="fa-solid fa-scale-balanced"></i> Balance',
                 bapp: '28 Dokumen',
-                bappTrend: '<i class="fa-solid fa-arrow-trend-up"></i> 93% Selesai',
+                bappTrend: '<i class="fa-solid fa-arrow-trend-up"></i> 93% beres',
                 labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
                 bars: [
                     { done: 60, val: 25 },
@@ -472,11 +457,11 @@
             },
             tahunan: {
                 stok: '14.880 SKU',
-                stokTrend: '<i class="fa-solid fa-check-double"></i> 99,6% Cocok',
+                stokTrend: '<i class="fa-solid fa-check-double"></i> 99,6% cocok',
                 neraca: 'Rp 0',
-                neracaTrend: '<i class="fa-solid fa-shield-check"></i> Lolos Audit',
+                neracaTrend: '<i class="fa-solid fa-shield-halved"></i> Balance',
                 bapp: '342 Dokumen',
-                bappTrend: '<i class="fa-solid fa-arrow-trend-up"></i> 98% Selesai',
+                bappTrend: '<i class="fa-solid fa-arrow-trend-up"></i> 98% beres',
                 labels: ['Jan', 'Mar', 'Mei', 'Jul', 'Sep', 'Nov'],
                 bars: [
                     { done: 55, val: 22 },
@@ -498,7 +483,6 @@
             document.getElementById('kpi-bapp').innerText = data.bapp;
             document.getElementById('kpi-bapp-trend').innerHTML = data.bappTrend;
 
-            // Update tombol switcher aktif
             const btnBulanan = document.getElementById('btn-bulanan');
             const btnTahunan = document.getElementById('btn-tahunan');
             if (period === 'bulanan') {
@@ -509,7 +493,6 @@
                 btnBulanan.className = 'px-2.5 py-1 rounded-md text-slate-500 hover:text-ra-deep transition-all';
             }
 
-            // Render Bar Chart Biru
             const barChart = document.getElementById('bar-chart');
             barChart.innerHTML = data.bars.map(b => `
                 <div class="flex-1 flex items-end justify-center gap-1 h-full">
@@ -518,20 +501,19 @@
                 </div>
             `).join('');
 
-            // Render Labels
             document.getElementById('bar-labels').innerHTML = data.labels.map(l => `<span>${l}</span>`).join('');
         }
 
-        // Data 4 Pilar Konten ruangadmin.my.id
+        // Data 4 Topik Konten ruangadmin.my.id
         const pillarData = {
             excel: {
-                badge: 'Pilar 01 • Excel & Spreadsheet',
-                title: 'Olah Data Gudang & Laporan Tanpa Salah Rumus',
-                desc: 'Kuasai teknik rekonsiliasi stok lintas sheet menggunakan XLOOKUP serta rangkum mutasi barang masuk/keluar secara instan dengan Pivot Table.',
+                badge: '01 • Excel & Spreadsheet',
+                title: 'Rekap data gudang dan laporan tanpa pusing rumus',
+                desc: 'Bahas cara mencocokkan stok lintas sheet pakai XLOOKUP dan merangkum barang masuk-keluar dengan Pivot Table.',
                 features: [
-                    'Panduan rekonsiliasi stok fisik vs sistem dengan XLOOKUP',
-                    'Pembuatan laporan mutasi gudang otomatis lewat Pivot Table',
-                    'Mengurangi risiko human-error saat rekap data bulanan'
+                    'Mencocokkan stok fisik vs sistem menggunakan XLOOKUP',
+                    'Merangkum ribuan baris mutasi barang lewat Pivot Table',
+                    'Mengurangi salah ketik dan salah rumus saat rekap bulanan'
                 ],
                 links: [
                     { label: 'Rekonsiliasi Stok XLOOKUP', url: 'artikel/excel/rekonsiliasi-stok-xlookup.html' },
@@ -541,13 +523,13 @@
                 color: 'bg-ra-deep'
             },
             akuntansi: {
-                badge: 'Pilar 02 • Akuntansi Praktis',
-                title: 'Tutup Buku Lebih Cepat & Neraca Saldo Seimbang',
-                desc: 'Panduan praktis memverifikasi keseimbangan debit dan kredit serta menemukan selisih posting jurnal dengan alur pengecekan yang sistematis.',
+                badge: '02 • Akuntansi Praktis',
+                title: 'Cek selisih neraca saldo saat tutup buku',
+                desc: 'Langkah runtut melacak posisi debit dan kredit yang tidak balance supaya jurnal segera beres sebelum laporan bulanan.',
                 features: [
-                    'Langkah cepat melacak penyebab selisih neraca saldo',
-                    'Identifikasi kesalahan posisi debit/kredit dan angka terbalik',
-                    'Checklist siap pakai sebelum menyusun laporan laba rugi'
+                    'Urutan pengecekan paling cepat saat neraca saldo selisih',
+                    'Mendeteksi salah sisi debit/kredit dan angka yang terbalik',
+                    'Daftar periksa sebelum lanjut ke laporan laba rugi'
                 ],
                 links: [
                     { label: 'Cek Selisih Neraca Saldo', url: 'artikel/akuntansi/cek-selisih-neraca-saldo.html' }
@@ -556,13 +538,13 @@
                 color: 'bg-ra-royal'
             },
             administrasi: {
-                badge: 'Pilar 03 • Administrasi & BAPP',
-                title: 'Dokumen Serah Terima Rapi & Sah Secara Prosedur',
-                desc: 'Susun Berita Acara Pemeriksaan/Serah Terima Pekerjaan (BAPP) yang lengkap, tertib administrasi, dan meminimalkan revisi saat verifikasi pembayaran.',
+                badge: '03 • Administrasi & BAPP',
+                title: 'Surat menyurat dan BAPP yang tidak bolak-balik revisi',
+                desc: 'Mulai dari penomoran surat, SOP kantor, sampai isi wajib pada Berita Acara Pemeriksaan Pekerjaan (BAPP).',
                 features: [
-                    'Struktur komponen wajib di dalam dokumen BAPP',
-                    'Alur pemeriksaan, lampiran bukti, dan tanda tangan',
-                    'Mempercepat proses penagihan dan arsip proyek'
+                    'Bagian penting yang wajib ada di dokumen BAPP',
+                    'Urutan pemeriksaan, lampiran bukti, dan tanda tangan',
+                    'Membantu mempercepat verifikasi pembayaran dan arsip'
                 ],
                 links: [
                     { label: 'Panduan Berita Acara (BAPP)', url: 'artikel/administrasi/berita-acara-serah-terima-bapp.html' }
@@ -571,13 +553,13 @@
                 color: 'bg-ra-navy'
             },
             arsip: {
-                badge: 'Pilar 04 • Arsip Digital',
-                title: 'Temukan Dokumen Apa Pun dalam Hitungan Detik',
-                desc: 'Bangun struktur folder dan aturan penamaan file yang konsisten agar seluruh dokumen keuangan, pajak, dan operasional mudah dicari oleh tim.',
+                badge: '04 • Arsip Digital',
+                title: 'Biar file kantor tidak menumpuk di satu folder',
+                desc: 'Contoh aturan penamaan file dan susunan folder supaya dokumen lama cepat ketemu saat dibutuhkan.',
                 features: [
-                    'Standar penamaan file berdasarkan tahun, divisi, dan jenis dokumen',
-                    'Pemisahan folder kerja aktif vs arsip final siap audit',
-                    'Tips keamanan dan pencadangan dokumen digital'
+                    'Pola penamaan file berdasarkan tahun, divisi, dan jenis dokumen',
+                    'Memisahkan folder kerja harian dari arsip yang sudah final',
+                    'Kebiasaan backup sederhana agar file penting lebih aman'
                 ],
                 links: [
                     { label: 'Struktur Arsip Digital', url: 'artikel/administrasi/struktur-arsip-digital.html' }
@@ -588,13 +570,18 @@
         };
 
         function switchPillarTab(key) {
+            if (!pillarData[key]) return;
             document.querySelectorAll('.pillar-tab').forEach(btn => {
                 btn.classList.remove('tab-active');
                 btn.classList.add('bg-slate-50', 'text-slate-600');
+                btn.setAttribute('aria-selected', 'false');
             });
             const activeTab = document.getElementById('tab-' + key);
-            activeTab.classList.add('tab-active');
-            activeTab.classList.remove('bg-slate-50', 'text-slate-600');
+            if (activeTab) {
+                activeTab.classList.add('tab-active');
+                activeTab.classList.remove('bg-slate-50', 'text-slate-600');
+                activeTab.setAttribute('aria-selected', 'true');
+            }
 
             const p = pillarData[key];
             document.getElementById('pillar-content').innerHTML = `
@@ -625,13 +612,39 @@
             `;
         }
 
-        // Inisialisasi saat halaman dimuat
-        window.onload = function() {
+        // Scroll halus ke #pilar sekaligus aktifkan tab & simpan hash URL
+        function goToPillar(key, event) {
+            if (event) event.preventDefault();
+            switchPillarTab(key);
+            const pilarSection = document.getElementById('pilar');
+            if (pilarSection) {
+                pilarSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            history.replaceState(null, '', '#pilar-' + key);
+            return false;
+        }
+
+        // Inisialisasi saat DOM siap (termasuk membaca hash URL seperti #pilar-akuntansi)
+        document.addEventListener('DOMContentLoaded', () => {
             updateDashboard('bulanan');
+
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#pilar-')) {
+                const key = hash.replace('#pilar-', '');
+                if (pillarData[key]) {
+                    switchPillarTab(key);
+                    const pilarSection = document.getElementById('pilar');
+                    if (pilarSection) {
+                        setTimeout(() => pilarSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                    }
+                    return;
+                }
+            }
             switchPillarTab('excel');
-        };
+        });
     </script>
 
+    <!-- Muat Daftar Artikel Dinamis dari data/artikel.json -->
     <script>
         function escapeHtml(text) {
             const div = document.createElement('div');
@@ -655,18 +668,22 @@
 
                 items.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
 
+                // Catatan: Agar grid 3 kolom tidak menyisakan ruang kosong,
+                // pastikan jumlah artikel di data/artikel.json kelipatan 3 (mis. 9 atau 12).
                 wadah.innerHTML = items.map(item => `
-                    <a href="${escapeHtml(item.url)}" class="card-hover group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-ra-royal transition-all">
-                        <span class="inline-flex items-center rounded-full bg-ra-soft px-3 py-1 text-xs font-semibold text-ra-deep mb-3">
+                    <a href="${escapeHtml(item.url)}" class="card-hover group flex flex-col h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-ra-royal transition-all">
+                        <span class="inline-flex items-center self-start rounded-full bg-ra-soft px-3 py-1 text-xs font-semibold text-ra-deep mb-3">
                             ${escapeHtml(item.kategori)}
                         </span>
                         <h3 class="text-lg font-bold text-ra-navy group-hover:text-ra-royal transition-colors mb-2">
                             ${escapeHtml(item.judul)}
                         </h3>
-                        <p class="font-body text-sm text-slate-600 leading-relaxed mb-4">
+                        <p class="font-body text-sm text-slate-600 leading-relaxed mb-6">
                             ${escapeHtml(item.ringkasan)}
                         </p>
-                        <span class="text-xs font-semibold text-ra-royal">Baca panduan &rarr;</span>
+                        <span class="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-ra-royal">
+                            Baca panduan <span aria-hidden="true">&rarr;</span>
+                        </span>
                     </a>
                 `).join('');
             })
