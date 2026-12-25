@@ -695,3 +695,77 @@ img {
     align-items: flex-start;
   }
 }
+
+/* ---------- SECTION & FAQ ---------- */
+.article-content section {
+  margin-bottom: 24px;
+}
+
+.article-content section:last-child {
+  margin-bottom: 0;
+}
+
+.article-content blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--border);
+  background: #F8FAFC;
+  border-radius: 0 12px 12px 0;
+  color: #475569;
+  font-style: italic;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.article-content details {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 14px 16px;
+}
+
+.article-content details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--navy);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.article-content details summary::-webkit-details-marker {
+  display: none;
+}
+
+.article-content details summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--royal);
+  flex-shrink: 0;
+}
+
+.article-content details[open] summary::after {
+  content: '−';
+}
+
+.article-content details p {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* Responsif ekstra untuk gambar/iframe di dalam artikel */
+.article-content img,
+.article-content iframe {
+  max-width: 100%;
+  height: auto;
+  margin: 16px 0;
+}
