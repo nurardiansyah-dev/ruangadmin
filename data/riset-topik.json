@@ -1,37 +1,613 @@
 {
-  "diperbarui": "Belum dijalankan di GitHub Actions",
+  "diperbarui": "2026-12-26 16:43 WIB",
   "periode": "1 bulan terakhir (Indonesia)",
-  "total": 4,
+  "total": 76,
   "items": [
     {
       "pilar": "Excel & Spreadsheet",
       "seed": "rumus excel admin",
-      "kueri": "rumus excel untuk stok gudang",
-      "judul_saran": "Rumus excel untuk stok gudang untuk Kerja Harian",
+      "kueri": "rumus excel untuk admin",
+      "judul_saran": "Rumus excel untuk admin untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "100"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel admin",
+      "judul_saran": "Rumus excel admin untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel admin gudang",
+      "judul_saran": "Rumus excel admin gudang untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel administrasi",
+      "judul_saran": "Rumus excel administrasi untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel administrasi perkantoran",
+      "judul_saran": "Rumus excel administrasi perkantoran untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel admin keuangan",
+      "judul_saran": "Rumus excel admin keuangan untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel admin penjualan",
+      "judul_saran": "Rumus excel admin penjualan untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "cara membuat pivot table di excel",
+      "judul_saran": "Cara membuat pivot table di excel untuk Kerja Harian",
+      "sumber": "Trends Naik",
+      "skor": "950500"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table di excel",
+      "judul_saran": "Cara Menggunakan Pivot table di excel di Excel (Contoh Praktis)",
+      "sumber": "Trends Populer",
+      "skor": "100"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "cara pivot table excel",
+      "judul_saran": "Cara pivot table excel untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "61"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "cara pivot table di excel",
+      "judul_saran": "Cara pivot table di excel untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "43"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table excel adalah",
+      "judul_saran": "Cara Menggunakan Pivot table excel adalah di Excel (Contoh Praktis)",
+      "sumber": "Trends Populer",
+      "skor": "34"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "how to pivot table in excel",
+      "judul_saran": "Cara Menggunakan How to pivot table in excel di Excel (Contoh Praktis)",
+      "sumber": "Trends Populer",
+      "skor": "3"
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table excel",
+      "judul_saran": "Cara Menggunakan Pivot table excel di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table excel untuk apa",
+      "judul_saran": "Cara Menggunakan Pivot table excel untuk apa di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table excel caranya",
+      "judul_saran": "Cara Menggunakan Pivot table excel caranya di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table excel itu apa",
+      "judul_saran": "Cara Menggunakan Pivot table excel itu apa di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "pivot table excel",
+      "kueri": "pivot table excel ada dimana",
+      "judul_saran": "Cara Menggunakan Pivot table excel ada dimana di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "xlookup excel",
+      "kueri": "xlookup excel",
+      "judul_saran": "Cara Menggunakan Xlookup excel di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "xlookup excel",
+      "kueri": "xlookup excel adalah",
+      "judul_saran": "Cara Menggunakan Xlookup excel adalah di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "xlookup excel",
+      "kueri": "xlookup excel tahun berapa",
+      "judul_saran": "Cara Menggunakan Xlookup excel tahun berapa di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "xlookup excel",
+      "kueri": "xlookup excel untuk apa",
+      "judul_saran": "Cara Menggunakan Xlookup excel untuk apa di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "xlookup excel",
+      "kueri": "xlookup excel contoh",
+      "judul_saran": "Cara Menggunakan Xlookup excel contoh di Excel (Contoh Praktis)",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "xlookup excel",
+      "kueri": "xlookup excel 2019",
+      "judul_saran": "Cara Menggunakan Xlookup excel 2019 di Excel (Contoh Praktis)",
       "sumber": "Autocomplete",
       "skor": null
     },
     {
       "pilar": "Akuntansi Praktis",
       "seed": "neraca saldo excel",
-      "kueri": "contoh neraca saldo tidak balance",
-      "judul_saran": "Contoh neraca saldo tidak balance untuk Kerja Harian",
+      "kueri": "neraca saldo excel",
+      "judul_saran": "Panduan Neraca saldo excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "neraca saldo excel",
+      "kueri": "template neraca saldo excel",
+      "judul_saran": "Panduan Template neraca saldo excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "neraca saldo excel",
+      "kueri": "contoh neraca saldo excel",
+      "judul_saran": "Contoh neraca saldo excel untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "neraca saldo excel",
+      "kueri": "download neraca saldo excel",
+      "judul_saran": "Panduan Download neraca saldo excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "neraca saldo excel",
+      "kueri": "rumus neraca saldo excel",
+      "judul_saran": "Rumus neraca saldo excel untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "neraca saldo excel",
+      "kueri": "membuat neraca saldo di excel",
+      "judul_saran": "Panduan Membuat neraca saldo di excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "jurnal penyesuaian excel",
+      "kueri": "jurnal penyesuaian excel",
+      "judul_saran": "Panduan Jurnal penyesuaian excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "jurnal penyesuaian excel",
+      "kueri": "template jurnal penyesuaian excel",
+      "judul_saran": "Panduan Template jurnal penyesuaian excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "jurnal penyesuaian excel",
+      "kueri": "contoh jurnal penyesuaian excel",
+      "judul_saran": "Contoh jurnal penyesuaian excel untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "jurnal penyesuaian excel",
+      "kueri": "rumus jurnal penyesuaian excel",
+      "judul_saran": "Rumus jurnal penyesuaian excel untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "jurnal penyesuaian excel",
+      "kueri": "jurnal penyesuaian salon mobil excellent",
+      "judul_saran": "Panduan Jurnal penyesuaian salon mobil excellent: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "tutup buku akuntansi",
+      "kueri": "tutup buku akuntansi",
+      "judul_saran": "Panduan Tutup buku akuntansi: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "tutup buku akuntansi",
+      "kueri": "tutup buku akuntansi adalah",
+      "judul_saran": "Panduan Tutup buku akuntansi adalah: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "tutup buku akuntansi",
+      "kueri": "tutup buku akuntansi in english",
+      "judul_saran": "Panduan Tutup buku akuntansi in english: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "tutup buku akuntansi",
+      "kueri": "proses tutup buku akuntansi",
+      "judul_saran": "Panduan Proses tutup buku akuntansi: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "tutup buku akuntansi",
+      "kueri": "cara tutup buku akuntansi",
+      "judul_saran": "Cara tutup buku akuntansi untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "tutup buku akuntansi",
+      "kueri": "tutup buku dalam bahasa akuntansi",
+      "judul_saran": "Panduan Tutup buku dalam bahasa akuntansi: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "laporan stok gudang",
+      "kueri": "laporan stok gudang",
+      "judul_saran": "Panduan Laporan stok gudang: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "laporan stok gudang",
+      "kueri": "laporan stok gudang excel",
+      "judul_saran": "Panduan Laporan stok gudang excel: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "laporan stok gudang",
+      "kueri": "contoh laporan stok gudang",
+      "judul_saran": "Contoh laporan stok gudang untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "laporan stok gudang",
+      "kueri": "laporan stok barang gudang",
+      "judul_saran": "Panduan Laporan stok barang gudang: Langkah & Contoh Sederhana",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "laporan stok gudang",
+      "kueri": "contoh laporan stok gudang harian",
+      "judul_saran": "Contoh laporan stok gudang harian untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "laporan stok gudang",
+      "kueri": "format laporan stok gudang",
+      "judul_saran": "Format laporan stok gudang untuk Kerja Harian",
       "sumber": "Autocomplete",
       "skor": null
     },
     {
       "pilar": "Administrasi & BAPP",
       "seed": "contoh berita acara BAPP",
-      "kueri": "contoh BAPP pekerjaan selesai",
-      "judul_saran": "Contoh BAPP pekerjaan selesai untuk Kerja Harian",
+      "kueri": "contoh berita acara pemeriksaan dan penerimaan bapp",
+      "judul_saran": "Contoh berita acara pemeriksaan dan penerimaan bapp untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "contoh berita acara BAPP",
+      "kueri": "contoh format berita acara penyelesaian pekerjaan bapp",
+      "judul_saran": "Contoh format berita acara penyelesaian pekerjaan bapp untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima jabatan kepala desa",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima jabatan kepala desa yang Rapi",
+      "sumber": "Trends Naik",
+      "skor": "38450"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima in english",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima in english yang Rapi",
+      "sumber": "Trends Naik",
+      "skor": "38050"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "contoh berita acara",
+      "judul_saran": "Contoh berita acara untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "100"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima barang",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima barang yang Rapi",
+      "sumber": "Trends Populer",
+      "skor": "95"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "contoh berita acara serah terima",
+      "judul_saran": "Contoh berita acara serah terima untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "92"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima pekerjaan",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima pekerjaan yang Rapi",
+      "sumber": "Trends Populer",
+      "skor": "50"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "surat berita acara serah terima",
+      "judul_saran": "Panduan & Contoh Surat berita acara serah terima yang Rapi",
+      "sumber": "Trends Populer",
+      "skor": "44"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "contoh berita acara serah terima barang",
+      "judul_saran": "Contoh berita acara serah terima barang untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "34"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima jabatan",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima jabatan yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima barang word",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima barang word yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "berita acara serah terima pekerjaan word",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima pekerjaan word yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "penomoran surat resmi",
+      "kueri": "penomoran surat resmi",
+      "judul_saran": "Panduan & Contoh Penomoran surat resmi yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "penomoran surat resmi",
+      "kueri": "penomoran surat resmi yang benar",
+      "judul_saran": "Panduan & Contoh Penomoran surat resmi yang benar yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "penomoran surat resmi",
+      "kueri": "penomoran surat resmi sekolah",
+      "judul_saran": "Panduan & Contoh Penomoran surat resmi sekolah yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "penomoran surat resmi",
+      "kueri": "penomoran surat resmi organisasi",
+      "judul_saran": "Panduan & Contoh Penomoran surat resmi organisasi yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "penomoran surat resmi",
+      "kueri": "penomoran surat resmi terbaru",
+      "judul_saran": "Panduan & Contoh Penomoran surat resmi terbaru yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "penomoran surat resmi",
+      "kueri": "penomoran surat resmi perusahaan",
+      "judul_saran": "Panduan & Contoh Penomoran surat resmi perusahaan yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "SOP administrasi kantor",
+      "kueri": "sop administrasi kantor",
+      "judul_saran": "Panduan & Contoh Sop administrasi kantor yang Rapi",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "SOP administrasi kantor",
+      "kueri": "sop dalam administrasi kantor adalah singkatan dari",
+      "judul_saran": "Panduan & Contoh Sop dalam administrasi kantor adalah singkatan dari yang Rapi",
       "sumber": "Autocomplete",
       "skor": null
     },
     {
       "pilar": "Arsip Digital",
-      "seed": "penamaan file arsip",
-      "kueri": "cara penamaan file arsip kantor",
-      "judul_saran": "Cara penamaan file arsip kantor untuk Kerja Harian",
+      "seed": "google drive kantor",
+      "kueri": "google drive kantor",
+      "judul_saran": "Cara Mengatur Google drive kantor agar Mudah Dicari",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "arsip surat masuk keluar",
+      "kueri": "arsip surat masuk keluar",
+      "judul_saran": "Cara Mengatur Arsip surat masuk keluar agar Mudah Dicari",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "arsip surat masuk keluar",
+      "kueri": "arsip surat masuk dan keluar adalah",
+      "judul_saran": "Cara Mengatur Arsip surat masuk dan keluar adalah agar Mudah Dicari",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "arsip surat masuk keluar",
+      "kueri": "arsip surat masuk dan keluar excel",
+      "judul_saran": "Cara Mengatur Arsip surat masuk dan keluar excel agar Mudah Dicari",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "arsip surat masuk keluar",
+      "kueri": "contoh arsip surat keluar masuk",
+      "judul_saran": "Contoh arsip surat keluar masuk untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "arsip surat masuk keluar",
+      "kueri": "contoh arsip surat masuk dan keluar",
+      "judul_saran": "Contoh arsip surat masuk dan keluar untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "arsip surat masuk keluar",
+      "kueri": "format arsip surat masuk dan keluar",
+      "judul_saran": "Format arsip surat masuk dan keluar untuk Kerja Harian",
       "sumber": "Autocomplete",
       "skor": null
     }
