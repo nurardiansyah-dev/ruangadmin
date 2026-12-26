@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Editor Artikel Privat — Ruang Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0F172A;
+            --deep: #1E3A8A;
+            --royal: #2563EB;
+            --royal-hover: #1D4ED8;
+            --sky: #38BDF8;
+            --soft: #EFF6FF;
+            --soft-border: #DBEAFE;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --ok: #15803D;
+            --ok-bg: #DCFCE7;
+            --warn: #B45309;
+            --warn-bg: #FEF3C7;
+            --err: #B91C1C;
+            --err-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            padding-bottom: 60px;
+        }
+        h1, h2, h3, label, button {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        }
+        .topbar {
+            background: var(--navy);
+            color: #fff;
+            padding: 14px 20px;
+            border-bottom: 1px solid #1E293B;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--deep), var(--royal));
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+        .brand-sub { font-size: 11px; color: #94A3B8; }
+        .container {
+            max-width: 1280px;
+            margin: 24px auto;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 980px) {
+            .container { grid-template-columns: minmax(0, 1fr); }
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .card + .card { margin-top: 16px; }
+        .card h2 {
+            margin: 0 0 14px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--deep);
+        }
+        .field { margin-bottom: 13px; }
+        .field:last-child { margin-bottom: 0; }
+        label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+        .hint {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+        input[type="text"], input[type="password"], select, textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--navy);
+            background: #fff;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--royal);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        textarea.code-editor {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12.5px;
+            line-height: 1.6;
+            min-height: 500px;
+            resize: vertical;
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-primary { background: var(--royal); color: #fff; }
+        .btn-primary:hover:not(:disabled) { background: var(--royal-hover); }
+        .btn-dark { background: var(--navy); color: #fff; }
+        .btn-dark:hover:not(:disabled) { background: #1E293B; }
+        .btn-soft { background: var(--soft); color: var(--deep); border-color: var(--soft-border); }
+        .btn-soft:hover:not(:disabled) { background: #DBEAFE; }
+        .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--royal); color: var(--royal); }
+        .btn-block { width: 100%; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #F1F5F9;
+            color: var(--navy);
+        }
+        .pill.ok { background: var(--ok-bg); color: var(--ok); }
+        .pill.warn { background: var(--warn-bg); color: var(--warn); }
+        .pill.err { background: var(--err-bg); color: var(--err); }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            background: #F1F5F9;
+            border: 1px solid transparent;
+            color: #475569;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .tab-btn.active { background: var(--deep); color: #fff; }
+        .alert {
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .alert.show { display: block; }
+        .alert.warn { background: var(--warn-bg); color: #78350F; border: 1px solid #FDE68A; }
+        .alert.err { background: var(--err-bg); color: var(--err); border: 1px solid #FECACA; }
+        .alert.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #BBF7D0; }
+        .checklist {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: 16px;
+        }
+        .checklist h3 { margin: 0 0 10px; font-size: 13px; color: var(--navy); }
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .check-item:last-child { margin-bottom: 0; }
+        .check-item input { margin-top: 3px; width: auto; }
+        .settings-toggle {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .hidden { display: none !important; }
+        /* ---------- GAYA PRATINJAU (COCOK DENGAN assets/artikel.css) ---------- */
+        .preview-box {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #FFFFFF;
+            padding: 28px 30px;
+            min-height: 460px;
+            max-height: 760px;
+            overflow-y: auto;
+        }
+        .preview-box .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--deep);
+            background: var(--soft);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .preview-box h1 {
+            margin: 0 0 12px;
+            font-size: 1.8rem;
+            line-height: 1.25;
+            color: var(--navy);
+        }
+        .preview-meta {
+            font-size: 13px;
+            color: var(--muted);
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+        .preview-content { font-size: 15.5px; line-height: 1.72; color: #334155; }
+        .preview-content h2 { margin: 28px 0 10px; font-size: 1.3rem; color: var(--navy); }
+        .preview-content h3 { margin: 20px 0 8px; font-size: 1.08rem; color: var(--navy); }
+        .preview-content p { margin: 0 0 15px; }
+        .preview-content ul, .preview-content ol { margin: 0 0 16px; padding-left: 22px; }
+        .preview-content li { margin-bottom: 6px; }
+        .preview-content code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88em;
+            background: #F1F5F9;
+            padding: 2px 6px;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .preview-content .code-block {
+            background: var(--navy);
+            color: #BAE6FD;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.85rem;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin: 14px 0 18px;
+            overflow-x: auto;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .preview-content .code-block code { background: transparent; color: inherit; padding: 0; }
+        .preview-content .code-block.folder-tree { white-space: pre; overflow-wrap: normal; word-break: normal; }
+        .preview-content .callout {
+            background: var(--soft);
+            border: 1px solid var(--soft-border);
+            border-left: 4px solid var(--royal);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 16px 0 20px;
+            color: var(--navy);
+        }
+        .preview-content .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 16px 0 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .preview-content table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.9rem; }
+        .preview-content th, .preview-content td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+        .preview-content th { background: #F8FAFC; color: var(--navy); font-weight: 700; }
+        .preview-content details {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .preview-content summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+        .preview-content details p { margin: 8px 0 0; font-size: 0.92rem; color: #475569; }
+        .preview-toc {
+            background: var(--soft);
+            border: 1px solid var(--soft-border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .preview-toc strong { display: block; margin-bottom: 6px; color: var(--navy); }
+        .preview-toc ol { margin: 0; padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-mark">ra</div>
+                <div>
+                    <div class="brand-title">Editor Artikel Privat — Ruang Admin</div>
+                    <div class="brand-sub">Simpan file ini secara lokal. Jangan diunggah ke repo publik GitHub.</div>
+                </div>
+            </div>
+            <button type="button" class="settings-toggle" id="btn-toggle-settings">Pengaturan API &amp; GitHub</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- PANEL KIRI: INPUT & PENGATURAN -->
+        <aside>
+            <div class="card hidden" id="panel-settings">
+                <h2>Koneksi (Tersimpan di Browser)</h2>
+                <div class="field">
+                    <label for="gemini-key">Gemini API Key</label>
+                    <input type="password" id="gemini-key" placeholder="AIza...">
+                    <div class="hint">Diambil gratis dari Google AI Studio. Hanya disimpan di perangkat Anda.</div>
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="gemini-model">Model Gemini</label>
+                        <select id="gemini-model">
+                            <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat)</option>
+                            <option value="gemini-2.5-pro">gemini-2.5-pro (Lebih Dalam)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="gh-branch">Branch GitHub</label>
+                        <input type="text" id="gh-branch" value="main">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="gh-repo">Repositori GitHub</label>
+                    <input type="text" id="gh-repo" value="nurardiansyah-dev/ruangadmin">
+                </div>
+                <div class="field">
+                    <label for="gh-token">GitHub Personal Access Token</label>
+                    <input type="password" id="gh-token" placeholder="github_pat_...">
+                    <div class="hint">Fine-grained token khusus repo di atas dengan izin <strong>Contents: Read and write</strong>.</div>
+                </div>
+                <button type="button" class="btn btn-dark btn-block" id="btn-save-settings">Simpan Pengaturan Lokal</button>
+            </div>
+
+            <div class="card">
+                <h2>1. Konsep Artikel</h2>
+                <div class="field">
+                    <label for="art-title">Judul Artikel</label>
+                    <input type="text" id="art-title" placeholder="Contoh: Cara Menghitung Lembur Karyawan di Excel">
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="art-pilar">Pilar / Kategori</label>
+                        <select id="art-pilar">
+                            <option value="excel">Excel &amp; Spreadsheet</option>
+                            <option value="akuntansi">Akuntansi Praktis</option>
+                            <option value="administrasi">Administrasi &amp; BAPP</option>
+                            <option value="arsip">Arsip Digital</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="art-target">Target Panjang</label>
+                        <select id="art-target">
+                            <option value="standar">1.000–1.300 kata</option>
+                            <option value="mendalam" selected>1.500+ kata</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="art-slug">Slug URL Otomatis</label>
+                    <input type="text" id="art-slug" placeholder="cara-menghitung-lembur-karyawan-excel">
+                    <div class="hint" id="url-preview">URL: artikel/excel/...</div>
+                </div>
+                <div class="field">
+                    <label for="art-keyword">Kata Kunci Fokus SEO (opsional)</label>
+                    <input type="text" id="art-keyword" placeholder="Contoh: rumus lembur excel">
+                </div>
+                <div class="field">
+                    <label for="art-notes">Catatan Lapangan / Pengalaman Nyata</label>
+                    <textarea id="art-notes" rows="4" placeholder="Tulis 2–4 kalimat masalah asli yang pernah Anda temui, contoh angka/kasus, atau kesalahan yang sering terjadi di kantor/gudang. AI wajib memakai catatan ini agar tulisan tidak terasa generik."></textarea>
+                </div>
+                <div class="field">
+                    <label for="art-desc">Meta Description (untuk Google)</label>
+                    <textarea id="art-desc" rows="2" maxlength="165" placeholder="Otomatis terisi saat generate, bisa diedit manual (maks. 160 karakter)."></textarea>
+                    <div class="hint" id="desc-count">0 / 160 karakter</div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-block" id="btn-generate">Buat Draf Artikel</button>
+                    <button type="button" class="btn btn-soft btn-block" id="btn-tighten">Potong Basa-Basi (Rapikan Draf)</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PANEL KANAN: EDITOR, REVIEW, PRATINJAU & PUBLISH -->
+        <main>
+            <div class="card">
+                <div class="stats-bar">
+                    <span class="pill" id="stat-words">0 kata</span>
+                    <span class="pill" id="stat-read">Estimasi baca: 0 mnt</span>
+                    <span class="pill" id="stat-target">Target: 1.500+ kata</span>
+                    <span class="pill" id="stat-cliche">Klise AI: 0</span>
+                </div>
+
+                <div class="alert warn" id="alert-cliche"></div>
+                <div class="alert err" id="alert-error"></div>
+                <div class="alert ok" id="alert-ok"></div>
+
+                <div class="tabs">
+                    <button type="button" class="tab-btn active" data-tab="edit">Edit Isi HTML</button>
+                    <button type="button" class="tab-btn" data-tab="preview">Pratinjau Tampilan</button>
+                </div>
+
+                <div id="tab-edit">
+                    <textarea id="art-body" class="code-editor" placeholder="Isi HTML artikel akan muncul di sini (tag <h2>, <p>, <ul>, <div class='table-wrap'>, <div class='code-block'>, <div class='callout'>, <div class='faq-list'>). Anda bisa langsung mengedit sesuka hati sebelum disetujui."></textarea>
+                </div>
+
+                <div id="tab-preview" class="hidden">
+                    <div class="preview-box">
+                        <span class="badge" id="pv-badge">Excel &amp; Spreadsheet</span>
+                        <h1 id="pv-title">Judul Artikel Akan Tampil di Sini</h1>
+                        <div class="preview-meta" id="pv-meta">Diperbarui hari ini • Estimasi baca 0 menit • Tim ruangadmin.my.id</div>
+                        <div class="preview-toc hidden" id="pv-toc">
+                            <strong>Daftar Isi (otomatis dibuat assets/artikel.js)</strong>
+                            <ol id="pv-toc-list"></ol>
+                        </div>
+                        <div class="preview-content" id="pv-content"></div>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h3>Checklist Pemeriksaan Sebelum Terbit</h3>
+                    <label class="check-item"><input type="checkbox" id="chk-1"> Contoh angka, rumus Excel, atau alur dokumen sudah saya periksa benar.</label>
+                    <label class="check-item"><input type="checkbox" id="chk-2"> Paragraf basa-basi / pembuka klise sudah saya pangkas atau edit agar natural.</label>
+                    <label class="check-item"><input type="checkbox" id="chk-3"> Minimal ada 1 bagian/tips praktis yang benar-benar membantu pembaca di lapangan.</label>
+                </div>
+
+                <div class="btn-group" style="margin-top: 16px;">
+                    <button type="button" class="btn btn-primary" id="btn-publish" disabled>Setujui &amp; Publikasikan ke GitHub</button>
+                    <button type="button" class="btn btn-outline" id="btn-copy-full">Salin HTML Lengkap</button>
+                    <button type="button" class="btn btn-outline" id="btn-download-html">Unduh File .html</button>
+                </div>
+                <div class="hint" style="margin-top: 8px;">Saat klik <strong>Setujui &amp; Publikasikan</strong>, tool akan otomatis membuat file artikel (dengan Daftar Isi &amp; favicon <code>ra</code>), menambahkan entri ke <code>data/artikel.json</code>, dan mendaftarkan URL ke <code>sitemap.xml</code>.</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const PILAR_MAP = {
+            excel: { label: 'Excel & Spreadsheet', folder: 'excel', slug: 'excel' },
+            akuntansi: { label: 'Akuntansi Praktis', folder: 'akuntansi', slug: 'akuntansi' },
+            administrasi: { label: 'Administrasi & BAPP', folder: 'administrasi', slug: 'administrasi' },
+            arsip: { label: 'Arsip Digital', folder: 'administrasi', slug: 'arsip' }
+        };
+
+        const CLICHE_LIST = [
+            'di era digital', 'seperti yang kita ketahui', 'tak dapat dipungkiri',
+            'penting untuk dicatat', 'dalam dunia kerja modern', 'tidak bisa dipungkiri',
+            'kesimpulannya', 'semoga bermanfaat', 'di zaman sekarang', 'holistik',
+            'sinergis', 'mengoptimalkan potensi', 'seiring perkembangan zaman',
+            'sebuah keharusan', 'tidak hanya itu', 'perlu diketahui bahwa'
+        ];
+
+        const $ = id => document.getElementById(id);
+
+        // Simpan/muat pengaturan di localStorage browser saja
+        function loadSettings() {
+            $('gemini-key').value = localStorage.getItem('ra_gemini_key') || '';
+            $('gemini-model').value = localStorage.getItem('ra_gemini_model') || 'gemini-2.5-flash';
+            $('gh-repo').value = localStorage.getItem('ra_gh_repo') || 'nurardiansyah-dev/ruangadmin';
+            $('gh-branch').value = localStorage.getItem('ra_gh_branch') || 'main';
+            $('gh-token').value = localStorage.getItem('ra_gh_token') || '';
+            if (!$('gemini-key').value) $('panel-settings').classList.remove('hidden');
+        }
+
+        $('btn-toggle-settings').addEventListener('click', () => {
+            $('panel-settings').classList.toggle('hidden');
+        });
+
+        $('btn-save-settings').addEventListener('click', () => {
+            localStorage.setItem('ra_gemini_key', $('gemini-key').value.trim());
+            localStorage.setItem('ra_gemini_model', $('gemini-model').value);
+            localStorage.setItem('ra_gh_repo', $('gh-repo').value.trim());
+            localStorage.setItem('ra_gh_branch', $('gh-branch').value.trim() || 'main');
+            localStorage.setItem('ra_gh_token', $('gh-token').value.trim());
+            showAlert('ok', 'Pengaturan tersimpan di browser Anda.');
+            $('panel-settings').classList.add('hidden');
+        });
+
+        function showAlert(type, msg) {
+            ['alert-error', 'alert-ok'].forEach(id => { $(id).classList.remove('show'); $(id).innerHTML = ''; });
+            if (!msg) return;
+            const el = type === 'ok' ? $('alert-ok') : $('alert-error');
+            el.innerHTML = msg;
+            el.classList.add('show');
+        }
+
+        function slugify(str) {
+            return str.toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .slice(0, 68);
+        }
+
+        function getRelPath() {
+            const p = PILAR_MAP[$('art-pilar').value];
+            const slug = slugify($('art-slug').value || $('art-title').value) || 'artikel-baru';
+            return `artikel/${p.folder}/${slug}.html`;
+        }
+
+        function updateUrlPreview() {
+            $('url-preview').textContent = `URL: ${getRelPath()}`;
+        }
+
+        $('art-title').addEventListener('input', () => {
+            if (!$('art-slug').dataset.manual) {
+                $('art-slug').value = slugify($('art-title').value);
+            }
+            updateUrlPreview();
+            updatePreview();
+        });
+        $('art-slug').addEventListener('input', () => {
+            $('art-slug').dataset.manual = '1';
+            updateUrlPreview();
+        });
+        $('art-pilar').addEventListener('change', () => { updateUrlPreview(); updatePreview(); });
+        $('art-target').addEventListener('change', updateStats);
+        $('art-desc').addEventListener('input', () => {
+            $('desc-count').textContent = `${$('art-desc').value.length} / 160 karakter`;
+        });
+        $('art-body').addEventListener('input', () => { updateStats(); updatePreview(); });
+
+        // Tab edit / preview
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const isEdit = btn.dataset.tab === 'edit';
+                $('tab-edit').classList.toggle('hidden', !isEdit);
+                $('tab-preview').classList.toggle('hidden', isEdit);
+                if (!isEdit) updatePreview();
+            });
+        });
+
+        // Checklist mengaktifkan tombol Publikasikan
+        function updatePublishBtn() {
+            const allChecked = $('chk-1').checked && $('chk-2').checked && $('chk-3').checked;
+            $('btn-publish').disabled = !(allChecked && $('art-title').value.trim() && $('art-body').value.trim());
+        }
+        ['chk-1', 'chk-2', 'chk-3', 'art-title', 'art-body'].forEach(id => $(id).addEventListener('input', updatePublishBtn));
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function updateStats() {
+            const text = stripHtml($('art-body').value);
+            const words = text ? text.split(' ').filter(Boolean).length : 0;
+            const mins = Math.max(1, Math.round(words / 185));
+            const minTarget = $('art-target').value === 'mendalam' ? 1500 : 1000;
+
+            $('stat-words').textContent = `${words.toLocaleString('id-ID')} kata`;
+            $('stat-words').className = 'pill ' + (words >= minTarget ? 'ok' : (words > 0 ? 'warn' : ''));
+            $('stat-read').textContent = `Estimasi baca: ${mins} mnt`;
+            $('stat-target').textContent = `Target: ${minTarget.toLocaleString('id-ID')}+ kata`;
+
+            // Deteksi kalimat klise AI
+            const lower = text.toLowerCase();
+            const found = CLICHE_LIST.filter(c => lower.includes(c));
+            const emCount = (text.match(/—/g) || []).length;
+            const warnings = [];
+            if (found.length) warnings.push(`Frasa klise terdeteksi: <strong>${found.join(', ')}</strong>`);
+            if (emCount > 3) warnings.push(`Tanda pisah (—) terlalu banyak (${emCount} kali)`);
+
+            $('stat-cliche').textContent = `Klise AI: ${found.length}`;
+            $('stat-cliche').className = 'pill ' + (found.length === 0 && emCount <= 3 ? 'ok' : 'warn');
+            if (warnings.length) {
+                $('alert-cliche').innerHTML = warnings.join(' • ') + ' — sebaiknya diedit atau klik <em>Potong Basa-Basi</em>.';
+                $('alert-cliche').classList.add('show');
+            } else {
+                $('alert-cliche').classList.remove('show');
+            }
+        }
+
+        function updatePreview() {
+            const p = PILAR_MAP[$('art-pilar').value];
+            const text = stripHtml($('art-body').value);
+            const words = text ? text.split(' ').filter(Boolean).length : 0;
+            const mins = Math.max(1, Math.round(words / 185));
+
+            $('pv-badge').textContent = p.label;
+            $('pv-title').textContent = $('art-title').value.trim() || 'Judul Artikel Akan Tampil di Sini';
+            $('pv-meta').textContent = `${formatDateId(new Date())} • Estimasi baca ${mins} menit • Tim ruangadmin.my.id`;
+            $('pv-content').innerHTML = $('art-body').value;
+
+            const h2s = Array.from($('pv-content').querySelectorAll('h2'));
+            if (h2s.length >= 2) {
+                $('pv-toc-list').innerHTML = h2s.map(h => `<li>${escapeHtml(h.textContent.trim())}</li>`).join('');
+                $('pv-toc').classList.remove('hidden');
+            } else {
+                $('pv-toc').classList.add('hidden');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text ?? '';
+            return div.innerHTML;
+        }
+
+        function formatDateId(dateObj) {
+            const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+            return `${dateObj.getDate()} ${bulan[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
+
+        function isoDate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Panggil Gemini API
+        async function callGemini(prompt) {
+            const key = $('gemini-key').value.trim() || localStorage.getItem('ra_gemini_key');
+            const model = $('gemini-model').value || 'gemini-2.5-flash';
+            if (!key) {
+                $('panel-settings').classList.remove('hidden');
+                throw new Error('Masukkan Gemini API Key terlebih dahulu di menu Pengaturan.');
+            }
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: 0.65, maxOutputTokens: 8192 }
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+            const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (!text) throw new Error('Respon Gemini kosong.');
+            return text;
+        }
+
+        $('btn-generate').addEventListener('click', async () => {
+            const title = $('art-title').value.trim();
+            if (!title) { showAlert('err', 'Isi Judul Artikel terlebih dahulu.'); return; }
+            const p = PILAR_MAP[$('art-pilar').value];
+            const minWords = $('art-target').value === 'mendalam' ? 1550 : 1050;
+            const notes = $('art-notes').value.trim();
+            const kw = $('art-keyword').value.trim();
+
+            const btn = $('btn-generate');
+            btn.disabled = true;
+            btn.textContent = 'Menulis draf... (tunggu 15–40 detik)';
+            showAlert('', '');
+
+            const prompt = `Kamu adalah praktisi administrasi, akuntansi operasional, dan gudang senior di Indonesia yang menulis untuk blog ruangadmin.my.id ("Ruang Admin").
+
+TUGAS:
+Tulis isi artikel HTML (HANYA isi di dalam <div class="article-content">, TANPA <html>, <head>, <body>, atau <h1>) yang benar-benar bermanfaat, praktis, dan enak dibaca oleh staf admin/akuntansi/gudang Indonesia.
+
+JUDUL: ${title}
+KATEGORI: ${p.label}
+KATA KUNCI FOKUS SEO: ${kw || title}
+TARGET PANJANG: minimal ${minWords} kata (harus mendalam karena banyak contoh nyata, kasus error, dan checklist — BUKAN karena mengulang kalimat).
+CATATAN LAPANGAN DARI PENULIS (WAJIB dipakai sebagai contoh/konteks utama):
+${notes || 'Tidak ada catatan khusus — gunakan skenario operasional kantor/gudang/proyek Indonesia yang realistis dan konkret.'}
+
+ATURAN GAYA BAHASA (ANTI-AI, WAJIB DIPATUHI):
+1. DILARANG memakai pembuka klise seperti: "Di era digital", "Seperti yang kita ketahui", "Tak dapat dipungkiri", "Dalam dunia kerja modern", "Penting untuk dicatat", "Seiring perkembangan zaman".
+2. DILARANG memakai penutup klise seperti: "Kesimpulannya,", "Semoga bermanfaat!".
+3. Kurangi atau hindari tanda em-dash (—). Gunakan kalimat pendek, aktif, dan langsung ke inti seperti rekan kerja berpengalaman.
+4. Paragraf maksimal 3–4 baris agar nyaman dibaca di layar HP.
+5. Buka dengan HOOK tajam yang langsung menggambarkan masalah nyata yang sering bikin kerja admin molor/salah.
+
+KOMPONEN WAJIB:
+- Hook pembuka yang konkret.
+- Subjudul <h2> yang berurutan dan jelas (minimal 5–6 bagian, supaya otomatis menjadi Daftar Isi yang berguna).
+- Minimal 1 tabel contoh data nyata di dalam <div class="table-wrap"><table>...</table></div>.
+- Jika Excel/Akuntansi: sertakan rumus siap salin di <div class="code-block"><code>...</code></div> + angka Rupiah/SKU realistis.
+- Jika Arsip Digital: sertakan contoh struktur folder bertingkat di <div class="code-block folder-tree">...</div>.
+- Minimal 1 kotak tips praktis di <div class="callout"><strong>Catatan lapangan:</strong> ...</div>.
+- Bagian kesalahan yang sering terjadi & cara mengatasinya (troubleshooting).
+- Bagian FAQ 3–4 pertanyaan nyata memakai <div class="faq-list"><details><summary>...</summary><p>...</p></details></div>.
+- Jangan menulis komentar markdown seperti \`\`\`html.
+
+FORMAT KELUARAN:
+Baris pertama wajib diawali: META_DESC: (1 kalimat meta description SEO maks 155 karakter, natural)
+Setelah baris kosong, langsung tulis HTML isi artikelnya.`;
+
+            try {
+                const raw = await callGemini(prompt);
+                let cleaned = raw.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
+                const metaMatch = cleaned.match(/^META_DESC:\s*(.+)\n+/i);
+                if (metaMatch) {
+                    $('art-desc').value = metaMatch[1].trim().slice(0, 160);
+                    $('desc-count').textContent = `${$('art-desc').value.length} / 160 karakter`;
+                    cleaned = cleaned.slice(metaMatch[0].length).trim();
+                }
+                $('art-body').value = cleaned;
+                updateStats();
+                updatePreview();
+                updatePublishBtn();
+                showAlert('ok', 'Draf selesai dibuat! Silakan baca, edit di tab <strong>Edit Isi HTML</strong>, dan cek di tab <strong>Pratinjau Tampilan</strong> sebelum menyetujui.');
+            } catch (err) {
+                showAlert('err', `Gagal membuat draf: ${escapeHtml(err.message)}`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Buat Draf Artikel';
+            }
+        });
+
+        $('btn-tighten').addEventListener('click', async () => {
+            const body = $('art-body').value.trim();
+            if (!body) { showAlert('err', 'Belum ada draf untuk dirapikan.'); return; }
+            const btn = $('btn-tighten');
+            btn.disabled = true;
+            btn.textContent = 'Memangkas basa-basi...';
+            showAlert('', '');
+            try {
+                const prompt = `Edit artikel HTML berikut agar terdengar 100% natural ditulis praktisi admin/akuntansi Indonesia:
+- Pangkas kalimat basa-basi, pengulangan, dan frasa klise AI.
+- Ganti tanda em-dash (—) berlebih dengan koma atau titik.
+- Pecah paragraf yang terlalu panjang agar enak dibaca di HP.
+- PERTAHANKAN seluruh tabel, rumus Excel, contoh angka, .callout, .code-block, .folder-tree, dan FAQ <details>.
+- Kembalikan HANYA HTML isi artikelnya tanpa pembungkus \`\`\`html.
+
+${body}`;
+                const raw = await callGemini(prompt);
+                $('art-body').value = raw.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
+                updateStats();
+                updatePreview();
+                showAlert('ok', 'Draf sudah dirapikan dan basa-basi dipangkas.');
+            } catch (err) {
+                showAlert('err', `Gagal merapikan draf: ${escapeHtml(err.message)}`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Potong Basa-Basi (Rapikan Draf)';
+            }
+        });
+
+        function buildFullHtml() {
+            const p = PILAR_MAP[$('art-pilar').value];
+            const title = $('art-title').value.trim();
+            const desc = ($('art-desc').value.trim() || title).replace(/"/g, '&quot;');
+            const relUrl = getRelPath();
+            const canonical = `https://ruangadmin.my.id/${relUrl}`;
+            const now = new Date();
+            const bodyHtml = $('art-body').value.trim();
+            const words = stripHtml(bodyHtml).split(' ').filter(Boolean).length;
+            const mins = Math.max(1, Math.round(words / 185));
+            const shortTitle = title.length > 55 ? title.slice(0, 52) + '…' : title;
+
+            return `<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(title)} — Ruang Admin</title>
+    <meta name="description" content="${desc}">
+    <link rel="canonical" href="${canonical}">
+    <meta property="og:site_name" content="Ruang Admin">
+    <meta property="og:title" content="${escapeHtml(title)}">
+    <meta property="og:description" content="${desc}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="${canonical}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%23ffffff'%3Era%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/artikel.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="../../index.html" class="brand">
+                <div class="brand-mark">ra</div>
+                <div class="brand-text">
+                    <span class="brand-name">ruang<span>admin</span></span>
+                    <span class="brand-tld">.my.id</span>
+                </div>
+            </a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../../index.html#pilar-excel">Excel</a>
+                <a href="../../index.html#pilar-akuntansi">Akuntansi</a>
+                <a href="../../index.html#pilar-administrasi">Administrasi</a>
+                <a href="../../index.html#pilar-arsip">Arsip Digital</a>
+                <a href="../../index.html#artikel">Daftar Panduan</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="../../pages/tentang.html" class="nav-about">Tentang</a>
+                <a href="../../index.html#artikel" class="btn-primary">Mulai Baca</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+            <a href="../../index.html#pilar-akuntansi">Akuntansi Praktis</a>
+            <a href="../../index.html#pilar-administrasi">Administrasi &amp; BAPP</a>
+            <a href="../../index.html#pilar-arsip">Arsip Digital</a>
+            <a href="../../index.html#artikel">Daftar Panduan</a>
+            <a href="../../pages/tentang.html">Tentang Kami</a>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Beranda</a>
+                <span>/</span>
+                <a href="../../index.html#pilar-${p.slug}">${escapeHtml(p.label)}</a>
+                <span>/</span>
+                <span class="current">${escapeHtml(shortTitle)}</span>
+            </nav>
+
+            <div class="article-shell">
+                <article class="article-body">
+                    <header class="article-header">
+                        <span class="badge">${escapeHtml(p.label)}</span>
+                        <h1>${escapeHtml(title)}</h1>
+                        <div class="article-meta">
+                            <span><i class="fa-regular fa-calendar"></i> ${formatDateId(now)}</span>
+                            <span><i class="fa-regular fa-clock"></i> Estimasi baca ${mins} menit</span>
+                            <span><i class="fa-regular fa-user"></i> Tim ruangadmin.my.id</span>
+                        </div>
+                    </header>
+
+                    <div class="article-content">
+${bodyHtml}
+                    </div>
+
+                    <footer class="article-footer">
+                        <a href="../../index.html#artikel" class="back-link">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke semua panduan
+                        </a>
+                        <a href="../../pages/kontak.html" class="suggest-link">
+                            Ada koreksi? Hubungi kami
+                        </a>
+                    </footer>
+                </article>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h2>Panduan Terkait</h2>
+                        <ul class="sidebar-list">
+                            <li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP</a></li>
+                            <li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Rekap Mutasi Gudang dengan Pivot Table</a></li>
+                            <li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+                            <li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+                            <li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Panduan Berita Acara (BAPP)</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-card sidebar-note">
+                        <h2>Punya kendala kerja lain?</h2>
+                        <p>Kalau ada masalah Excel atau dokumen kantor yang belum dibahas, kirimkan lewat halaman kontak.</p>
+                        <a href="../../pages/kontak.html" class="sidebar-cta">Kirim usulan topik &rarr;</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../../index.html" class="brand">
+                        <div class="brand-mark">ra</div>
+                        <div class="brand-text">
+                            <span class="brand-name">ruang<span>admin</span></span>
+                            <span class="brand-tld">.my.id</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">Kumpulan catatan praktis seputar Excel, akuntansi operasional, administrasi kantor, dan arsip digital untuk kebutuhan kerja sehari-hari.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Panduan Populer</h4>
+                    <ul>
+                        <li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+                        <li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Informasi</h4>
+                    <ul>
+                        <li><a href="../../pages/tentang.html">Tentang Kami</a></li>
+                        <li><a href="../../pages/kontak.html">Kontak</a></li>
+                        <li><a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</span>
+                <span>Dikelola oleh tim ruangadmin.my.id.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
+    <\/script>
+    <script src="../../assets/artikel.js"><\/script>
+</body>
+</html>`;
+        }
+
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        function base64ToUtf8(b64) {
+            return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+        }
+
+        async function ghGetFile(repo, branch, path, token) {
+            const url = `https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`;
+            const res = await fetch(url, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/vnd.github+json'
+                }
+            });
+            if (res.status === 404) return null;
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(`Gagal baca ${path}: ${err.message || res.status}`);
+            }
+            const data = await res.json();
+            return { sha: data.sha, text: base64ToUtf8(data.content) };
+        }
+
+        async function ghPutFile(repo, branch, path, content, message, token, sha) {
+            const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+            const body = { message, content: utf8ToBase64(content), branch };
+            if (sha) body.sha = sha;
+            const res = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(`Gagal simpan ${path}: ${err.message || res.status}`);
+            }
+            return res.json();
+        }
+
+        $('btn-publish').addEventListener('click', async () => {
+            const repo = ($('gh-repo').value.trim() || localStorage.getItem('ra_gh_repo'));
+            const branch = ($('gh-branch').value.trim() || localStorage.getItem('ra_gh_branch') || 'main');
+            const token = ($('gh-token').value.trim() || localStorage.getItem('ra_gh_token'));
+            if (!token || !repo) {
+                $('panel-settings').classList.remove('hidden');
+                showAlert('err', 'Isi Repositori & GitHub Personal Access Token di menu Pengaturan.');
+                return;
+            }
+
+            const btn = $('btn-publish');
+            btn.disabled = true;
+            btn.textContent = 'Mengunggah ke GitHub...';
+            showAlert('', '');
+
+            try {
+                const relUrl = getRelPath();
+                const fullUrl = `https://ruangadmin.my.id/${relUrl}`;
+                const todayIso = isoDate(new Date());
+                const title = $('art-title').value.trim();
+                const desc = $('art-desc').value.trim() || title;
+                const p = PILAR_MAP[$('art-pilar').value];
+                const fullHtml = buildFullHtml();
+
+                // 1. Upload/update artikel HTML
+                const existingArt = await ghGetFile(repo, branch, relUrl, token);
+                await ghPutFile(repo, branch, relUrl, fullHtml, `Tambah artikel: ${title}`, token, existingArt?.sha);
+
+                // 2. Update data/artikel.json
+                const jsonFile = await ghGetFile(repo, branch, 'data/artikel.json', token);
+                let list = jsonFile ? JSON.parse(jsonFile.text) : [];
+                const idx = list.findIndex(item => item.url === relUrl);
+                const entry = { judul: title, kategori: p.label, ringkasan: desc, url: relUrl, tanggal: todayIso };
+                if (idx >= 0) list[idx] = entry; else list.unshift(entry);
+                await ghPutFile(repo, branch, 'data/artikel.json', JSON.stringify(list, null, 2) + '\n', `Update artikel.json: ${title}`, token, jsonFile?.sha);
+
+                // 3. Update sitemap.xml
+                const smFile = await ghGetFile(repo, branch, 'sitemap.xml', token);
+                if (smFile) {
+                    let sm = smFile.text;
+                    if (!sm.includes(`<loc>${fullUrl}</loc>`)) {
+                        const urlNode = `  <url>\n    <loc>${fullUrl}</loc>\n    <lastmod>${todayIso}</lastmod>\n  </url>\n</urlset>`;
+                        sm = sm.replace('</urlset>', urlNode);
+                        await ghPutFile(repo, branch, 'sitemap.xml', sm, `Update sitemap.xml: ${title}`, token, smFile.sha);
+                    }
+                }
+
+                showAlert('ok', `Berhasil diterbitkan ke GitHub! File <code>${escapeHtml(relUrl)}</code>, <code>data/artikel.json</code>, dan <code>sitemap.xml</code> sudah diperbarui. Tunggu 1–2 menit lalu buka <a href="${fullUrl}" target="_blank" style="color:inherit;text-decoration:underline;">${fullUrl}</a>.`);
+            } catch (err) {
+                showAlert('err', `Gagal mengunggah: ${escapeHtml(err.message)}`);
+            } finally {
+                btn.textContent = 'Setujui & Publikasikan ke GitHub';
+                updatePublishBtn();
+            }
+        });
+
+        $('btn-copy-full').addEventListener('click', async () => {
+            if (!$('art-title').value.trim() || !$('art-body').value.trim()) {
+                showAlert('err', 'Isi judul dan draf artikel terlebih dahulu.');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(buildFullHtml());
+                showAlert('ok', 'HTML lengkap artikel sudah disalin ke clipboard.');
+            } catch {
+                showAlert('err', 'Browser tidak mengizinkan salin otomatis.');
+            }
+        });
+
+        $('btn-download-html').addEventListener('click', () => {
+            if (!$('art-title').value.trim() || !$('art-body').value.trim()) {
+                showAlert('err', 'Isi judul dan draf artikel terlebih dahulu.');
+                return;
+            }
+            const slug = slugify($('art-slug').value || $('art-title').value) || 'artikel-baru';
+            const blob = new Blob([buildFullHtml()], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${slug}.html`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        loadSettings();
+        updateUrlPreview();
+        updateStats();
+        updatePreview();
+    </script>
+</body>
+</html>
