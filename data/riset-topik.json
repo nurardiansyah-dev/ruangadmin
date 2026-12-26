@@ -1,5 +1,5 @@
 {
-  "diperbarui": "2026-12-26 16:43 WIB",
+  "diperbarui": "2026-12-26 16:47 WIB",
   "periode": "1 bulan terakhir (Indonesia)",
   "total": 76,
   "items": [
@@ -38,14 +38,6 @@
     {
       "pilar": "Excel & Spreadsheet",
       "seed": "rumus excel admin",
-      "kueri": "rumus excel administrasi perkantoran",
-      "judul_saran": "Rumus excel administrasi perkantoran untuk Kerja Harian",
-      "sumber": "Autocomplete",
-      "skor": null
-    },
-    {
-      "pilar": "Excel & Spreadsheet",
-      "seed": "rumus excel admin",
       "kueri": "rumus excel admin keuangan",
       "judul_saran": "Rumus excel admin keuangan untuk Kerja Harian",
       "sumber": "Autocomplete",
@@ -61,11 +53,19 @@
     },
     {
       "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel administrasi perkantoran",
+      "judul_saran": "Rumus excel administrasi perkantoran untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Excel & Spreadsheet",
       "seed": "pivot table excel",
       "kueri": "cara membuat pivot table di excel",
       "judul_saran": "Cara membuat pivot table di excel untuk Kerja Harian",
       "sumber": "Trends Naik",
-      "skor": "950500"
+      "skor": "904000"
     },
     {
       "pilar": "Excel & Spreadsheet",
@@ -81,7 +81,7 @@
       "kueri": "cara pivot table excel",
       "judul_saran": "Cara pivot table excel untuk Kerja Harian",
       "sumber": "Trends Populer",
-      "skor": "61"
+      "skor": "62"
     },
     {
       "pilar": "Excel & Spreadsheet",
@@ -182,16 +182,16 @@
     {
       "pilar": "Excel & Spreadsheet",
       "seed": "xlookup excel",
-      "kueri": "xlookup excel contoh",
-      "judul_saran": "Cara Menggunakan Xlookup excel contoh di Excel (Contoh Praktis)",
+      "kueri": "xlookup excel 2019",
+      "judul_saran": "Cara Menggunakan Xlookup excel 2019 di Excel (Contoh Praktis)",
       "sumber": "Autocomplete",
       "skor": null
     },
     {
       "pilar": "Excel & Spreadsheet",
       "seed": "xlookup excel",
-      "kueri": "xlookup excel 2019",
-      "judul_saran": "Cara Menggunakan Xlookup excel 2019 di Excel (Contoh Praktis)",
+      "kueri": "xlookup excel contoh",
+      "judul_saran": "Cara Menggunakan Xlookup excel contoh di Excel (Contoh Praktis)",
       "sumber": "Autocomplete",
       "skor": null
     },
@@ -401,7 +401,7 @@
       "kueri": "berita acara serah terima jabatan kepala desa",
       "judul_saran": "Panduan & Contoh Berita acara serah terima jabatan kepala desa yang Rapi",
       "sumber": "Trends Naik",
-      "skor": "38450"
+      "skor": "40300"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -409,15 +409,7 @@
       "kueri": "berita acara serah terima in english",
       "judul_saran": "Panduan & Contoh Berita acara serah terima in english yang Rapi",
       "sumber": "Trends Naik",
-      "skor": "38050"
-    },
-    {
-      "pilar": "Administrasi & BAPP",
-      "seed": "berita acara serah terima",
-      "kueri": "contoh berita acara",
-      "judul_saran": "Contoh berita acara untuk Kerja Harian",
-      "sumber": "Trends Populer",
-      "skor": "100"
+      "skor": "39900"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -425,7 +417,15 @@
       "kueri": "berita acara serah terima barang",
       "judul_saran": "Panduan & Contoh Berita acara serah terima barang yang Rapi",
       "sumber": "Trends Populer",
-      "skor": "95"
+      "skor": "100"
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "berita acara serah terima",
+      "kueri": "contoh berita acara",
+      "judul_saran": "Contoh berita acara untuk Kerja Harian",
+      "sumber": "Trends Populer",
+      "skor": "98"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -433,7 +433,7 @@
       "kueri": "contoh berita acara serah terima",
       "judul_saran": "Contoh berita acara serah terima untuk Kerja Harian",
       "sumber": "Trends Populer",
-      "skor": "92"
+      "skor": "97"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -441,7 +441,7 @@
       "kueri": "berita acara serah terima pekerjaan",
       "judul_saran": "Panduan & Contoh Berita acara serah terima pekerjaan yang Rapi",
       "sumber": "Trends Populer",
-      "skor": "50"
+      "skor": "53"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -449,7 +449,7 @@
       "kueri": "surat berita acara serah terima",
       "judul_saran": "Panduan & Contoh Surat berita acara serah terima yang Rapi",
       "sumber": "Trends Populer",
-      "skor": "44"
+      "skor": "47"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -457,7 +457,7 @@
       "kueri": "contoh berita acara serah terima barang",
       "judul_saran": "Contoh berita acara serah terima barang untuk Kerja Harian",
       "sumber": "Trends Populer",
-      "skor": "34"
+      "skor": "36"
     },
     {
       "pilar": "Administrasi & BAPP",
@@ -486,8 +486,8 @@
     {
       "pilar": "Administrasi & BAPP",
       "seed": "berita acara serah terima",
-      "kueri": "berita acara serah terima pekerjaan word",
-      "judul_saran": "Panduan & Contoh Berita acara serah terima pekerjaan word yang Rapi",
+      "kueri": "berita acara serah terima jabatan kepala sekolah",
+      "judul_saran": "Panduan & Contoh Berita acara serah terima jabatan kepala sekolah yang Rapi",
       "sumber": "Autocomplete",
       "skor": null
     },
