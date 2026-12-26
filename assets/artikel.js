@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!content) return;
 
   const headings = Array.from(content.querySelectorAll('h2'));
-  // Tampilkan TOC hanya jika artikel punya minimal 2 subjudul H2
   if (headings.length < 2) return;
 
   const usedIds = new Set();
@@ -26,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const toc = document.createElement('details');
   toc.className = 'article-toc';
-  // Di desktop langsung terbuka; di HP tertutup agar tidak menghabiskan layar awal
   if (window.innerWidth >= 768) {
     toc.setAttribute('open', '');
   }

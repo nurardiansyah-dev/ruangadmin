@@ -772,7 +772,7 @@ img {
 
 /* ---------- DAFTAR ISI OTOMATIS (TOC) ---------- */
 .article-content h2 {
-  scroll-margin-top: 96px; /* Agar judul tidak tertutup navbar sticky */
+  scroll-margin-top: 96px;
 }
 
 .article-toc {
