@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara Pakai Rumus SUMIF di Excel Tanpa Ribet — Ruang Admin</title>
+    <meta name="description" content="Panduan praktis rumus SUMIF Excel untuk admin, toko, & gudang. Lengkap contoh tabel operasional, wildcard, pembanding angka, & solusi error 0.">
+    <link rel="canonical" href="https://ruangadmin.my.id/artikel/excel/cara-pakai-rumus-sumif-di-excel-tanpa-ribet.html">
+    <meta property="og:site_name" content="Ruang Admin">
+    <meta property="og:title" content="Cara Pakai Rumus SUMIF di Excel Tanpa Ribet">
+    <meta property="og:description" content="Panduan praktis rumus SUMIF Excel untuk admin, toko, & gudang. Lengkap contoh tabel operasional, wildcard, pembanding angka, & solusi error 0.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ruangadmin.my.id/artikel/excel/cara-pakai-rumus-sumif-di-excel-tanpa-ribet.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%23ffffff'%3Era%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/artikel.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="../../index.html" class="brand">
+                <div class="brand-mark">ra</div>
+                <div class="brand-text">
+                    <span class="brand-name">ruang<span>admin</span></span>
+                    <span class="brand-tld">.my.id</span>
+                </div>
+            </a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../../index.html#pilar-excel">Excel</a>
+                <a href="../../index.html#pilar-akuntansi">Akuntansi</a>
+                <a href="../../index.html#pilar-administrasi">Administrasi</a>
+                <a href="../../index.html#pilar-arsip">Arsip Digital</a>
+                <a href="../../index.html#artikel">Daftar Panduan</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="../../pages/tentang.html" class="nav-about">Tentang</a>
+                <a href="../../index.html#artikel" class="btn-primary">Mulai Baca</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+            <a href="../../index.html#pilar-akuntansi">Akuntansi Praktis</a>
+            <a href="../../index.html#pilar-administrasi">Administrasi &amp; BAPP</a>
+            <a href="../../index.html#pilar-arsip">Arsip Digital</a>
+            <a href="../../index.html#artikel">Daftar Panduan</a>
+            <a href="../../pages/tentang.html">Tentang Kami</a>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Beranda</a>
+                <span>/</span>
+                <a href="../../index.html#pilar-excel">Excel &amp; Spreadsheet</a>
+                <span>/</span>
+                <span class="current">Cara Pakai Rumus SUMIF di Excel Tanpa Ribet</span>
+            </nav>
+
+            <div class="article-shell">
+                <article class="article-body">
+                    <header class="article-header">
+                        <span class="badge">Excel &amp; Spreadsheet</span>
+                        <h1>Cara Pakai Rumus SUMIF di Excel Tanpa Ribet</h1>
+                        <div class="article-meta">
+                            <span><i class="fa-regular fa-calendar"></i> 26 Desember 2026</span>
+                            <span><i class="fa-regular fa-clock"></i> Estimasi baca 9 menit</span>
+                            <span><i class="fa-regular fa-user"></i> Tim ruangadmin.my.id</span>
+                        </div>
+                    </header>
+
+                    <div class="article-content">
+<div class="article-content">
+  <p>Pernahkah Anda lembur jam 8 malam hanya untuk memfilter tabel Excel ribuan baris, lalu menjumlahkan total tagihan per klien satu per satu pakai kalkulator HP? Atau mungkin Anda staf gudang yang pusing ketika supervisor minta rekap total stok barang keluar khusus kategori "ATK" dalam waktu 5 menit?</p>
+
+  <p>Metode potong kompas seperti memfilter manual lalu blok cell bawah sering kali bikin angka selisih. Terutama saat filter ketumpuk, ada baris yang tersembunyi, atau ada data baru yang terselip di bawah.</p>
+
+  <p>Di artikel ini, kita bakal bedah tuntas cara pakai <strong>rumus SUMIF excel</strong> dengan pendekatan operasional lapangan. Tanpa teori akademis yang ribet, langsung ke contoh kasus nyata yang biasa Anda temui di meja kerja admin, kasir, maupun logistik Indonesia.</p>
+
+  <h2>Anatomi Rumus SUMIF Excel (Jangan Sampai Tertukar)</h2>
+
+  <p>Secara sederhana, rumus SUMIF digunakan untuk menjumlahkan angka di sebuah kolom, tetapi hanya untuk baris yang memenuhi syarat (kriteria) tertentu. Berbeda dengan rumus SUM biasa yang menjumlahkan semua angka tanpa seleksi.</p>
+
+  <p>Sintaks resmi dari Excel adalah sebagai berikut:</p>
+
+  <div class="code-block">
+    <code>=SUMIF(range; criteria; [sum_range])</code>
+  </div>
+
+  <p>Mari kita terjemahkan fungsi ketiga komponen di atas ke dalam bahasa kerja sehari-hari:</p>
+
+  <ul>
+    <li><strong>range:</strong> Area kolom yang berisi kriteria acuan kita. Misalnya kolom Kategori Barang, kolom Status Pembayaran, atau kolom Nama Sales.</li>
+    <li><strong>criteria:</strong> Syarat atau kata kunci yang mau dicari. Misalnya "Lunas", "Elektronik", atau ">1000000".</li>
+    <li><strong>sum_range (Opsional):</strong> Area kolom yang berisi angka nominal yang ingin dijumlahkan (seperti kolom Total Rp, Qty Keluar, atau Uang Muka). Jika bagian ini dikosongkan, Excel otomatis menjumlahkan angka di area <em>range</em> itu sendiri.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Catatan lapangan:</strong> Perhatikan pemisah argumen pada Excel Anda. Jika laptop kantor menggunakan Regional Setting Indonesia, gunakan tanda titik koma (<code>;</code>). Jika menggunakan Regional Setting English (US), gunakan tanda koma (<code>,</code>). Jika rumus Anda mendadak muncul pesan error setelah ditekan Enter, biasanya masalah utamanya ada di pemisah ini.
+  </div>
+
+  <h2>Contoh Tabel Master Data Operasional Admin & Gudang</h2>
+
+  <p>Agar lebih mudah dipahami, kita gunakan contoh data transaksi penjualan dan pengeluaran barang harian berikut. Anggap saja tabel ini berada di sheet Excel kerja Anda pada range <strong>A3 sampai G11</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Kode Transaksi</th>
+          <th>Nama Barang</th>
+          <th>Kategori</th>
+          <th>Status</th>
+          <th>Qty</th>
+          <th>Total Nilai (Rp)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>TRX-ELK-01</td>
+          <td>Laptop Office 14 Inch</td>
+          <td>Elektronik</td>
+          <td>Lunas</td>
+          <td>2</td>
+          <td>14.000.000</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>TRX-ATK-01</td>
+          <td>Kertas HVS A4 75gr</td>
+          <td>ATK</td>
+          <td>Lunas</td>
+          <td>10</td>
+          <td>550.000</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>TRX-ELK-02</td>
+          <td>Printer Inkjet Color</td>
+          <td>Elektronik</td>
+          <td>Pending</td>
+          <td>1</td>
+          <td>2.200.000</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>TRX-ATK-02</td>
+          <td>Pulpen Gel Hitam (Pack)</td>
+          <td>ATK</td>
+          <td>Lunas</td>
+          <td>5</td>
+          <td>125.000</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>TRX-PRT-01</td>
+          <td>Kursi Kerja Ergonomis</td>
+          <td>Perabot</td>
+          <td>Pending</td>
+          <td>4</td>
+          <td>5.200.000</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>TRX-ELK-03</td>
+          <td>Mouse Wireless Optik</td>
+          <td>Elektronik</td>
+          <td>Lunas</td>
+          <td>8</td>
+          <td>1.200.000</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>TRX-PRT-02</td>
+          <td>Meja Lipat Serbaguna</td>
+          <td>Perabot</td>
+          <td>Lunas</td>
+          <td>2</td>
+          <td>900.000</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>TRX-ATK-03</td>
+          <td>Map Snelhepter Plastik</td>
+          <td>ATK</td>
+          <td>Pending</td>
+          <td>20</td>
+          <td>300.000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Praktik 1: Menjumlahkan Data Berdasarkan Teks Tepat (Exact Match)</h2>
+
+  <p>Kasus yang paling sering ditemui adalah menghitung total omzet berdasarkan kategori barang tertentu atau menghitung total piutang yang statusnya masih belum bayar.</p>
+
+  <h3>Kasus A: Hitung Total Penjualan Kategori "Elektronik"</h3>
+
+  <p>Kita ingin menjumlahkan kolom Total Nilai (kolom G) khusus untuk baris yang kolom Kategori-nya (kolom D) berisi kata "Elektronik".</p>
+
+  <div class="code-block">
+    <code>=SUMIF(D4:D11; "Elektronik"; G4:G11)</code>
+  </div>
+
+  <p><strong>Cara kerja rumus:</strong> Excel membaca sel D4 sampai D11. Ketika menemukan kata "Elektronik", Excel mengambil nilai di baris yang sejajar pada kolom G (Rp 14.000.000 + Rp 2.200.000 + Rp 1.200.000). Hasil akhir yang keluar di sel laporan Anda adalah <strong>Rp 17.400.000</strong>.</p>
+
+  <h3>Kasus B: Menghitung Piutang / Tagihan yang Masih "Pending"</h3>
+
+  <p>Untuk mengetahui berapa total uang kantor yang masih tertahan di pelanggan, Anda cukup mengarahkan kriteria ke kolom Status (kolom E).</p>
+
+  <div class="code-block">
+    <code>=SUMIF(E4:E11; "Pending"; G4:G11)</code>
+  </div>
+
+  <p>Hasil dari rumus di atas adalah <strong>Rp 7.700.000</strong> (penjumlahan dari Printer, Kursi Kerja, dan Map Snelhepter).</p>
+
+  <h3>Kasus C: Menggunakan Referensi Sel (Cell Reference)</h3>
+
+  <p>Mengetik teks manual seperti <code>"Elektronik"</code> di dalam rumus kurang efisien jika Anda membuat tabel rekap bulanan. Lebih baik ketik kata kriteria di sel tersendiri (misal sel I4), lalu jadikan sel tersebut sebagai kriteria.</p>
+
+  <div class="code-block">
+    <code>=SUMIF(D4:D11; I4; G4:G11)</code>
+  </div>
+
+  <p>Jika isi sel I4 diubah menjadi "ATK", maka hasil rekap otomatis berubah tanpa Anda perlu mengedit ulang rumus rumit di dalam cell.</p>
+
+  <h2>Praktik 2: Trik Wildcard untuk Mencari Teks Sebagian (Partial Match)</h2>
+
+  <p>Kadang kala data dari sistem ERP atau software kasir tidak rapi. Kode barang bergabung dengan nomor seri, atau nama barang ditulis lengkap dengan spesifikasinya. Di sinilah fungsi karakter peluncur atau <em>wildcard</em> dibutuhkan.</p>
+
+  <p>Ada dua tanda penting yang wajib dihafal admin:</p>
+  <ul>
+    <li><strong>Tanda Bintang (*) :</strong> Mewakili banyak karakter bebas (apapun teksnya).</li>
+    <li><strong>Tanda Tanya (?) :</strong> Mewakili tepat satu karakter bebas.</li>
+  </ul>
+
+  <h3>Kasus A: Menghitung Semua Transaksi Berkode "ELK"</h3>
+
+  <p>Perhatikan kolom Kode Transaksi pada tabel di atas. Format kodenya adalah TRX-ELK-01, TRX-ATK-01, dan seterusnya. Kita ingin menjumlahkan nominal transaksi yang mengandung kode "ELK" di tengahnya.</p>
+
+  <div class="code-block">
+    <code>=SUMIF(B4:B11; "*ELK*"; G4:G11)</code>
+  </div>
+
+  <p>Tanda bintang di awal dan akhir membuat Excel mencari teks yang mengandung kata "ELK", tidak peduli huruf apa yang ada di depan atau di belakangnya.</p>
+
+  <h3>Kasus B: Menjumlahkan Barang yang Diawali Kata Tertentu</h3>
+
+  <p>Jika Anda ingin menjumlahkan total Qty (kolom F) untuk semua jenis item yang diawali kata "Kertas", rumusnya:</p>
+
+  <div class="code-block">
+    <code>=SUMIF(C4:C11; "Kertas*"; F4:F11)</code>
+  </div>
+
+  <h2>Praktik 3: Kriteria Angka, Operator Logika, dan Tanggal</h2>
+
+  <p>Rumus SUMIF excel tidak cuma pintar membaca teks, tetapi juga handal memproses data numerik dengan operator matematika seperti <code>></code> (lebih dari), <code><</code> (kurang dari), <code>>=</code> (lebih dari sama dengan), dan <code><></code> (tidak sama dengan).</p>
+
+  <h3>Kasus A: Total Transaksi Bernilai di Atas Rp 1.000.000</h3>
+
+  <p>Jika atasan minta rekap total omzet khusus transaksi bernilai besar (di atas 1 juta rupiah), kita tidak perlu kolom tambahan. Cukup gunakan operator <code>></code> langsung pada kolom nilai.</p>
+
+  <div class="code-block">
+    <code>=SUMIF(G4:G11; ">1000000")</code>
+  </div>
+
+  <p><em>Perhatikan:</em> Karena kriteria diisi langsung angka dan operator tanpa kolom rujukan terpisah, kita tidak perlu mengisi argumen ketiga (sum_range).</p>
+
+  <h3>Kasus B: Menggabungkan Operator Logika dengan Referensi Sel</h3>
+
+  <p>Bagaimana jika angka batasan Rp 1.000.000 ditulis di sel khusus, misalnya sel J2? Penulisannya agak sedikit berbeda karena operator harus digabung menggunakan tanda ampersand (<code>&</code>).</p>
+
+  <div class="code-block">
+    <code>=SUMIF(G4:G11; ">"&J2)</code>
+  </div>
+
+  <p>Jika Anda menulis <code>">J2"</code> di dalam tanda petik, Excel bakal menganggap Anda mencari teks berbunyi "J2", bukan membaca nilai di dalam sel J2. Ini kesalahan sepele yang paling sering bikin admin bingung.</p>
+
+  <h3>Kasus C: Menjumlahkan Semua Kategori Kecuali ATK</h3>
+
+  <p>Jika Anda ingin menghitung pengeluaran non-ATK, gunakan operator tidak sama dengan (<code><></code>):</p>
+
+  <div class="code-block">
+    <code>=SUMIF(D4:D11; "<>ATK"; G4:G11)</code>
+  </div>
+
+  <h2>Beda SUMIF dan SUMIFS: Kapan Harus Pindah Rumus?</h2>
+
+  <p>Banyak staf admin terjebak memaksakan rumus SUMIF ketika syarat laporan mulai bertambah. Aturan dasarnya sangat sederhana:</p>
+
+  <ul>
+    <li>Gunakan <strong>SUMIF</strong> jika syaratnya <strong>hanya 1</strong> (Contoh: Total omzet kategori Elektronik).</li>
+    <li>Gunakan <strong>SUMIFS</strong> jika syaratnya <strong>lebih dari 1</strong> (Contoh: Total omzet kategori Elektronik yang statusnya sudah Lunas).</li>
+  </ul>
+
+  <p>Perbedaan urutan penulisan juga wajib Anda perhatikan agar tidak tertukar saat berpindah rumus:</p>
+
+  <div class="code-block">
+    <code>SUMIF  = (range_kriteria ; kriteria ; range_yang_dijumlahkan)
+SUMIFS = (range_yang_dijumlahkan ; range_kriteria1 ; kriteria1 ; range_kriteria2 ; kriteria2)</code>
+  </div>
+
+  <p>Pada rumus SUMIFS, kolom angka yang mau dijumlahkan ditaruh di paling depan, baru disusul oleh pasangan range dan kriteria berikutnya secara berurutan.</p>
+
+  <h2>Penyebab Rumus SUMIF Hasilnya 0 atau Error (Troubleshooting)</h2>
+
+  <p>Sudah mengetik rumus dengan benar sesuai panduan, tapi hasilnya malah menunjukkan angka <code>0</code> atau error <code>#VALUE!</code>? Jangan panik dulu. Berikut checklist diagnosa masalah yang biasa terjadi di lapangan beserta solusi cepatnya.</p>
+
+  <h3>1. Masalah Spasi Siluman (Trailing / Leading Space)</h3>
+
+  <p>Ini musuh nomor satu admin operasional. Kata <code>"Lunas "</code> (dengan spasi di belakang) dianggap berbeda total oleh Excel dibanding kata <code>"Lunas"</code> (tanpa spasi).</p>
+
+  <p><strong>Solusi:</strong> Bersihkan data kolom kriteria Anda menggunakan kombinasi rumus <code>=TRIM(C4)</code> di kolom bantuan, lalu copas nilai bersihnya (Paste Values). Anda juga bisa memakai fitur Find & Replace (<code>Ctrl + H</code>) untuk menghapus spasi yang tidak disengaja.</p>
+
+  <h3>2. Format Angka Terbaca Sebagai Teks (Text Stored as Number)</h3>
+
+  <p>Jika kolom total nilai berasal dari hasil export sistem web perpajakan atau software toko tua, sering kali angka tersebut disimpan dengan format teks. Ciri khasnya adalah angka rata kiri di dalam sel atau ada segitiga hijau kecil di pojok kiri atas sel.</p>
+
+  <p><strong>Solusi:</strong> Blok kolom angka tersebut, klik ikon tanda seru kuning yang muncul di sampingnya, lalu pilih <strong>Convert to Number</strong>. Bisa juga menggunakan fitur <em>Text to Columns</em> pada tab Data lalu langsung klik Finish.</p>
+
+  <h3>3. Ukuran Range Kriteria dan Range Sum Tidak Sejajar</h3>
+
+  <p>Rumus SUMIF membutuhkan jumlah baris yang persis sama antara range kriteria dan range angka. Jika rentang barisnya belang, hasil perhitungannya akan meleset atau bergeser.</p>
+
+  <div class="code-block">
+    <code>Salah : =SUMIF(D4:D11; "Lunas"; G4:G20) -> Baris tidak sejajar
+Benar : =SUMIF(D4:D11; "Lunas"; G4:G11) -> Sama-sama baris 4 sampai 11</code>
+  </div>
+
+  <h3>4. Lupa Mengunci Sel (Absolute Reference) Saat Rumus Ditarik Ke Bawah</h3>
+
+  <p>Saat Anda membuat tabel rekap dan menarik rumus SUMIF dari baris atas ke baris bawah, rentang data akan ikut meluncur turun jika tidak dikunci pakai tanda dolar (<code>$</code>).</p>
+
+  <p><strong>Solusi:</strong> Selalu tekan tombol <strong>F4</strong> pada keyboard saat memilih rentang data agar nilainya terkunci sempurna:</p>
+
+  <div class="code-block">
+    <code>=SUMIF($D$4:$D$11; I4; $G$4:$G$11)</code>
+  </div>
+
+  <h2>Checklist Kerja Admin: Standar Penyusunan Tabel Agar Bebas Error</h2>
+
+  <p>Agar pekerjaan rekapitulasi harian tidak selalu menguras emosi dan waktu lembur, terapkan 3 kebiasaan standar kerja praktisi admin senior berikut:</p>
+
+  <ol>
+    <li><strong>Haramkan Merge Cells di Dalam Tabel Master Data:</strong> Menggabungkan sel (Merge & Center) di tengah-tengah tabel data transaksi adalah penyebab utama rumus SUMIF gagal membaca baris kriteria dengan benar. Jika ingin tampilan rapi, gunakan fitur <em>Center Across Selection</em> pada menu Format Cells.</li>
+    <li><strong>Gunakan Fitur Format as Table (Ctrl + T):</strong> Ubah rentang data biasa menjadi Dynamic Excel Table. Dengan begitu, setiap kali Anda menambah baris transaksi baru di paling bawah, rumus SUMIF di sheet rekap bakal otomatis mengikutkan data baru tersebut tanpa perlu ubah range manual.</li>
+    <li><strong>Terapkan Data Validation untuk Input Kriteria:</strong> Hindari mengetik manual kata-kata status atau kategori yang sering diulang. Buat Dropdown List agar staf yang bertugas menginput data tidak bisa mengetik variasi kata yang salah (seperti salah ketik "Luns" atau "Pending ").</li>
+  </ol>
+
+  <h2>Pertanyaan Umum Seputar Rumus SUMIF (FAQ)</h2>
+
+  <div class="faq-list">
+    <details>
+      <summary>Apakah rumus SUMIF peka terhadap huruf besar dan kecil (Case Sensitive)?</summary>
+      <p>Tidak. Rumus SUMIF di Excel bersifat <em>case-insensitive</em>. Artinya, penulisan kriteria "LUNAS", "Lunas", maupun "lunas" akan dianggap sama persis oleh Excel dan tetap dihitung secara normal.</p>
+    </details>
+
+    <details>
+      <summary>Bisakah SUMIF menjumlahkan data dari beda sheet atau beda file Excel?</summary>
+      <p>Sangat bisa. Anda cukup mengarahkan pointer mouse ke sheet atau file lain saat memilih argumen range dan sum_range. Penulisan rumusnya otomatis akan menjadi seperti <code>=SUMIF('Data Penjualan'!D4:D100; "ATK"; 'Data Penjualan'!G4:G100)</code>.</p>
+    </details>
+
+    <details>
+      <summary>Mengapa rumus SUMIF saya menghitung baris yang sedang di-hide (disembunyikan)?</summary>
+      <p>Rumus SUMIF dirancang untuk membaca seluruh data di dalam range yang ditentukan, baik baris tersebut kelihatan maupun disembunyikan (hidden/filtered). Jika Anda hanya ingin menjumlahkan baris yang terlihat setelah di-filter, gunakan fungsi <code>SUBTOTAL</code> atau <code>AGGREGATE</code>.</p>
+    </details>
+
+    <details>
+      <summary>Bagaimana cara menjumlahkan data berdasarkan kriteria tanggal (misal bulan ini)?</summary>
+      <p>Anda bisa menggunakan operator matematika pada kriteria tanggal. Misalnya untuk menghitung transaksi setelah tanggal 31 Januari 2024, gunakan rumus <code>=SUMIF(A4:A100; ">2024-01-31"; G4:G100)</code> atau hubungkan kriteria ke sel yang berisi format tanggal valid.</p>
+    </details>
+  </div>
+</div>
+                    </div>
+
+                    <footer class="article-footer">
+                        <a href="../../index.html#artikel" class="back-link">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke semua panduan
+                        </a>
+                        <a href="../../pages/kontak.html" class="suggest-link">
+                            Ada koreksi? Hubungi kami
+                        </a>
+                    </footer>
+                </article>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h2>Panduan Terkait</h2>
+                        <ul class="sidebar-list">
+                            <li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok Gudang dengan XLOOKUP</a></li>
+                            <li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Rekap Mutasi Gudang dengan Pivot Table</a></li>
+                            <li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+                            <li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+                            <li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Panduan Berita Acara (BAPP)</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-card sidebar-note">
+                        <h2>Punya kendala kerja lain?</h2>
+                        <p>Kalau ada masalah Excel atau dokumen kantor yang belum dibahas, kirimkan lewat halaman kontak.</p>
+                        <a href="../../pages/kontak.html" class="sidebar-cta">Kirim usulan topik &rarr;</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../../index.html" class="brand">
+                        <div class="brand-mark">ra</div>
+                        <div class="brand-text">
+                            <span class="brand-name">ruang<span>admin</span></span>
+                            <span class="brand-tld">.my.id</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">Kumpulan catatan praktis seputar Excel, akuntansi operasional, administrasi kantor, dan arsip digital untuk kebutuhan kerja sehari-hari.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Panduan Populer</h4>
+                    <ul>
+                        <li><a href="../../artikel/excel/rekonsiliasi-stok-xlookup.html">Rekonsiliasi Stok XLOOKUP</a></li>
+                        <li><a href="../../artikel/excel/pivot-table-mutasi-gudang.html">Pivot Table Mutasi Gudang</a></li>
+                        <li><a href="../../artikel/akuntansi/cek-selisih-neraca-saldo.html">Cek Selisih Neraca Saldo</a></li>
+                        <li><a href="../../artikel/administrasi/struktur-arsip-digital.html">Struktur Arsip Digital</a></li>
+                        <li><a href="../../artikel/administrasi/berita-acara-serah-terima-bapp.html">Berita Acara (BAPP)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Informasi</h4>
+                    <ul>
+                        <li><a href="../../pages/tentang.html">Tentang Kami</a></li>
+                        <li><a href="../../pages/kontak.html">Kontak</a></li>
+                        <li><a href="../../pages/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="../../pages/ketentuan-layanan.html">Ketentuan Layanan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 ruangadmin.my.id. Hak Cipta Dilindungi.</span>
+                <span>Dikelola oleh tim ruangadmin.my.id.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
+    </script>
+    <script src="../../assets/artikel.js"></script>
+</body>
+</html>
