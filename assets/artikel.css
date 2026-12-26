@@ -769,3 +769,68 @@ img {
   height: auto;
   margin: 16px 0;
 }
+
+/* ---------- DAFTAR ISI OTOMATIS (TOC) ---------- */
+.article-content h2 {
+  scroll-margin-top: 96px; /* Agar judul tidak tertutup navbar sticky */
+}
+
+.article-toc {
+  background: var(--soft);
+  border: 1px solid var(--soft-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0 0 24px;
+}
+
+.article-toc summary {
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.article-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.article-toc summary::after {
+  content: 'Tampilkan';
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--royal);
+}
+
+.article-toc[open] summary::after {
+  content: 'Sembunyikan';
+}
+
+.article-toc ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.article-toc li {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.article-toc a {
+  color: var(--deep);
+  text-decoration: none;
+}
+
+.article-toc a:hover {
+  color: var(--royal);
+  text-decoration: underline;
+}
