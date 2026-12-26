@@ -1,0 +1,39 @@
+{
+  "diperbarui": "Belum dijalankan di GitHub Actions",
+  "periode": "1 bulan terakhir (Indonesia)",
+  "total": 4,
+  "items": [
+    {
+      "pilar": "Excel & Spreadsheet",
+      "seed": "rumus excel admin",
+      "kueri": "rumus excel untuk stok gudang",
+      "judul_saran": "Rumus excel untuk stok gudang untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Akuntansi Praktis",
+      "seed": "neraca saldo excel",
+      "kueri": "contoh neraca saldo tidak balance",
+      "judul_saran": "Contoh neraca saldo tidak balance untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Administrasi & BAPP",
+      "seed": "contoh berita acara BAPP",
+      "kueri": "contoh BAPP pekerjaan selesai",
+      "judul_saran": "Contoh BAPP pekerjaan selesai untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    },
+    {
+      "pilar": "Arsip Digital",
+      "seed": "penamaan file arsip",
+      "kueri": "cara penamaan file arsip kantor",
+      "judul_saran": "Cara penamaan file arsip kantor untuk Kerja Harian",
+      "sumber": "Autocomplete",
+      "skor": null
+    }
+  ]
+}

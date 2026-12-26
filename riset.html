@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Riset Topik Internal — Ruang Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0F172A;
+            --deep: #1E3A8A;
+            --royal: #2563EB;
+            --soft: #EFF6FF;
+            --bg: #F8FAFC;
+            --border: #E2E8F0;
+            --muted: #64748B;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: #1E293B;
+            line-height: 1.5;
+        }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; }
+        header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+        }
+        h1 {
+            margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; color: var(--navy);
+        }
+        .sub { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+        .badge-meta {
+            background: var(--soft); color: var(--deep); border: 1px solid #DBEAFE;
+            padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+        }
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center;
+        }
+        .search {
+            flex: 1 1 240px; padding: 10px 14px; border: 1px solid var(--border);
+            border-radius: 10px; font-size: 0.92rem; background: #fff;
+        }
+        select {
+            padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+            background: #fff; font-size: 0.9rem; color: var(--navy);
+        }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tab {
+            border: 1px solid var(--border); background: #fff; color: #475569;
+            padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+        }
+        .tab.active { background: var(--deep); border-color: var(--deep); color: #fff; }
+        .table-wrap {
+            width: 100%; overflow-x: auto; background: #fff;
+            border: 1px solid var(--border); border-radius: 14px;
+        }
+        table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th { background: #F8FAFC; font-weight: 700; color: var(--navy); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+        tr:last-child td { border-bottom: none; }
+        .pill {
+            display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+            background: var(--soft); color: var(--deep); white-space: nowrap;
+        }
+        .src-rising { background: #DCFCE7; color: #166534; }
+        .src-top { background: #DBEAFE; color: #1E40AF; }
+        .src-auto { background: #F1F5F9; color: #475569; }
+        .btn-copy {
+            border: 1px solid var(--border); background: #fff; color: var(--navy);
+            padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+        }
+        .btn-copy:hover { border-color: var(--royal); color: var(--royal); }
+        .empty { text-align: center; padding: 28px; color: var(--muted); }
+        a.home { font-size: 0.85rem; font-weight: 600; color: var(--royal); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <h1>Riset Topik 4 Pilar</h1>
+                <p class="sub">Halaman internal (tidak terindeks Google) untuk memantau kueri populer 1 bulan terakhir.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span class="badge-meta" id="meta-update">Memuat data...</span>
+                <a class="home" href="index.html">&larr; Beranda</a>
+            </div>
+        </header>
+
+        <div class="tabs" id="pilar-tabs"></div>
+
+        <div class="controls">
+            <input type="search" id="search-input" class="search" placeholder="Cari kata kunci atau saran judul...">
+            <select id="sumber-filter">
+                <option value="ALL">Semua Sumber</option>
+                <option value="Trends Naik">Trends Naik</option>
+                <option value="Trends Populer">Trends Populer</option>
+                <option value="Autocomplete">Autocomplete</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pilar</th>
+                        <th>Kueri Pencarian</th>
+                        <th>Saran Judul Artikel</th>
+                        <th>Sumber</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-riset">
+                    <tr><td colspan="5" class="empty">Memuat data/riset-topik.json...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const PILARS = ['Semua', 'Excel & Spreadsheet', 'Akuntansi Praktis', 'Administrasi & BAPP', 'Arsip Digital'];
+        let allItems = [];
+        let activePilar = 'Semua';
+
+        function esc(str) {
+            const div = document.createElement('div');
+            div.textContent = str ?? '';
+            return div.innerHTML;
+        }
+
+        function srcClass(sumber) {
+            if (sumber === 'Trends Naik') return 'pill src-rising';
+            if (sumber === 'Trends Populer') return 'pill src-top';
+            return 'pill src-auto';
+        }
+
+        function renderTabs() {
+            const wrap = document.getElementById('pilar-tabs');
+            wrap.innerHTML = PILARS.map(p =>
+                `<button type="button" class="tab ${p === activePilar ? 'active' : ''}" data-pilar="${esc(p)}">${esc(p)}</button>`
+            ).join('');
+            wrap.querySelectorAll('.tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activePilar = btn.dataset.pilar;
+                    renderTabs();
+                    renderTable();
+                });
+            });
+        }
+
+        function renderTable() {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const src = document.getElementById('sumber-filter').value;
+            const filtered = allItems.filter(item => {
+                if (activePilar !== 'Semua' && item.pilar !== activePilar) return false;
+                if (src !== 'ALL' && item.sumber !== src) return false;
+                if (q && !(`${item.kueri} ${item.judul_saran} ${item.seed}`.toLowerCase().includes(q))) return false;
+                return true;
+            });
+
+            const tbody = document.getElementById('tbody-riset');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty">Tidak ada topik yang cocok dengan filter.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr>
+                    <td><span class="pill">${esc(item.pilar)}</span></td>
+                    <td><strong>${esc(item.kueri)}</strong>${item.skor ? `<div style="font-size:0.75rem;color:#64748B;">Skor: ${esc(item.skor)}</div>` : ''}</td>
+                    <td>${esc(item.judul_saran)}</td>
+                    <td><span class="${srcClass(item.sumber)}">${esc(item.sumber)}</span></td>
+                    <td><button type="button" class="btn-copy" data-judul="${esc(item.judul_saran)}">Salin Judul</button></td>
+                </tr>
+            `).join('');
+
+            tbody.querySelectorAll('.btn-copy').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(btn.dataset.judul);
+                        const old = btn.textContent;
+                        btn.textContent = 'Tersalin!';
+                        setTimeout(() => btn.textContent = old, 1200);
+                    } catch {
+                        alert(btn.dataset.judul);
+                    }
+                });
+            });
+        }
+
+        document.getElementById('search-input').addEventListener('input', renderTable);
+        document.getElementById('sumber-filter').addEventListener('change', renderTable);
+
+        fetch('data/riset-topik.json')
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(data => {
+                allItems = Array.isArray(data.items) ? data.items : [];
+                document.getElementById('meta-update').textContent = `Diperbarui: ${data.diperbarui || '-'} (${allItems.length} ide)`;
+                renderTabs();
+                renderTable();
+            })
+            .catch(err => {
+                document.getElementById('meta-update').textContent = 'Gagal memuat data';
+                document.getElementById('tbody-riset').innerHTML = `<tr><td colspan="5" class="empty">Gagal memuat data/riset-topik.json (${esc(err.message)}).</td></tr>`;
+            });
+    </script>
+</body>
+</html>
